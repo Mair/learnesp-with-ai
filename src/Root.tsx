@@ -11,6 +11,7 @@ import { FreeRTOSStacksWatchdog, STACKS_FRAMES } from './scenes/FreeRTOSStacksWa
 import { FreeRTOSQueues, QUEUES_FRAMES } from './scenes/FreeRTOSQueues';
 import { FreeRTOSMutexes, MUTEXES_FRAMES } from './scenes/FreeRTOSMutexes';
 import { FreeRTOSPriorityInversion, INVERSION_FRAMES } from './scenes/FreeRTOSPriorityInversion';
+import { FreeRTOSSemaphores, SEMAPHORES_FRAMES } from './scenes/FreeRTOSSemaphores';
 import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
@@ -244,6 +245,18 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={INVERSION_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    <Composition
+      id="FreeRTOSSemaphores"
+      component={() => (
+        <Stage floor={false}>
+          <FreeRTOSSemaphores />
+        </Stage>
+      )}
+      durationInFrames={SEMAPHORES_FRAMES}
       fps={FPS}
       width={W}
       height={H}

@@ -47,6 +47,15 @@ beginner follows every line the first time.
 - **Research still goes all the way down** (driver source, TRM) so every claim
   is true, but it stays in `FACTS.md`; it doesn't go on screen.
 
+## Every term defined, for people new to all of it
+
+The viewers are new to embedded programming and to this vocabulary. Every technical term (and
+every everyday word used in a special sense, like *free*, *empty*, *give*, *take*) is defined
+in plain words, with a picture, the first time a video uses it; one word per idea; comparisons
+use the same terms for both sides; each new concept gets a real-world example with a graphic
+before the code. Details: explainer-video skill, `SCRIPT.md` "Define every word, with a
+picture".
+
 ## The course is organic: assume nothing about what it will include
 
 The course is built as it goes, one instruction at a time. Its structure, topics, tools

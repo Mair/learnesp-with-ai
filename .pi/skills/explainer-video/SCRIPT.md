@@ -105,6 +105,44 @@ The voice reads every line at one even pace unless you shape it. Shape every lin
 - **Look at it, don't guess:** `scripts/vo-plan.ts` prints every line with the silence before it (`+1.00`) and every pause the voice makes inside it (`‖0.52`, measured from the audio). Read the sheet after every wording change: a key word with no pause before it, or a list said in one breath, shows up there.
 - A `...` changes how Whisper hears the line (it can merge or mishear words around it: "Here... five" → "Heater 5"). Re-check the cue words after adding one.
 
+### Define every word, with a picture (the viewer is new to all of it)
+
+The viewer has never met this vocabulary. A word they don't know, or a word used two ways,
+loses them for the rest of the scene (the semaphores review: "the mutex starts free … the
+semaphore starts empty": neither word was defined, and nobody could tell how they differ).
+
+- **Define each term in one plain sentence the first time it's said**, on screen at the same
+  moment (a picture, a label, or both). That includes everyday words used in a special sense:
+  *free, empty, give, take, wait, block, hold, own, signal, count, handle, token*.
+- **One word per idea, all video long.** Pick the word and stick to it; don't switch between
+  "free", "available" and "unlocked", or "key", "token" and "slot" for the same thing.
+- **Compare two things in the same terms.** If a mutex and a semaphore differ in how they
+  start, describe both with one model ("the box starts with one token" / "the box starts with
+  no token"), never with two unrelated adjectives.
+- **A term from an earlier video is re-defined in a line when it matters here** ("free, which
+  in the mutexes video meant the key is in the box, so the first take gets it at once").
+- **A new concept gets a real-world example with its own graphic, before the code**: something
+  the viewer already knows from daily life (a restaurant buzzer, order tickets, a car park),
+  mapped onto the parts on screen ("the kitchen is setup, you are work, the buzzer is the
+  semaphore"). Keep the example's parts visible while the mapping is said.
+- Read the script as someone who has never heard any of these words: every term must be
+  explained by the time it's used, and every comparison must use words already explained.
+
+### Show it moving
+
+A picture that only switches between states (a car that appears in a bay, a box that is
+suddenly full) leaves the viewer to work out what happened. Animate every change of state:
+
+- **Things move along a path** from where they were to where they go (a car drives through
+  the gate into its space and out again; a token flies from the box to the task; the chef walks
+  to the order he's cooking; the pan slides to the order that holds it).
+- **Progress fills while it happens** (a bar grows while the work is done) and **waiting looks
+  like waiting** (hatched, "asleep", a barrier down).
+- **The real-world example is animated too**, step by step on the VO's words, not shown as a
+  still diagram, and it plays the same sequence of events as the real run that follows.
+- A comparison of two runs shows both as the same kind of animated chart (e.g. the lanes),
+  never only as two numbers in text.
+
 ### No promises about the course
 
 Never say what the course will or won't cover beyond the next video ("this course doesn't use
