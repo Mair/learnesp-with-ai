@@ -4,15 +4,20 @@
  * lending the waiter's priority to the holder (priority inheritance).
  *
  * Pure ESP-IDF (xSemaphoreCreateMutex / Take / Give, xTaskCreatePinnedToCore, uxTaskPriorityGet,
- * vTaskDelay). Every log line is real output from QEMU (./freertos-priority-inversion/lab).
+ * vTaskDelay, gpio_set_level). Every log line is real output from QEMU (./freertos-priority-inversion/lab).
  *
- *   1 want      high (3) and low (1) share a buffer behind a lock; medium (2) crunches; core 0
- *   2 flag      try 1, a flag (real): high waits 1019 ms behind medium → PRIORITY INVERSION
- *   3 mutex     try 2, the mutex (real): 28 ms; low runs at 3 → PRIORITY INHERITANCE
- *   4 code      the whole program; nothing extra for inheritance
- *   5 inherit   the two rules; uxTaskPriorityGet(NULL) shows it; only a mutex does it
- *   6 trap      sleeping while holding it (real, 470 ms); keep the locked part short (0 ms)
- *   7 payoff    "…that's priority inheritance." Next: semaphores
+ *   1 want      a warning LED must come on fast: high (3) reads a buffer it shares with low (1)
+ *               behind a lock that low holds 50 ms at a time → the LED should wait 50 ms at most
+ *   2 kitchen   the real-world picture: one chef, one big pan, three orders; then the mapping
+ *               onto the program (chef = CPU, pan = lock, big order = the medium task)
+ *   3 flag      try 1, a flag (real, shown in real time): the LED is 1019 ms late; the run
+ *               slowed down on the lanes → PRIORITY INVERSION
+ *   4 mutex     try 2, the mutex (real): 30 ms; the kitchen's VIP sticker and the lanes in step,
+ *               low's badge 1 → 3 → 1 → PRIORITY INHERITANCE; the longest wait = the locked part
+ *   5 code      the whole program; nothing extra for inheritance
+ *   6 inherit   uxTaskPriorityGet(NULL) shows the borrowed priority; only a mutex lends
+ *   7 trap      sleeping while holding it (real, 470 ms); short locked parts (real, 3 ms)
+ *   8 payoff    both runs side by side; "…that's priority inheritance." Next: semaphores
  *
  * Everything — picture AND soundtrack — is driven by ./freertos-priority-inversion/timeline.ts.
  */
@@ -21,6 +26,7 @@ import { Audio, Sequence, staticFile } from 'remotion';
 import { Code } from './freertos-priority-inversion/Code';
 import { Flag } from './freertos-priority-inversion/Flag';
 import { Inherit } from './freertos-priority-inversion/Inherit';
+import { Kitchen } from './freertos-priority-inversion/Kitchen';
 import { Mutex } from './freertos-priority-inversion/Mutex';
 import { Payoff } from './freertos-priority-inversion/Payoff';
 import { Trap } from './freertos-priority-inversion/Trap';
@@ -29,7 +35,7 @@ import { FPS, INVERSION_FRAMES, sceneDur, SCENES, SceneId, sceneStart } from './
 
 export { INVERSION_FRAMES };
 
-const SCENE_COMPONENTS: Record<SceneId, React.FC> = { want: Want, flag: Flag, mutex: Mutex, code: Code, inherit: Inherit, trap: Trap, payoff: Payoff };
+const SCENE_COMPONENTS: Record<SceneId, React.FC> = { want: Want, kitchen: Kitchen, flag: Flag, mutex: Mutex, code: Code, inherit: Inherit, trap: Trap, payoff: Payoff };
 
 export const FreeRTOSPriorityInversion: React.FC = () => (
   <>
