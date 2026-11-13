@@ -27,7 +27,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ensureClip, ROOT, run } from './lib/audio.ts';
+import { ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
 
 const [slug] = process.argv.slice(2);
 if (!slug) {
@@ -45,6 +45,7 @@ const LEAD = 0.5;
 const GAP = 0.6;
 
 // 1. clips + word timings
+ensureClips(VOICE, VO.map((l) => ({ id: l.id, say: l.say ?? l.text })));
 const clips = VO.map((l) => ensureClip(VOICE, l.id, l.say ?? l.text));
 const wordsPath = (mp3: string) => mp3.replace(/\.mp3$/, '.words.json');
 const missing = clips.filter((c) => !existsSync(wordsPath(c)));

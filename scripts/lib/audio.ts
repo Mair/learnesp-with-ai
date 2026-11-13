@@ -14,7 +14,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -146,8 +146,53 @@ const VO_CHAIN =
 
 /** where a line's TTS clip is cached — keyed on voice + pitch + what is said */
 export function voClip(voice: string, id: string, say: string) {
-  const key = createHash('sha1').update(`${voice}|${VO_PITCH}|${say}`).digest('hex').slice(0, 12);
+  // a cloned voice is keyed on its settings too, so changing them re-voices every line
+  const salt = isCloned(voice) ? JSON.stringify(voiceProfile(voice)) : VO_PITCH;
+  const key = createHash('sha1').update(`${voice}|${salt}|${say}`).digest('hex').slice(0, 12);
   return join(VO_CACHE, `${id}-${key}.mp3`);
+}
+
+// ── cloned voices (Chatterbox) ────────────────────────────────────────────
+//
+// A timeline's VOICE is either an edge-tts voice name, or `chatterbox:<name>` for a voice
+// cloned from a recording: voices/<name>/voice.json holds the settings and names the reference
+// recording beside it (the recording itself stays out of git). Chatterbox runs locally on the
+// GPU from its own Python environment (~/.cache/chatterbox-env, or $CHATTERBOX_PYTHON).
+// Loading the model takes longer than voicing a line, so missing lines are voiced in one
+// batch (`ensureClips`) before anything asks for them one by one.
+
+export type VoiceProfile = { engine: 'chatterbox'; model: 'turbo' | 'original'; ref: string; cfg: number; exaggeration: number; seed: number };
+export const isCloned = (voice: string) => voice.startsWith('chatterbox:');
+export function voiceProfile(voice: string): VoiceProfile {
+  const dir = join(ROOT, 'voices', voice.slice('chatterbox:'.length));
+  const p = JSON.parse(readFileSync(join(dir, 'voice.json'), 'utf8'));
+  return { engine: 'chatterbox', model: p.model ?? 'turbo', ref: join(dir, p.ref), cfg: p.cfg ?? 0.5, exaggeration: p.exaggeration ?? 0.5, seed: p.seed ?? 7 };
+}
+
+/** make every missing clip of a cloned voice in one go (a no-op for edge-tts voices) */
+export function ensureClips(voice: string, items: { id: string; say: string }[]) {
+  if (!isCloned(voice)) return;
+  mkdirSync(VO_CACHE, { recursive: true });
+  const prof = voiceProfile(voice);
+  if (!existsSync(prof.ref)) throw new Error(`voice ${voice}: the reference recording ${prof.ref} is missing (it is not in git; copy it there)`);
+  const jobs = items
+    .map((it) => ({ text: speakable(it.say), mp3: voClip(voice, it.id, speakable(it.say)) }))
+    .filter((j, i, all) => !existsSync(j.mp3) && all.findIndex((x) => x.mp3 === j.mp3) === i)
+    .map((j) => ({ ...j, out: j.mp3.replace(/\.mp3$/, '.wav') }));
+  if (!jobs.length) return;
+  console.error(`voicing ${jobs.length} line(s) as ${voice} with Chatterbox…`);
+  const list = join(VO_CACHE, '_chatterbox-jobs.json');
+  writeFileSync(list, JSON.stringify(jobs));
+  const py = process.env.CHATTERBOX_PYTHON ?? join(process.env.HOME ?? '', '.cache/chatterbox-env/bin/python');
+  const r = spawnSync(py, [join(ROOT, 'scripts/chatterbox_tts.py'), list, VO_CACHE, '--model', prof.model, '--ref', prof.ref, '--cfg', String(prof.cfg), '--exaggeration', String(prof.exaggeration), '--seed', String(prof.seed)], { stdio: ['ignore', 'ignore', 'pipe'], maxBuffer: 1 << 30 });
+  for (const j of jobs) {
+    if (existsSync(j.out)) {
+      run('ffmpeg', ['-v', 'error', '-y', '-i', j.out, '-c:a', 'libmp3lame', '-b:a', '160k', j.mp3]);
+      rmSync(j.out, { force: true });
+    }
+  }
+  const failed = jobs.filter((j) => !existsSync(j.mp3));
+  if (r.status !== 0 || failed.length) throw new Error(`Chatterbox failed (${failed.length} line(s) missing):\n${r.stderr?.toString().split('\n').slice(-6).join('\n')}`);
 }
 
 /**
@@ -165,6 +210,7 @@ export function ensureClip(voice: string, id: string, sayAsWritten: string) {
   const say = speakable(sayAsWritten);
   mkdirSync(VO_CACHE, { recursive: true });
   const mp3 = voClip(voice, id, say);
+  if (!existsSync(mp3) && isCloned(voice)) ensureClips(voice, [{ id, say: sayAsWritten }]);
   if (!existsSync(mp3)) {
     // the free service drops the odd request — retry before giving up
     for (let attempt = 1; ; attempt++) {
@@ -191,6 +237,7 @@ export type PlacedLine = { id: string; scene: string; text: string; say?: string
  */
 export function voiceover(lines: PlacedLine[], voice: string, T: Track) {
   console.log(`── voiceover (${voice}) ──`);
+  ensureClips(voice, lines.map((l) => ({ id: l.id, say: l.say ?? l.text })));
   const vo = new Float32Array(T.N);
   const speech: [number, number][] = [];
   const sorted = [...lines].sort((a, b) => a.t0 - b.t0);

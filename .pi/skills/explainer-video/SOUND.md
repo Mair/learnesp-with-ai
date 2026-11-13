@@ -39,3 +39,26 @@ Pitch is reserved for scenes where **sound is the subject** (the speaker scene),
 ## Checking
 
 `ffmpeg -hide_banner -ss A -to B -i out/<section>/<slug>-stems/<layer>.wav -af volumedetect -f null -` over the window in question: silence reads −91 dB. After any refactor of an audio script, compare `md5sum` of the stems before and after.
+
+## Narrating in a cloned voice (Chatterbox)
+
+A timeline's `VOICE` is an edge-tts voice name, or `chatterbox:<name>` for a voice cloned from a
+recording. `voices/<name>/voice.json` holds the settings (`model`: `turbo` or `original`, `seed`; `cfg` and
+`exaggeration` for the original model only) and names
+the reference recording beside it; the recording stays out of git, so a fresh clone needs it
+copied in. `chatterbox:mair` is the course author's own voice, on the Turbo model: the original
+model pulled his South African accent towards American, and the multilingual one read "LED" as "lead".
+
+- Chatterbox runs locally on the GPU from its own Python environment: `uv venv
+  ~/.cache/chatterbox-env --python 3.11`, then `uv pip install chatterbox-tts "setuptools<81"`
+  into it (or point `$CHATTERBOX_PYTHON` at another one). The first run downloads the model.
+- `vo-plan.ts`, `vo.ts` and every audio build voice all missing lines in one batch before they
+  need them; clips are cached in `.cache/vo` like the edge-tts ones, keyed on the voice's
+  settings as well, so changing a setting re-voices every line.
+- Switching a video: change `VOICE`, re-run `vo-plan.ts` (every time moves), then the audio
+  build and the render. The `say` spellings were tuned for the edge-tts voice ("X semaphore
+  take", "P D false"): check the transcript again, line by line.
+- The same seed gave the same clip twice on one machine; another machine or another torch may
+  not, so treat `.cache/vo` as the record of what was timed.
+- Never run it alongside a three.js render on the GPU: the card ran out of memory once and the
+  machine locked. Every clip carries Resemble's inaudible watermark.

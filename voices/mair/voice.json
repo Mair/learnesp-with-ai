@@ -1,0 +1,7 @@
+{
+  "engine": "chatterbox",
+  "model": "turbo",
+  "ref": "ref.wav",
+  "seed": 7,
+  "note": "Mair's own voice, cloned from a 34 s recording (ref.wav, not in git). The Turbo model: clip 'G' of the 13 Nov 2026 listening test, the only one that kept the accent."
+}

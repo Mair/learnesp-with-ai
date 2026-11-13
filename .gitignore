@@ -12,3 +12,6 @@ capture/demo-project/sdkconfig*
 public/*/take.mp4
 capture/.devhome/
 /.vscode/
+
+# voice recordings for cloning stay on the machine
+voices/*/*.wav

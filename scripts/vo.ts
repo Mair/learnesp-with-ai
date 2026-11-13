@@ -16,7 +16,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ensureClip, ROOT, run } from './lib/audio.ts';
+import { ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
 
 const [slug, onlyScene] = process.argv.slice(2);
 if (!slug) {
@@ -33,6 +33,7 @@ const placed = VO.map((l) => ({ ...l, t0: tl.sceneStart(l.scene) + l.at, end: tl
 );
 
 // 1. clips
+ensureClips(VOICE, placed.map((l) => ({ id: l.id, say: l.say ?? l.text })));
 const clips = placed.map((l) => ensureClip(VOICE, l.id, l.say ?? l.text));
 
 // 2. word timings for any clip that doesn't have them yet
