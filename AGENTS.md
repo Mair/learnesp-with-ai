@@ -97,37 +97,93 @@ a `FACTS.md` cites comes from **ESP-IDF v6.0 or later**, never v5.x or older.
 ## Course order — use only what's been taught
 
 A video may only use APIs and concepts that earlier videos taught.
-The course starts with a setup section, then three sections, in this order.
-**Every section opens with a short intro video** (`<section>-intro`, see the
-explainer-video skill, `SCRIPT.md` "Section intro"); the setup section doesn't.
+The course is thirteen modules, in the order below (set 13 Nov 2026; it can still change, see
+"The course is organic"). **Every module opens with a short intro video**
+(`<module>-intro`, see the explainer-video skill, `SCRIPT.md` "Section intro"), the setup
+module included.
+
+Each module is taught in three parts:
+1. **Theory**: the explainer videos (explainer-video skill).
+2. **Build**: a VS Code recording of an AI prompt creating a demo app that uses the theory
+   just shown (`vs-code-recording` skill). One build per group of theory videos.
+3. **Bench camera** (optional): the real project on camera, where the hardware does something
+   you can see.
+
+**`COURSE-STATUS.md` lists every video and where it stands** (rendered, reviewed, listened,
+approved, new look, your voice). Update it whenever a video's status changes.
 
 **0. Setup** (screen recordings, `vs-code-recording` skill; `out/0-setup/`)
+0. intro
 1. `install-esp-idf`: VS Code, the ESP-IDF extension, ESP-IDF (via EIM)
 2. `first-project`: create an empty project that prints Hello World (recorded on an ESP32-S3; the VO says to choose the chip on your own board)
+3. working with an AI agent
+4. chips and boards
 
 **1. Basic GPIO**
-0. `basic-gpio-intro`: what GPIO is, what this section builds
+0. `basic-gpio-intro`: what GPIO is, what this module builds
 1. `gpio`: output (switch an LED)
 2. `gpio-input`: polled input (read a button)
 
-**2. FreeRTOS**
-`freertos-intro` → `freertos-tasks` → scheduler & priorities → delay-until → two cores →
-stacks & watchdog → queues → mutexes → priority inversion → semaphores →
-task notifications → event groups → timers → critical sections → task stats
+**2. Core skills**
+intro → logging and `esp_err_t` → C primer: pointers and structs → C primer: callbacks →
+components and the registry → menuconfig
 
-**3. Advanced GPIO** (may use everything from sections 1 and 2)
+**3. FreeRTOS essentials** (just enough to get going)
+`freertos-intro` → `freertos-tasks` → stacks & watchdog → queues → mutexes → semaphores
+
+**4. Advanced GPIO** (may use everything from modules 1 to 3)
 0. `advanced-gpio-intro`
 1. `pwm`: dimming and tones (LEDC)
 2. `gpio-interrupts`: needs FreeRTOS (tasks, queues, `…FromISR`,
-   `portYIELD_FROM_ISR`)
+   `portYIELD_FROM_ISR`); with debouncing
 3. `adc`: reading a voltage
 4. `dac`: putting out a voltage (original ESP32: GPIO 25/26; ESP32-S2: 17/18)
+5. touch
+6. addressable LED
+
+**5. Debugging and memory**
+intro → reading a crash → built-in USB JTAG → QEMU → heap → stack → PSRAM → partitions
+
+**6. Storage**
+intro → NVS → file systems → FAT → SD card
+
+**7. Buses**
+intro → UART → I2C → SPI → display with LVGL → I2S audio
+
+**8. Advanced FreeRTOS**
+intro → scheduler & priorities → delay-until → two cores → priority inversion →
+task notifications → event groups → timers → critical sections → task stats
+
+**9. Connectivity**
+intro → Wi-Fi → event loop → provisioning → time → HTTP client → server and WebSockets →
+website on chip → MQTT → ESP-NOW → OTA
+
+**10. Bluetooth LE**
+intro → beacons → GAP → GATT server → GATT client
+
+**11. Low power**
+intro → light sleep → deep sleep and wake sources → power management → measuring current
+
+**12. Shipping**
+intro → security → unit tests → versioning → capstone project
 
 Each video's "next:" points to the next video in this list; the last video of a
-section points to the next section's intro. Don't say "last
+module points to the next module's intro. Don't say "last
 time" for something taught more than one video back; name the video instead.
 
-So in the FreeRTOS videos, GPIO is limited to what Basic GPIO taught:
+**The existing FreeRTOS videos were made for the old order** (one FreeRTOS section:
+intro → tasks → scheduler → delay-until → two cores → stacks & watchdog → queues → mutexes →
+priority inversion → semaphores). Splitting it into modules 3 and 8 breaks some of what they
+assume, and they have not all been checked against the new order yet. Known so far:
+- `freertos-semaphores` (module 3) has a trap scene built on priority inversion, pinned tasks
+  and `uxTaskPriorityGet`, which now come later (module 8).
+- `freertos-mutexes` (module 3) uses tasks pinned to a core, taught in two cores (module 8).
+- "Next up" lines and `freertos-intro`'s map follow the old order; `advanced-gpio-intro`'s map
+  lacks touch and addressable LED.
+Check a video against this list before re-rendering it, and note what you find in
+`COURSE-STATUS.md`.
+
+So in FreeRTOS essentials, GPIO is limited to what Basic GPIO taught:
 `gpio_reset_pin`, `gpio_set_direction`, `gpio_set_level`,
 `gpio_set_pull_mode`, `gpio_get_level`, polled in a loop. No `gpio_config`
 with `intr_type`, no ISR service, no interrupts. Each task drives its own
@@ -135,8 +191,9 @@ pin(s), and no two tasks touch the same pin.
 
 - **Read, write, render here.** Paths: `src/scenes/<slug>/`,
   `public/<slug>/`, `out/<section>/<slug>.mp4`, `out/<section>/<slug>-stems/`,
-  where `<section>` is `1-basic-gpio`, `2-freertos` or `3-advanced-gpio`
-  (the course sections below).
+  where `<section>` is `0-setup`, `1-basic-gpio`, `2-freertos` or `3-advanced-gpio`
+  for the videos made so far. Those folders keep their names even though the modules were
+  renumbered; a new module's folder is named when its first video is made.
 - **Never edit the old spike** at
   `~/projects/learnesp32.com/spike-course/esp32-remotion`. It's the
   pre-migration prototype ("first-light" there = "pwm" here), kept frozen as

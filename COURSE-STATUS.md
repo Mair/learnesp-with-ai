@@ -1,0 +1,180 @@
+# Course status
+
+One row per video, grouped by module. The curriculum set on 13 Nov 2026; the course order in `AGENTS.md` matches it.
+
+| Column | Meaning |
+|---|---|
+| Rendered | a finished video file exists in `out/` |
+| Reviewed | went through the review pass of 13 Nov 2026 (concrete want, larger type, no empty screens, full task names) and was checked by transcript and frames |
+| Listened | someone has listened to the finished audio: not recorded anywhere yet, fill in as you go |
+| Approved | you have signed the video off: not recorded anywhere yet, fill in as you go |
+| New look | re-rendered with the 3D bench and the task characters (prototype only so far; Rive was dropped) |
+| Your voice | narrated in your cloned voice with Chatterbox (waiting for a recording of you) |
+
+✓ yes · – no · ? not recorded
+
+## 0. Setup
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – | new: every module now opens with an intro |
+| install ESP-IDF (`install-esp-idf`) | ✓ | – | ? | ? | – | – |  |
+| first project (`first-project`) | ✓ | – | ? | ? | – | – |  |
+| working with an AI agent | – | – | – | – | – | – | new module; every build depends on it |
+| chips and boards | – | – | – | – | – | – |  |
+
+## 1. Basic GPIO
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro (`basic-gpio-intro`) | ✓ | – | ? | ? | – | – |  |
+| output (`gpio`) | ✓ | – | ? | ? | – | – |  |
+| polled input (`gpio-input`) | ✓ | – | ? | ? | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 2. Core skills
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| logging and esp_err_t | – | – | – | – | – | – |  |
+| C primer: pointers and structs | – | – | – | – | – | – |  |
+| C primer: callbacks | – | – | – | – | – | – |  |
+| components and the registry | – | – | – | – | – | – |  |
+| menuconfig | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 3. FreeRTOS essentials
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro (`freertos-intro`) | ✓ | – | ? | ? | – | – | re-cut: its map shows the old single FreeRTOS section |
+| tasks (`freertos-tasks`) | ✓ | – | ? | ? | – | – |  |
+| stacks and watchdog (`freertos-stacks-watchdog`) | ✓ | – | ? | ? | – | – |  |
+| queues (`freertos-queues`) | ✓ | – | ? | ? | – | – |  |
+| mutexes (`freertos-mutexes`) | ✓ | – | ? | ? | – | – | check against the split: uses tasks pinned to a core (two cores, module 8) |
+| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 4. Advanced GPIO
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro (`advanced-gpio-intro`) | ✓ | – | ? | ? | – | – | re-cut: its map lacks touch and addressable LED |
+| PWM (`pwm`) | ✓ | – | ? | ? | – | – |  |
+| interrupts and debouncing (`gpio-interrupts`) | ✓ | – | ? | ? | – | – | debouncing coverage not checked |
+| ADC | – | – | – | – | – | – |  |
+| DAC | – | – | – | – | – | – |  |
+| touch | – | – | – | – | – | – |  |
+| addressable LED | – | – | – | – | – | – | new |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 5. Debugging and memory
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| reading a crash | – | – | – | – | – | – | new |
+| built-in USB JTAG | – | – | – | – | – | – |  |
+| QEMU | – | – | – | – | – | – |  |
+| heap | – | – | – | – | – | – |  |
+| stack | – | – | – | – | – | – |  |
+| PSRAM | – | – | – | – | – | – |  |
+| partitions | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 6. Storage
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| NVS | – | – | – | – | – | – |  |
+| file systems | – | – | – | – | – | – |  |
+| FAT | – | – | – | – | – | – |  |
+| SD card | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 7. Buses
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| UART | – | – | – | – | – | – |  |
+| I2C | – | – | – | – | – | – |  |
+| SPI | – | – | – | – | – | – |  |
+| display with LVGL | – | – | – | – | – | – | new |
+| I2S audio | – | – | – | – | – | – | new |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 8. Advanced FreeRTOS
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – | new: needed by the split |
+| scheduler and priorities (`freertos-scheduler`) | ✓ | – | ? | ? | – | – | moves here in the split |
+| delay-until (`freertos-delay-until`) | ✓ | – | ? | ? | – | – | moves here in the split |
+| two cores (`freertos-two-cores`) | ✓ | – | ? | ? | – | – | moves here in the split |
+| priority inversion (`freertos-priority-inversion`) | ✓ | ✓ | ? | ? | – | – | moves here in the split |
+| task notifications | – | – | – | – | – | – | next in the old order |
+| event groups | – | – | – | – | – | – |  |
+| timers | – | – | – | – | – | – |  |
+| critical sections | – | – | – | – | – | – |  |
+| task stats | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 9. Connectivity
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| Wi-Fi | – | – | – | – | – | – |  |
+| event loop | – | – | – | – | – | – |  |
+| provisioning | – | – | – | – | – | – | new |
+| time | – | – | – | – | – | – |  |
+| HTTP client | – | – | – | – | – | – |  |
+| server and WebSockets | – | – | – | – | – | – |  |
+| website on chip | – | – | – | – | – | – |  |
+| MQTT | – | – | – | – | – | – |  |
+| ESP-NOW | – | – | – | – | – | – |  |
+| OTA | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 10. Bluetooth LE
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| beacons | – | – | – | – | – | – |  |
+| GAP | – | – | – | – | – | – |  |
+| GATT server | – | – | – | – | – | – |  |
+| GATT client | – | – | – | – | – | – |  |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 11. Low power
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| light sleep | – | – | – | – | – | – |  |
+| deep sleep and wake sources | – | – | – | – | – | – |  |
+| power management | – | – | – | – | – | – | new |
+| measuring current | – | – | – | – | – | – | new |
+| AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
+
+## 12. Shipping
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| intro | – | – | – | – | – | – |  |
+| security | – | – | – | – | – | – | new |
+| unit tests | – | – | – | – | – | – | new |
+| versioning | – | – | – | – | – | – | new |
+| capstone project | – | – | – | – | – | – | new; doubles as this module's build |
+
+## Totals
+
+- Theory videos: 82, of which 18 rendered and 2 reviewed.
+- AI-prompt builds: 11, none started.
+- New look: 0. Your voice: 0.
+
+Optional later modules, not listed: USB on the S3; Thread, Zigbee or Matter on the C5s.
