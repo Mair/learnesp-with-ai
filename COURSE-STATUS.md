@@ -53,7 +53,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | stacks and watchdog (`freertos-stacks-watchdog`) | ✓ | – | ? | ? | – | – |  |
 | queues (`freertos-queues`) | ✓ | – | ? | ? | – | – |  |
 | mutexes (`freertos-mutexes`) | ✓ | – | ? | ? | – | – | check against the split: uses tasks pinned to a core (two cores, module 8) |
-| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take") |
+| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take"). To do: listen to `t2` ("give" is only moderately clear, and the pause falls after "takes" instead of "take"), then render in your voice |
 | AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
 
 ## 4. Advanced GPIO
@@ -170,6 +170,12 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | unit tests | – | – | – | – | – | – | new |
 | versioning | – | – | – | – | – | – | new |
 | capstone project | – | – | – | – | – | – | new; doubles as this module's build |
+
+## Prototypes (not course videos)
+
+| Video | Rendered | Notes |
+|---|---|---|
+| visual prototype (`proto-visual`): 3D bench + task characters, one semaphore beat | ✓ | `out/prototypes/`. `proto-visual-your-voice.mp4` is re-timed (narration laid out from the voice, picture cued on "gives" / "wakes" / "LED" / "39"). To do: re-render `proto-visual-edge.mp4` with the same timing (`vo-edge.json` / `vo-edge.wav` are already rebuilt) |
 
 ## Totals
 
