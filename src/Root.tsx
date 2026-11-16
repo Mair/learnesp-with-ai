@@ -12,6 +12,7 @@ import { FreeRTOSQueues, QUEUES_FRAMES } from './scenes/FreeRTOSQueues';
 import { FreeRTOSMutexes, MUTEXES_FRAMES } from './scenes/FreeRTOSMutexes';
 import { FreeRTOSPriorityInversion, INVERSION_FRAMES } from './scenes/FreeRTOSPriorityInversion';
 import { FreeRTOSSemaphores, SEMAPHORES_FRAMES } from './scenes/FreeRTOSSemaphores';
+import { PROTO_FPS, PROTO_FRAMES, ProtoBots, ProtoVisual } from './scenes/proto-visual/Proto';
 import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
@@ -249,6 +250,8 @@ export const RemotionRoot: React.FC = () => (
       width={W}
       height={H}
     />
+    <Composition id="ProtoBots" component={ProtoBots} durationInFrames={PROTO_FPS * 6} fps={PROTO_FPS} width={W} height={H} />
+    <Composition id="ProtoVisual" component={ProtoVisual} durationInFrames={PROTO_FRAMES} fps={PROTO_FPS} width={W} height={H} defaultProps={{ audio: null }} />
     <Composition
       id="FreeRTOSSemaphores"
       component={() => (

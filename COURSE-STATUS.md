@@ -9,7 +9,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | Listened | someone has listened to the finished audio: not recorded anywhere yet, fill in as you go |
 | Approved | you have signed the video off: not recorded anywhere yet, fill in as you go |
 | New look | re-rendered with the 3D bench and the task characters (prototype only so far; Rive was dropped) |
-| Your voice | narrated in your cloned voice with Chatterbox (waiting for a recording of you) |
+| Your voice | narrated in your cloned voice with Chatterbox (`voices/mair/`, Turbo model, cloned from a 34 s recording; tried on the prototype, `out/prototypes/proto-visual-your-voice.mp4`) |
 
 ✓ yes · – no · ? not recorded
 
@@ -53,7 +53,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | stacks and watchdog (`freertos-stacks-watchdog`) | ✓ | – | ? | ? | – | – |  |
 | queues (`freertos-queues`) | ✓ | – | ? | ? | – | – |  |
 | mutexes (`freertos-mutexes`) | ✓ | – | ? | ? | – | – | check against the split: uses tasks pinned to a core (two cores, module 8) |
-| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion |
+| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take") |
 | AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
 
 ## 4. Advanced GPIO

@@ -15,3 +15,6 @@ capture/.devhome/
 
 # voice recordings for cloning stay on the machine
 voices/*/*.wav
+
+# prototype VO tracks: rebuilt by scripts/proto-vo.ts
+public/proto-visual/vo-*.wav
