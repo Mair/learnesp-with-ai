@@ -14,9 +14,8 @@
  *   id scene  at → end (dur)  next-line gap  FITS / OVERRUNS
  *     word@offset word@offset …        (offsets from the clip start = from `at`)
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
+import { clipWords, ensureClip, ensureClips, ROOT } from './lib/audio.ts';
 
 const [slug, onlyScene] = process.argv.slice(2);
 if (!slug) {
@@ -37,30 +36,12 @@ ensureClips(VOICE, placed.map((l) => ({ id: l.id, say: l.say ?? l.text })));
 const clips = placed.map((l) => ensureClip(VOICE, l.id, l.say ?? l.text));
 
 // 2. word timings for any clip that doesn't have them yet
-const wordsPath = (mp3: string) => mp3.replace(/\.mp3$/, '.words.json');
-const missing = clips.filter((c) => !existsSync(wordsPath(c)));
-if (missing.length) {
-  console.error(`transcribing ${missing.length} clip(s) with faster-whisper…`);
-  const py = join(ROOT, '.cache/vo/_words.py');
-  writeFileSync(
-    py,
-    [
-      'import json, sys',
-      'from faster_whisper import WhisperModel',
-      'm = WhisperModel("small.en", device="cpu", compute_type="int8")',
-      'for p in sys.argv[1:]:',
-      '    segs, _ = m.transcribe(p, word_timestamps=True)',
-      '    ws = [[w.word.strip(), round(w.start, 2), round(w.end, 2)] for s in segs for w in s.words]',
-      '    json.dump(ws, open(p[:-4] + ".words.json", "w"))',
-    ].join('\n'),
-  );
-  run('uv', ['run', '--quiet', '--with', 'faster-whisper', 'python', py, ...missing]);
-}
+const allWords = clipWords(clips);
 
 // 3. the sheet
 placed.forEach((l, i) => {
   if (onlyScene && l.scene !== onlyScene) return;
-  const words: [string, number, number][] = JSON.parse(readFileSync(wordsPath(clips[i]), 'utf8'));
+  const words = allWords[i];
   const dur = words.length ? words[words.length - 1][2] : 0;
   const next = placed[i + 1];
   const limit = Math.min(next?.t0 ?? Infinity, l.end) - 0.1;

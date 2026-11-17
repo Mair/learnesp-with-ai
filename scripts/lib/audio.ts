@@ -228,6 +228,44 @@ export function ensureClip(voice: string, id: string, sayAsWritten: string) {
   return mp3;
 }
 
+/** one word Whisper heard in a clip: [word, start s, end s] */
+export type ClipWord = [string, number, number];
+
+/**
+ * Word timings for each clip (.mp3 or .wav), transcribed with faster-whisper the first time and
+ * cached beside the clip as .words.json. medium.en with half a second of silence in front: small.en
+ * lost words from the cloned voice, whose clips start talking at 0.00 ("Step four is the big one,
+ * installing…" → "installing…"), and with the silence it skipped a phrase inside a long clip.
+ * Timings are relative to the clip's own start.
+ */
+export function clipWords(clips: string[]): ClipWord[][] {
+  const wordsPath = (clip: string) => clip.replace(/\.(mp3|wav)$/, '.words.json');
+  const missing = clips.filter((c) => !existsSync(wordsPath(c)));
+  if (missing.length) {
+    console.error(`transcribing ${missing.length} clip(s) with faster-whisper…`);
+    mkdirSync(VO_CACHE, { recursive: true });
+    const py = join(VO_CACHE, '_words.py');
+    writeFileSync(
+      py,
+      [
+        'import json, re, sys',
+        'import numpy as np',
+        'from faster_whisper import WhisperModel',
+        'from faster_whisper.audio import decode_audio',
+        'm = WhisperModel("medium.en", device="cpu", compute_type="int8")',
+        'PAD = 0.5',
+        'for p in sys.argv[1:]:',
+        '    a = decode_audio(p, sampling_rate=16000)',
+        '    segs, _ = m.transcribe(np.concatenate([np.zeros(int(PAD * 16000), dtype=a.dtype), a]), word_timestamps=True)',
+        '    ws = [[w.word.strip(), round(max(0, w.start - PAD), 2), round(max(0, w.end - PAD), 2)] for s in segs for w in s.words]',
+        '    json.dump(ws, open(re.sub(r"\\.(mp3|wav)$", ".words.json", p), "w"))',
+      ].join('\n'),
+    );
+    run('uv', ['run', '--quiet', '--with', 'faster-whisper', 'python', py, ...missing]);
+  }
+  return clips.map((c) => JSON.parse(readFileSync(wordsPath(c), 'utf8')) as ClipWord[]);
+}
+
 export type PlacedLine = { id: string; scene: string; text: string; say?: string; t0: number; sceneEnd: number };
 
 /**

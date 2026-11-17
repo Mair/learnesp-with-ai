@@ -58,6 +58,15 @@ model pulled his South African accent towards American, and the multilingual one
 - Switching a video: change `VOICE`, re-run `vo-plan.ts` (every time moves), then the audio
   build and the render. The `say` spellings were tuned for the edge-tts voice ("X semaphore
   take", "P D false"): check the transcript again, line by line.
+- Word timings (`clipWords` in `scripts/lib/audio.ts`) use medium.en with 0.5 s of silence in
+  front of each clip. A Chatterbox clip starts talking at 0.00, and small.en dropped its first
+  words ("Step four is the big one", "Pick GitHub"), which broke cues. Cues still have to use the
+  word Whisper writes ("0" for "zero", "weights" for "waits").
+- Check every line against its script: the clone can drop a word ("and take takes one out" came
+  out as "and takes one out") or blur one ("checks" heard as "ticks"). Give the line a `say`
+  that puts the word in its own beat ("Give, puts a token into the box. And take, takes one out.").
+  Before deciding a word is missing, check the clip with medium.en on its own: on a whole video,
+  Whisper can skip a few seconds that are really there.
 - The same seed gave the same clip twice on one machine; another machine or another torch may
   not, so treat `.cache/vo` as the record of what was timed.
 - Never run it alongside a three.js render on the GPU: the card ran out of memory once and the

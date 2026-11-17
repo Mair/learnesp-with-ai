@@ -18,7 +18,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
 |---|---|---|---|---|---|---|---|
 | intro | – | – | – | – | – | – | new: every module now opens with an intro |
-| install ESP-IDF (`install-esp-idf`) | ✓ | – | ? | ? | – | – |  |
+| install ESP-IDF (`install-esp-idf`) | ✓ | – | ✓ | ✓ | – | ✓ | in your voice (5:16), listened and signed off 16 Nov 2026 |
 | first project (`first-project`) | ✓ | – | ? | ? | – | – |  |
 | working with an AI agent | – | – | – | – | – | – | new module; every build depends on it |
 | chips and boards | – | – | – | – | – | – |  |
@@ -53,7 +53,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | stacks and watchdog (`freertos-stacks-watchdog`) | ✓ | – | ? | ? | – | – |  |
 | queues (`freertos-queues`) | ✓ | – | ? | ? | – | – |  |
 | mutexes (`freertos-mutexes`) | ✓ | – | ? | ? | – | – | check against the split: uses tasks pinned to a core (two cores, module 8) |
-| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take"). To do: listen to `t2` ("give" is only moderately clear, and the pause falls after "takes" instead of "take"), then render in your voice |
+| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take"). To do: listen to `t2` ("give" is only moderately clear, and the pause falls after "takes" instead of "take"), and `f2` ("checks the flag" is heard as "ticks", and "work task" as "word task"), then render in your voice |
 | AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
 
 ## 4. Advanced GPIO
@@ -181,6 +181,6 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 
 - Theory videos: 82, of which 18 rendered and 2 reviewed.
 - AI-prompt builds: 11, none started.
-- New look: 0. Your voice: 0.
+- New look: 0. Your voice: 1.
 
 Optional later modules, not listed: USB on the S3; Thread, Zigbee or Matter on the C5s.

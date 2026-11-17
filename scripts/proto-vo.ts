@@ -10,9 +10,9 @@
  * ("gives", "wakes", "LED", "39"), so the picture follows whichever voice is playing.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
+import { clipWords, ensureClip, ensureClips, ROOT } from './lib/audio.ts';
 
 export const LINES = [
   // the setup task works on screen for a while before line 2: keep that gap
@@ -32,27 +32,7 @@ const name = src === 'edge' ? 'edge' : src.startsWith('chatterbox:') ? src.slice
 if (voice) ensureClips(voice, LINES.map((l) => ({ id: `proto-${l.id}`, say: l.text })));
 const clips = voice ? LINES.map((l) => ensureClip(voice, `proto-${l.id}`, l.text)) : LINES.map((l) => join(src, `${l.id}.wav`));
 
-// word timings, cached beside each clip (same cache format as scripts/vo-plan.ts)
-const wordsPath = (clip: string) => clip.replace(/\.(mp3|wav)$/, '.words.json');
-const missing = clips.filter((c) => !existsSync(wordsPath(c)));
-if (missing.length) {
-  console.error(`transcribing ${missing.length} clip(s) with faster-whisper…`);
-  const py = join(ROOT, '.cache/vo/_words.py');
-  writeFileSync(
-    py,
-    [
-      'import json, re, sys',
-      'from faster_whisper import WhisperModel',
-      'm = WhisperModel("small.en", device="cpu", compute_type="int8")',
-      'for p in sys.argv[1:]:',
-      '    segs, _ = m.transcribe(p, word_timestamps=True)',
-      '    ws = [[w.word.strip(), round(w.start, 2), round(w.end, 2)] for s in segs for w in s.words]',
-      '    json.dump(ws, open(re.sub(r"\\.(mp3|wav)$", ".words.json", p), "w"))',
-    ].join('\n'),
-  );
-  run('uv', ['run', '--quiet', '--with', 'faster-whisper', 'python', py, ...missing]);
-}
-const words = clips.map((c) => JSON.parse(readFileSync(wordsPath(c), 'utf8')) as [string, number, number][]);
+const words = clipWords(clips);
 
 // lay the lines out
 const at: Record<string, number> = {};

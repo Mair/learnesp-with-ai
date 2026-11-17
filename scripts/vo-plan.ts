@@ -25,9 +25,9 @@
  * between the words. Shape them with `pause` and with "..." / "." / "," in
  * `say` (SCRIPT.md "Pauses and emphasis").
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
+import { type ClipWord, clipWords, ensureClip, ensureClips, ROOT, run } from './lib/audio.ts';
 
 const [slug] = process.argv.slice(2);
 if (!slug) {
@@ -47,27 +47,8 @@ const GAP = 0.6;
 // 1. clips + word timings
 ensureClips(VOICE, VO.map((l) => ({ id: l.id, say: l.say ?? l.text })));
 const clips = VO.map((l) => ensureClip(VOICE, l.id, l.say ?? l.text));
-const wordsPath = (mp3: string) => mp3.replace(/\.mp3$/, '.words.json');
-const missing = clips.filter((c) => !existsSync(wordsPath(c)));
-if (missing.length) {
-  console.error(`transcribing ${missing.length} clip(s) with faster-whisper…`);
-  const py = join(ROOT, '.cache/vo/_words.py');
-  writeFileSync(
-    py,
-    [
-      'import json, sys',
-      'from faster_whisper import WhisperModel',
-      'm = WhisperModel("small.en", device="cpu", compute_type="int8")',
-      'for p in sys.argv[1:]:',
-      '    segs, _ = m.transcribe(p, word_timestamps=True)',
-      '    ws = [[w.word.strip(), round(w.start, 2), round(w.end, 2)] for s in segs for w in s.words]',
-      '    json.dump(ws, open(p[:-4] + ".words.json", "w"))',
-    ].join('\n'),
-  );
-  run('uv', ['run', '--quiet', '--with', 'faster-whisper', 'python', py, ...missing]);
-}
-const words = new Map<string, [string, number, number][]>();
-VO.forEach((l, i) => words.set(l.id, JSON.parse(readFileSync(wordsPath(clips[i]), 'utf8'))));
+const words = new Map<string, ClipWord[]>();
+clipWords(clips).forEach((ws, i) => words.set(VO[i].id, ws));
 const len = (id: string) => {
   const ws = words.get(id)!;
   return ws.length ? ws[ws.length - 1][2] : 0;
