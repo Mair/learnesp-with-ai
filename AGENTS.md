@@ -3,6 +3,12 @@
 This repo is the **only** place where explainer-video work happens. Every
 change goes here: source, timelines, audio builds, renders, docs.
 
+## Asking the course author: one option at a time
+
+When a decision is needed, show **one option**: your recommendation, which the author takes
+or turns down. Never a menu of choices ("(a) … (b) … (c) …"). If the author turns it
+down, offer the next one.
+
 ## Pure ESP-IDF — no Arduino. Ever.
 
 This course is an **ESP-IDF reference**. Every line of code a learner sees is
