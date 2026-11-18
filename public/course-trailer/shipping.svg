@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1b0d46"/><stop offset=".55" stop-color="#0d0527"/><stop offset="1" stop-color="#07031a"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9d4edd" stroke-opacity=".09"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9d4edd" stop-opacity=".22"/><stop offset="1" stop-color="#0a0420" stop-opacity=".88"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="board">
+<rect width="96" height="132" rx="6" fill="#163d2c" stroke="#2c6b4c" stroke-width="1.5"/>
+<path d="M12 22h14v-12h14v12h14v-12h14v12h14" fill="none" stroke="#d9b65a" stroke-width="2.5"/>
+<rect x="22" y="40" width="52" height="70" rx="4" fill="#3f6b5c" stroke="#5f8f7c"/>
+<text x="48" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#dfe">ESP32</text>
+<g fill="#d9b65a"><rect x="-5" y="34" width="7" height="3"/><rect x="-5" y="46" width="7" height="3"/><rect x="-5" y="58" width="7" height="3"/><rect x="-5" y="70" width="7" height="3"/><rect x="-5" y="82" width="7" height="3"/><rect x="-5" y="94" width="7" height="3"/><rect x="-5" y="106" width="7" height="3"/><rect x="94" y="34" width="7" height="3"/><rect x="94" y="46" width="7" height="3"/><rect x="94" y="58" width="7" height="3"/><rect x="94" y="70" width="7" height="3"/><rect x="94" y="82" width="7" height="3"/><rect x="94" y="94" width="7" height="3"/><rect x="94" y="106" width="7" height="3"/></g>
+</g>
+</defs>
+<rect width="800" height="400" fill="url(#bg)"/><rect width="800" height="400" fill="url(#grid)"/>
+<ellipse cx="400" cy="210" rx="260" ry="150" fill="#ff2bd1" opacity=".07" filter="url(#soft)"/>
+<text x="400" y="40" text-anchor="middle" font-size="13" letter-spacing="5" fill="#00e5ff" filter="url(#glow)">SHIPPING</text>
+<g transform="translate(110 100)" stroke-linejoin="round" filter="url(#glow)">
+<path d="M100 0 L200 50 L100 100 L0 50 Z" fill="#ffb02e" fill-opacity=".2" stroke="#ffb02e" stroke-width="3"/>
+<path d="M0 50 V170 L100 220 V100 Z" fill="#ffb02e" fill-opacity=".08" stroke="#ffb02e" stroke-width="3"/>
+<path d="M200 50 V170 L100 220 V100 Z" fill="#ffb02e" fill-opacity=".14" stroke="#ffb02e" stroke-width="3"/>
+<g transform="translate(130 120)"><rect x="-18" y="0" width="40" height="32" rx="5" fill="#07031a" stroke="#00e5ff" stroke-width="3"/><path d="M-10 0 v-10 a12 12 0 0 1 24 0 v10" fill="none" stroke="#00e5ff" stroke-width="3"/></g>
+</g>
+<g transform="translate(120 330)"><rect width="96" height="30" rx="15" fill="#00e5ff" fill-opacity=".12" stroke="#00e5ff"/><text x="48" y="20" text-anchor="middle" font-size="14" fill="#00e5ff">v1.2.0</text></g>
+<g transform="translate(400 80)"><rect width="340" height="250" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="340" height="2.5" fill="#7dffb0" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#7dffb0" fill-opacity=".85">UNIT TESTS</text></g>
+<g font-size="15" transform="translate(424 140)">
+<text fill="#7dffb0">✓ test_led_turns_on</text>
+<text y="34" fill="#7dffb0">✓ test_queue_full_drops</text>
+<text y="68" fill="#7dffb0">✓ test_parse_reading</text>
+<text y="102" fill="#7dffb0">✓ test_nvs_round_trip</text>
+<line x1="0" y1="124" x2="290" y2="124" stroke="#fff" stroke-opacity=".12"/>
+<text y="154" font-size="13" fill="#eef2ff">4 tests · <tspan fill="#7dffb0">0 failures</tspan></text>
+</g></svg>

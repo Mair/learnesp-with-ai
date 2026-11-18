@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1b0d46"/><stop offset=".55" stop-color="#0d0527"/><stop offset="1" stop-color="#07031a"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9d4edd" stroke-opacity=".09"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9d4edd" stop-opacity=".22"/><stop offset="1" stop-color="#0a0420" stop-opacity=".88"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="board">
+<rect width="96" height="132" rx="6" fill="#163d2c" stroke="#2c6b4c" stroke-width="1.5"/>
+<path d="M12 22h14v-12h14v12h14v-12h14v12h14" fill="none" stroke="#d9b65a" stroke-width="2.5"/>
+<rect x="22" y="40" width="52" height="70" rx="4" fill="#3f6b5c" stroke="#5f8f7c"/>
+<text x="48" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#dfe">ESP32</text>
+<g fill="#d9b65a"><rect x="-5" y="34" width="7" height="3"/><rect x="-5" y="46" width="7" height="3"/><rect x="-5" y="58" width="7" height="3"/><rect x="-5" y="70" width="7" height="3"/><rect x="-5" y="82" width="7" height="3"/><rect x="-5" y="94" width="7" height="3"/><rect x="-5" y="106" width="7" height="3"/><rect x="94" y="34" width="7" height="3"/><rect x="94" y="46" width="7" height="3"/><rect x="94" y="58" width="7" height="3"/><rect x="94" y="70" width="7" height="3"/><rect x="94" y="82" width="7" height="3"/><rect x="94" y="94" width="7" height="3"/><rect x="94" y="106" width="7" height="3"/></g>
+</g>
+</defs>
+<rect width="800" height="400" fill="url(#bg)"/><rect width="800" height="400" fill="url(#grid)"/>
+<ellipse cx="400" cy="210" rx="260" ry="150" fill="#ff2bd1" opacity=".07" filter="url(#soft)"/>
+<text x="400" y="40" text-anchor="middle" font-size="13" letter-spacing="5" fill="#00e5ff" filter="url(#glow)">CONNECTIVITY · WI-FI</text>
+<use href="#board" x="70" y="160"/>
+<g fill="none" stroke="#ff2bd1" stroke-width="4" stroke-linecap="round" filter="url(#glow)" transform="translate(118 140)">
+<path d="M-22 -10 A30 30 0 0 1 22 -10"/><path d="M-40 -26 A54 54 0 0 1 40 -26"/><path d="M-58 -42 A78 78 0 0 1 58 -42"/>
+</g>
+<g transform="translate(330 70)">
+<path d="M40 110 a40 40 0 0 1 10 -78 a56 56 0 0 1 104 -4 a44 44 0 0 1 26 82 z" fill="#0a0420" stroke="#00e5ff" stroke-width="3" filter="url(#glow)"/>
+<text x="105" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#00e5ff">MQTT</text>
+</g>
+<g fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="6 6" opacity=".8">
+<path d="M190 210 C260 200 300 170 360 160"/><path d="M190 250 C300 270 420 280 520 270"/>
+</g>
+<g font-size="13">
+<rect x="230" y="112" width="120" height="28" rx="6" fill="#ffb02e" fill-opacity=".12" stroke="#ffb02e" stroke-opacity=".8"/><text x="290" y="131" text-anchor="middle" fill="#ffb02e">temp: 21.5</text>
+</g>
+<g transform="translate(540 170)"><rect width="210" height="180" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="210" height="2.5" fill="#00e5ff" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#00e5ff" fill-opacity=".85">BROWSER</text></g>
+<g transform="translate(560 210)" font-size="12">
+<rect width="170" height="24" rx="12" fill="#fff" fill-opacity=".06"/><text x="12" y="16" fill="#a89fd0">http://esp32.local</text>
+<text x="0" y="60" font-size="13" fill="#eef2ff">LED</text>
+<rect x="110" y="44" width="56" height="26" rx="13" fill="#ffb02e"/><circle cx="153" cy="57" r="10" fill="#07031a"/>
+<text x="0" y="104" font-size="13" fill="#eef2ff">uptime</text><text x="166" y="104" text-anchor="end" fill="#7dffb0">3 h 12 m</text>
+</g></svg>

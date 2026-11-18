@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1b0d46"/><stop offset=".55" stop-color="#0d0527"/><stop offset="1" stop-color="#07031a"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9d4edd" stroke-opacity=".09"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9d4edd" stop-opacity=".22"/><stop offset="1" stop-color="#0a0420" stop-opacity=".88"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="board">
+<rect width="96" height="132" rx="6" fill="#163d2c" stroke="#2c6b4c" stroke-width="1.5"/>
+<path d="M12 22h14v-12h14v12h14v-12h14v12h14" fill="none" stroke="#d9b65a" stroke-width="2.5"/>
+<rect x="22" y="40" width="52" height="70" rx="4" fill="#3f6b5c" stroke="#5f8f7c"/>
+<text x="48" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#dfe">ESP32</text>
+<g fill="#d9b65a"><rect x="-5" y="34" width="7" height="3"/><rect x="-5" y="46" width="7" height="3"/><rect x="-5" y="58" width="7" height="3"/><rect x="-5" y="70" width="7" height="3"/><rect x="-5" y="82" width="7" height="3"/><rect x="-5" y="94" width="7" height="3"/><rect x="-5" y="106" width="7" height="3"/><rect x="94" y="34" width="7" height="3"/><rect x="94" y="46" width="7" height="3"/><rect x="94" y="58" width="7" height="3"/><rect x="94" y="70" width="7" height="3"/><rect x="94" y="82" width="7" height="3"/><rect x="94" y="94" width="7" height="3"/><rect x="94" y="106" width="7" height="3"/></g>
+</g>
+</defs>
+<rect width="800" height="400" fill="url(#bg)"/><rect width="800" height="400" fill="url(#grid)"/>
+<ellipse cx="400" cy="210" rx="260" ry="150" fill="#ff2bd1" opacity=".07" filter="url(#soft)"/>
+<text x="400" y="40" text-anchor="middle" font-size="13" letter-spacing="5" fill="#00e5ff" filter="url(#glow)">ADVANCED FREERTOS</text>
+<g transform="translate(50 70)"><rect width="520" height="260" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="520" height="2.5" fill="#00e5ff" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#00e5ff" fill-opacity=".85">TWO CORES · SIMPLIFIED</text></g>
+<g font-size="12" transform="translate(76 130)">
+<text y="22" fill="#a89fd0">CPU 0</text><text y="102" fill="#a89fd0">CPU 1</text>
+<rect x="60" width="410" height="34" rx="6" fill="#fff" fill-opacity=".04"/>
+<rect x="60" y="80" width="410" height="34" rx="6" fill="#fff" fill-opacity=".04"/>
+<g filter="url(#glow)">
+<rect x="66" y="5" width="40" height="24" rx="4" fill="#ff6ec7"/><rect x="122" y="5" width="30" height="24" rx="4" fill="#00e5ff"/><rect x="170" y="5" width="56" height="24" rx="4" fill="#ffb02e"/><rect x="246" y="5" width="30" height="24" rx="4" fill="#00e5ff"/><rect x="296" y="5" width="40" height="24" rx="4" fill="#ff6ec7"/><rect x="356" y="5" width="56" height="24" rx="4" fill="#ffb02e"/><rect x="430" y="5" width="30" height="24" rx="4" fill="#00e5ff"/>
+<rect x="66" y="85" width="70" height="24" rx="4" fill="#ffb02e"/><rect x="160" y="85" width="40" height="24" rx="4" fill="#00e5ff"/><rect x="226" y="85" width="70" height="24" rx="4" fill="#ff6ec7"/><rect x="330" y="85" width="40" height="24" rx="4" fill="#00e5ff"/><rect x="396" y="85" width="64" height="24" rx="4" fill="#ffb02e"/>
+</g>
+<line x1="60" y1="160" x2="470" y2="160" stroke="#00e5ff" stroke-opacity=".5"/>
+<text x="60" y="180" fill="#a89fd0" font-size="10">0 ms</text><text x="470" y="180" text-anchor="end" fill="#a89fd0" font-size="10">time →</text>
+</g>
+<g transform="translate(600 70)"><rect width="150" height="260" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="150" height="2.5" fill="#ffb02e" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#ffb02e" fill-opacity=".85">TIMER</text></g>
+<g transform="translate(675 200)" filter="url(#glow)">
+<circle r="50" fill="#0a0420" stroke="#00e5ff" stroke-width="3"/>
+<path d="M0 0 V-34" stroke="#eef2ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 0 L24 14" stroke="#ffb02e" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 -50 A50 50 0 0 1 43 25" fill="none" stroke="#ffb02e" stroke-width="5"/>
+<circle r="4" fill="#eef2ff"/>
+</g></svg>

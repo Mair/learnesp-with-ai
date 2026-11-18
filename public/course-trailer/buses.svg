@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1b0d46"/><stop offset=".55" stop-color="#0d0527"/><stop offset="1" stop-color="#07031a"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9d4edd" stroke-opacity=".09"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9d4edd" stop-opacity=".22"/><stop offset="1" stop-color="#0a0420" stop-opacity=".88"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="board">
+<rect width="96" height="132" rx="6" fill="#163d2c" stroke="#2c6b4c" stroke-width="1.5"/>
+<path d="M12 22h14v-12h14v12h14v-12h14v12h14" fill="none" stroke="#d9b65a" stroke-width="2.5"/>
+<rect x="22" y="40" width="52" height="70" rx="4" fill="#3f6b5c" stroke="#5f8f7c"/>
+<text x="48" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#dfe">ESP32</text>
+<g fill="#d9b65a"><rect x="-5" y="34" width="7" height="3"/><rect x="-5" y="46" width="7" height="3"/><rect x="-5" y="58" width="7" height="3"/><rect x="-5" y="70" width="7" height="3"/><rect x="-5" y="82" width="7" height="3"/><rect x="-5" y="94" width="7" height="3"/><rect x="-5" y="106" width="7" height="3"/><rect x="94" y="34" width="7" height="3"/><rect x="94" y="46" width="7" height="3"/><rect x="94" y="58" width="7" height="3"/><rect x="94" y="70" width="7" height="3"/><rect x="94" y="82" width="7" height="3"/><rect x="94" y="94" width="7" height="3"/><rect x="94" y="106" width="7" height="3"/></g>
+</g>
+</defs>
+<rect width="800" height="400" fill="url(#bg)"/><rect width="800" height="400" fill="url(#grid)"/>
+<ellipse cx="400" cy="210" rx="260" ry="150" fill="#ff2bd1" opacity=".07" filter="url(#soft)"/>
+<text x="400" y="40" text-anchor="middle" font-size="13" letter-spacing="5" fill="#00e5ff" filter="url(#glow)">BUSES · UART · I2C · SPI</text>
+<use href="#board" x="56" y="134"/>
+<g font-size="11" fill="#ff6ec7">
+<text x="460" y="116">UART TX</text><text x="460" y="166">I2C SDA</text><text x="460" y="218">I2C SCL</text><text x="420" y="284">SPI CLK</text>
+</g>
+<g fill="none" stroke="#ff2bd1" stroke-width="2.5" filter="url(#glow)">
+<path d="M156 150 H170 V122 H250 V102 H280 V122 H330 V102 H390 V122 H410 V102 H440 V122 H540"/>
+<path d="M156 180 H250 V172 H270 V192 H300 V172 H340 V192 H360 V172 H400 V192 H440 V172 H540"/>
+<path d="M156 210 H250 V224 H262 V244 H278 V224 H294 V244 H310 V224 H326 V244 H342 V224 H358 V244 H374 V224 H390 V244 H406 V224 H422 V244 H540"/>
+<path d="M156 240 H170 V290 H250 V290 H260 V310 H270 V290 H280 V310 H290 V290 H300 V310 H310 V290 H320 V310 H330 V290 H340 V310 H350 V290 H360 V310 H370 V290 H380 V310 H390 V290 H400 V310 H540"/>
+</g>
+<g transform="translate(560 90)"><rect width="190" height="230" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="190" height="2.5" fill="#00e5ff" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#00e5ff" fill-opacity=".85">DISPLAY</text></g>
+<g transform="translate(655 225)">
+<path d="M-60 30 A70 70 0 1 1 60 30" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="12" stroke-linecap="round"/>
+<path d="M-60 30 A70 70 0 0 1 40 -50" fill="none" stroke="#ffb02e" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+<text y="8" text-anchor="middle" font-size="30" font-weight="700" fill="#ffb02e">72%</text>
+<text y="34" text-anchor="middle" font-size="11" fill="#a89fd0">humidity</text>
+</g></svg>
