@@ -48,6 +48,14 @@ recording. `voices/<name>/voice.json` holds the settings (`model`: `turbo` or `o
 the reference recording beside it; the recording stays out of git, so a fresh clone needs it
 copied in. `chatterbox:mair` is the course author's own voice, on the Turbo model: the original
 model pulled his South African accent towards American, and the multilingual one read "LED" as "lead".
+Its recording is `ref-2.wav` (18 Nov 2026, 35.6 s, natural talk about the course); the first one,
+`ref.wav`, is kept for comparison.
+
+- **Re-recording the voice:** save the new take under a **new file name** and point `voice.json`
+  at it. The cache key holds the recording's path, not its sound, so a take recorded over the old
+  file keeps playing the old clips. Trim the silence and noise after the last word. Before
+  switching, voice a few real lines from a timeline (with their `say` spellings) in both
+  recordings and listen; a made-up test sentence can come out garbled when real lines don't.
 
 - Chatterbox runs locally on the GPU from its own Python environment: `uv venv
   ~/.cache/chatterbox-env --python 3.11`, then `uv pip install chatterbox-tts "setuptools<81"`
@@ -69,5 +77,7 @@ model pulled his South African accent towards American, and the multilingual one
   Whisper can skip a few seconds that are really there.
 - The same seed gave the same clip twice on one machine; another machine or another torch may
   not, so treat `.cache/vo` as the record of what was timed.
+- If another program holds the GPU (the `voxtype` dictation daemon takes 3.4 GB), it runs out of
+  memory; `CUDA_VISIBLE_DEVICES=""` runs it on the CPU instead, slower but fine for a few lines.
 - Never run it alongside a three.js render on the GPU: the card ran out of memory once and the
   machine locked. Every clip carries Resemble's inaudible watermark.
