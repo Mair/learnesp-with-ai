@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn ESP32 with AI · a new course by Mair Swartz</title>
+<meta name="description" content="Build ESP32 projects with an AI agent, and learn enough about the ESP32 to check what it builds. A new course by Mair Swartz, creator of Learn ESP32.">
+<meta property="og:title" content="Learn ESP32 with AI">
+<meta property="og:description" content="Build ESP32 projects with an AI agent, and learn enough to check what it builds. A new course by Mair Swartz.">
+<meta property="og:image" content="/assets/video/course-trailer-short.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/css/house.css">
+<link rel="stylesheet" href="/css/home.css">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/assets/favicon.svg" alt=""> learn<b>esp32</b><span class="with">with <b>AI</b></span></a>
+  <nav aria-label="Sections">
+    <a href="#why">Why</a>
+    <a href="#how">How</a>
+    <a href="#plan">The plan</a>
+    <a href="#about">About</a>
+    <a class="btn primary" href="#join">Join the waitlist</a>
+  </nav>
+</header>
+
+<main>
+  <div class="trace" aria-hidden="true"><div class="lit" id="lit"></div></div>
+
+  <!-- hero -->
+  <section class="wrap hero" id="top">
+    <div>
+      <div class="kicker rise d1">A new course by Mair Swartz</div>
+      <h1 class="rise d2">Learn ESP32 <span class="grad">with AI</span></h1>
+      <p class="lede rise d3">Build real ESP32 projects with an <em>AI agent</em>, a program that writes code from what you ask in plain words. And learn enough about the ESP32 to tell it what you’re aiming for, and check what it builds.</p>
+      <div class="cta rise d4">
+        <a class="btn primary" href="#join">Join the waitlist <span aria-hidden="true">→</span></a>
+        <button class="btn" type="button" id="watch"><span aria-hidden="true">▶</span> Watch the trailer</button>
+      </div>
+      <div class="facts rise d5" aria-label="At a glance">
+        <span>plain ESP-IDF</span><span>in C</span><span>animated, one idea at a time</span><span>no experience needed</span>
+      </div>
+    </div>
+    <div class="rise d3">
+      <div class="player" id="player" style="--px: 62%; --py: 55%">
+        <video id="trailer" src="/assets/video/course-trailer-short.mp4" poster="/assets/video/course-trailer-short.jpg" preload="metadata" playsinline aria-label="Course trailer, 1 minute, captions included"></video>
+        <button class="play" type="button" aria-label="Play the trailer"><span aria-hidden="true">▶</span></button>
+        <span class="len" aria-hidden="true">1:00 · captions on</span>
+      </div>
+      <div class="player-note">Prefer the long version? <a href="/survey/">Watch the full trailer (2:23)</a></div>
+    </div>
+  </section>
+
+  <!-- 01 · why -->
+  <section class="wrap sec reveal" id="why">
+    <div class="pin"><i>IO1</i>Why this course</div>
+    <h2>AI writes the code. <span class="grad">You still need to know what it should build.</span></h2>
+    <p class="lede">An agent builds exactly what you ask for. It doesn’t know what you’re aiming for, unless you can tell it, and check.</p>
+    <div class="story">
+      <figure class="frame">
+        <img src="/assets/home/story-36.6.jpg" alt="The agent's program: the letterbox flap opens and the LED lights" loading="lazy">
+        <figcaption><b>You ask, and it works.</b>“Light the LED when the letterbox flap opens.” The agent writes the program in seconds, and the LED lights.</figcaption>
+      </figure>
+      <figure class="frame bad">
+        <img src="/assets/home/story-50.8.jpg" alt="By the gate on a battery, the program keeps the chip awake: flat in days" loading="lazy">
+        <figcaption><b>But it didn’t know your goal.</b>The letterbox is by the gate, on a battery. A chip that stays awake checking the flap drains it in days.</figcaption>
+      </figure>
+      <figure class="frame good">
+        <img src="/assets/home/story-55.6.jpg" alt="The chip sleeps until the flap opens: the battery lasts months" loading="lazy">
+        <figcaption><b>The right program is a different shape.</b>To last for months, the chip has to sleep until the flap opens. That’s a whole different program.</figcaption>
+      </figure>
+    </div>
+    <div class="verdict">
+      <div class="steps" aria-hidden="true"><span class="g">your goal</span><i>→</i><span class="a">the AI agent</span><i>→</i><span class="c">✓ you check it</span></div>
+      <p>This course shows you how the ESP32 works, one idea at a time, so you can tell the agent your goal and check what it builds.</p>
+    </div>
+  </section>
+
+  <!-- 02 · how -->
+  <section class="wrap sec reveal" id="how">
+    <div class="pin"><i>IO2</i>How it’s taught</div>
+    <h2>Every topic, three ways</h2>
+    <p class="lede">Each module is a group of videos on one topic. You see the idea, watch it built, then see it work.</p>
+    <div class="ways">
+      <article class="way">
+        <div class="media"><video src="/assets/clips/pwm-saw.mp4" poster="/assets/thumb/pwm-saw.jpg" autoplay muted loop playsinline aria-label="A clip from the PWM video"></video></div>
+        <div class="txt"><div class="n">01 · THEORY</div><h3>Animated videos</h3><p>Each idea drawn out: every call, every argument, and what the pin actually does.</p></div>
+      </article>
+      <article class="way build">
+        <div class="media"><img src="/assets/thumb/vscode-code.jpg" alt="VS Code with an ESP-IDF project" loading="lazy"></div>
+        <div class="txt"><div class="n">02 · BUILD</div><h3>An AI agent builds it</h3><p>From a prompt, an AI agent builds a real app with those ideas, in VS Code.</p></div>
+      </article>
+      <article class="way bench">
+        <div class="media"><img src="/assets/art/bench.svg" alt="" loading="lazy"></div>
+        <div class="txt"><div class="n">03 · ON THE BENCH</div><h3>The real board</h3><p>When there’s something to see, the real board does it, on camera.</p></div>
+      </article>
+    </div>
+    <div class="code-row" aria-label="What the code is">
+      <span><b>ESP-IDF</b> · Espressif’s own toolkit</span><span><b>C</b> · the language</span><span><b>every new word</b> · explained the first time</span>
+    </div>
+  </section>
+
+  <!-- 03 · the plan so far -->
+  <section class="wrap sec reveal" id="plan">
+    <div class="pin"><i>IO3</i>The plan so far</div>
+    <div class="plan-head">
+      <div>
+        <h2>Thirteen modules, from your first LED to battery power</h2>
+        <p class="lede">This is the plan as it stands. It can change, and you can help shape it.</p>
+      </div>
+      <a class="btn" href="/survey/">Take the 2-minute survey <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <!-- 04 · about -->
+  <section class="wrap sec reveal" id="about">
+    <div class="pin"><i>IO4</i>Who’s teaching</div>
+    <div class="about" style="margin-top: 22px">
+      <div class="avatar" aria-hidden="true">MS</div>
+      <div>
+        <div class="kicker amber">Creator of Learn ESP32</div>
+        <h2>Mair Swartz</h2>
+        <p class="lede" style="margin:0">I made <a href="https://learnesp32.com" rel="noopener">Learn ESP32</a>, a course that has taught thousands of people to program the ESP32 with ESP-IDF.</p>
+        <blockquote>Today, more and more of that code is written by AI, and AI can build the wrong thing. So I’ve made a new course.<cite>Mair, in the trailer</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · waitlist -->
+  <section class="wrap sec reveal" id="join">
+    <div class="join" id="joinBox">
+      <div class="pin" style="justify-content:center"><i>IO5</i>Be first in</div>
+      <h2>Join the waitlist</h2>
+      <p class="lede">Leave your email and you’ll hear when Learn ESP32 with AI opens.</p>
+      <form id="joinForm" novalidate>
+        <label class="sr-only" for="email">Email address</label>
+        <input class="field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <!-- honeypot: hidden from people, filled in by bots; the server drops anything that sets it -->
+        <input class="honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Join</button>
+      </form>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="done" role="status"><div class="tick">✓</div><p>You’re on the list.</p></div>
+      <p class="small">Only news about this course. Or <a href="/survey/">tell us what you want to learn</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Learn ESP32 with AI · © 2026 Mair Swartz</span>
+    <span><a href="https://learnesp32.com" rel="noopener">The original Learn ESP32</a> · <a href="/survey/">Course survey</a></span>
+  </div>
+</footer>
+
+<script src="/survey/js/survey.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Survey prototypes · learnesp32</title>
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/house.css">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/house.css">
 <style>
   .wrap { width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
   .hero { padding: clamp(50px, 10vh, 110px) 0 50px; max-width: 900px; }
@@ -57,7 +57,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <a class="brand" href="index.html"><img src="../assets/favicon.svg" alt=""> learn<b>esp32</b></a>
   <span class="tag">Survey · prototypes (A chosen)</span>
 </header>
 
@@ -70,7 +70,7 @@
 
   <div class="protos">
     <a class="proto rise d3" href="index.html" style="--accent: var(--pink)">
-      <div class="shot"><img src="assets/shots/a.jpg" alt="Prototype A screenshot"><span class="letter">A</span></div>
+      <div class="shot"><img src="../assets/shots/a.jpg" alt="Prototype A screenshot"><span class="letter">A</span></div>
       <div class="body">
         <div class="kicker">Prototype A</div>
         <h2>The long scroll</h2>
@@ -80,7 +80,7 @@
       </div>
     </a>
     <a class="proto rise d4" href="b-steps.html" style="--accent: var(--cyan)">
-      <div class="shot"><img src="assets/shots/b.jpg" alt="Prototype B screenshot"><span class="letter">B</span></div>
+      <div class="shot"><img src="../assets/shots/b.jpg" alt="Prototype B screenshot"><span class="letter">B</span></div>
       <div class="body">
         <div class="kicker">Prototype B</div>
         <h2>One at a time</h2>
@@ -90,7 +90,7 @@
       </div>
     </a>
     <a class="proto rise d5" href="c-budget.html" style="--accent: var(--amber)">
-      <div class="shot"><img src="assets/shots/c.jpg" alt="Prototype C screenshot"><span class="letter">C</span></div>
+      <div class="shot"><img src="../assets/shots/c.jpg" alt="Prototype C screenshot"><span class="letter">C</span></div>
       <div class="body">
         <div class="kicker">Prototype C</div>
         <h2>Spend 100 points</h2>
@@ -155,7 +155,7 @@
     ['art/adv-freertos.svg', 'advanced FreeRTOS', 'drawn'], ['art/low-power.svg', 'low power', 'drawn'], ['art/shipping.svg', 'shipping', 'drawn'],
     ['art/bench.svg', 'bench camera', 'drawn'], ['thumb/vscode-code.jpg', 'first project', 'real'], ['thumb/kit.jpg', 'parts list', 'real'],
   ];
-  document.getElementById('agrid').innerHTML = items.map(([src, cap, kind]) => `<figure><img src="assets/${src}" alt=""><figcaption class="${kind}">${cap}</figcaption></figure>`).join('');
+  document.getElementById('agrid').innerHTML = items.map(([src, cap, kind]) => `<figure><img src="../assets/${src}" alt=""><figcaption class="${kind}">${cap}</figcaption></figure>`).join('');
   document.getElementById('count').textContent = `${S.modules.length} topics · ${items.filter((i) => i[2] === 'real').length} video stills · ${items.filter((i) => i[2] === 'drawn').length} drawings`;
   document.getElementById('preview').addEventListener('click', () => {
     if (!localStorage.getItem('learnesp32-survey')) {

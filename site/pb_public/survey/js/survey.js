@@ -2,7 +2,7 @@
    also work when opened straight from disk (file://).
    Every prototype asks the same questions, so the answers are comparable. */
 (function () {
-  const A = 'assets/';
+  const A = '../assets/';
 
   /* The topic map as it stands today (AGENTS.md "Course order").
      The survey shows it as a list to react to, never as a promise. */
@@ -59,10 +59,9 @@
 
   const KEY = 'learnesp32-survey';
 
-  /* Where answers go. null = keep them in this browser only (prototype).
-     Set to a form backend URL (Formspree, Tally webhook, your own endpoint)
-     and every page POSTs the same JSON. */
-  const endpoint = null;
+  /* Where answers go: the site's PocketBase (site/pb_migrations, collection survey_responses).
+     Opened straight from disk (file://) there is no server, so answers stay in this browser. */
+  const endpoint = location.protocol.startsWith('http') ? '/api/collections/survey_responses/records' : null;
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
@@ -70,11 +69,25 @@
   function save(answers) {
     localStorage.setItem(KEY, JSON.stringify(answers));
   }
+  /* Saves the answers in this browser, sends them to PocketBase, then shows the thank-you page.
+     `website` is the hidden honeypot field (people never see it; bots fill it in). */
   async function submit(answers, variant) {
     const payload = { ...answers, variant, submittedAt: new Date().toISOString() };
     save(payload);
     if (endpoint) {
-      await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const note = document.getElementById('sendNote');
+      const honey = document.querySelector('input[name="website"]');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ answers: payload, variant, email: (answers.email || '').trim(), website: honey ? honey.value : '' }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        if (note) note.textContent = 'Sorry, that didn’t send. Your answers are kept in this browser: try again in a minute.';
+        return;
+      }
     }
     location.href = 'thanks.html';
   }

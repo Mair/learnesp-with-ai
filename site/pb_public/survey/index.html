@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What should the course cover? · learnesp32 survey</title>
 <meta name="description" content="A two-minute survey: tell us which ESP-IDF topics you want covered.">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/house.css">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/house.css">
 <style>
   .wrap { width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
 
@@ -188,7 +188,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <a class="brand" href="index.html"><img src="../assets/favicon.svg" alt=""> learn<b>esp32</b></a>
   <span class="tag">Learn ESP32 with AI · course survey</span>
 </header>
 
@@ -197,7 +197,7 @@
     <div class="kicker">Learn ESP32 with AI · watch first</div>
     <h2>Why this course, and how it works</h2>
     <div class="player" id="player">
-      <video id="trailer" src="assets/video/course-trailer.mp4" poster="assets/video/course-trailer.jpg" preload="metadata" playsinline aria-label="Course trailer, 2 minutes 23 seconds, captions included"></video>
+      <video id="trailer" src="../assets/video/course-trailer.mp4" poster="assets/video/course-trailer.jpg" preload="metadata" playsinline aria-label="Course trailer, 2 minutes 23 seconds, captions included"></video>
       <button class="play" type="button" aria-label="Play the course trailer"><span aria-hidden="true">▶</span></button>
       <span class="len" aria-hidden="true">2:23 · captions on</span>
     </div>
@@ -217,12 +217,12 @@
       </div>
     </div>
     <div class="collage rise d3" id="collage">
-      <div class="screen s2"><img src="assets/img/interrupt-title.jpg" alt="The INTERRUPT title card from the GPIO interrupts video"></div>
+      <div class="screen s2"><img src="../assets/img/interrupt-title.jpg" alt="The INTERRUPT title card from the GPIO interrupts video"></div>
       <div class="screen main">
-        <video src="assets/clips/pwm-saw.mp4" poster="assets/img/pwm-saw.jpg" autoplay muted loop playsinline aria-label="The PWM video: a counter sawtooth, your duty line, and the pin's square wave"></video>
+        <video src="../assets/clips/pwm-saw.mp4" poster="assets/img/pwm-saw.jpg" autoplay muted loop playsinline aria-label="The PWM video: a counter sawtooth, your duty line, and the pin's square wave"></video>
         <span class="badge">from the PWM video</span>
       </div>
-      <div class="screen s1"><img src="assets/img/freertos-title.jpg" alt="The FreeRTOS title card"></div>
+      <div class="screen s1"><img src="../assets/img/freertos-title.jpg" alt="The FreeRTOS title card"></div>
       <div class="led" aria-hidden="true"></div>
     </div>
   </section>
@@ -231,6 +231,8 @@
   <div class="strip-cap">Stills from the course videos</div>
 
   <form class="form" id="form" novalidate>
+    <!-- honeypot: hidden from people, filled in by bots; the server drops anything that sets it -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <nav class="rail" aria-label="Sections">
       <a href="#about" data-sec="about"><span class="pin">IO1</span>About you</a>
       <a href="#topics" data-sec="topics"><span class="pin">IO2</span>Topics</a>
@@ -312,7 +314,7 @@
           </div>
           <div class="send">
             <button class="btn primary" type="submit">Send my answers <span aria-hidden="true">→</span></button>
-            <small id="sendNote">Not connected yet: answers are saved in this browser only.</small>
+            <small id="sendNote">Your answers go straight to Mair. Nothing else is collected.</small>
           </div>
         </div>
       </section>
@@ -333,7 +335,7 @@
 
   /* film strip (doubled for a seamless loop) */
   const stills = ['gpio-title', 'board-circuit', 'gpio-blink', 'freertos-title', 'freertos-scheduler', 'queue', 'peripherals', 'pwm-saw', 'interrupt-bounce', 'pwm-title', 'kit'];
-  $('#strip').innerHTML = [...stills, ...stills].map((s) => `<img src="assets/thumb/${s}.jpg" alt="" loading="lazy">`).join('');
+  $('#strip').innerHTML = [...stills, ...stills].map((s) => `<img src="../assets/thumb/${s}.jpg" alt="" loading="lazy">`).join('');
 
   /* experience */
   $('#exp').innerHTML = S.experience.map((e) => `

@@ -1,5 +1,5 @@
 // Screenshot the survey prototypes (QA + gallery thumbnails).
-// Usage: node survey/tools/shoot.mjs [outDir]   (serves survey/ itself on a free port)
+// Usage: node site/tools/shoot.mjs [outDir]   (serves site/pb_public itself on a free port)
 // Set CHROME=/path/to/chrome if Playwright's bundled browser isn't installed.
 import { chromium } from '../../node_modules/playwright-core/index.mjs';
 import http from 'node:http';
@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// serves site/pb_public; the survey pages are under survey/
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'pb_public');
 const out = path.resolve(process.argv[2] || '/tmp/survey-shots');
 fs.mkdirSync(out, { recursive: true });
 
@@ -47,7 +48,7 @@ async function revealAll(p) {
 const only = process.env.ONLY;
 const jobs = {
   async a() {
-    const p = await page('index.html');
+    const p = await page('survey/index.html');
     await p.screenshot({ path: `${out}/a-hero.png` });
     // fill some answers
     await p.click('#exp label:nth-child(2)');
@@ -64,12 +65,12 @@ const jobs = {
     await wait(700);
     await p.screenshot({ path: `${out}/a-topics.png` });
     await p.context().close();
-    const m = await page('index.html', { w: 390, h: 844, mobile: true });
+    const m = await page('survey/index.html', { w: 390, h: 844, mobile: true });
     await m.screenshot({ path: `${out}/a-mobile.png` });
     await m.context().close();
   },
   async b() {
-    const p = await page('b-steps.html');
+    const p = await page('survey/b-steps.html');
     const k = async (key, ms = 650) => { await p.keyboard.press(key); await wait(ms); };
     await p.screenshot({ path: `${out}/b-0.png` });
     await k('Enter'); await p.screenshot({ path: `${out}/b-1.png` });
@@ -96,14 +97,14 @@ const jobs = {
     await p.click('#next'); await wait(900);
     await p.screenshot({ path: `${out}/b-8.png` });
     await p.context().close();
-    const m = await page('b-steps.html', { w: 390, h: 844, mobile: true });
+    const m = await page('survey/b-steps.html', { w: 390, h: 844, mobile: true });
     await m.screenshot({ path: `${out}/b-mobile.png` });
     await m.click('[data-next]'); await wait(800);
     await m.screenshot({ path: `${out}/b-mobile-1.png` });
     await m.context().close();
   },
   async c() {
-    const p = await page('c-budget.html');
+    const p = await page('survey/c-budget.html');
     await p.screenshot({ path: `${out}/c-0.png` });
     const plus = async (id, n) => { for (let i = 0; i < n; i++) await p.click(`.row[data-id="${id}"] .plus`); };
     await plus('advanced-gpio', 5); await plus('buses', 4); await plus('freertos', 3); await plus('connectivity', 4); await plus('storage', 2);
@@ -114,22 +115,22 @@ const jobs = {
     await revealAll(p);
     await p.screenshot({ path: `${out}/c-full.png`, fullPage: true });
     await p.context().close();
-    const m = await page('c-budget.html', { w: 390, h: 844, mobile: true });
+    const m = await page('survey/c-budget.html', { w: 390, h: 844, mobile: true });
     await m.screenshot({ path: `${out}/c-mobile.png` });
     await m.context().close();
   },
   async thanks() {
-    const p = await page('index.html');
+    const p = await page('survey/index.html');
     await p.evaluate(() => localStorage.setItem('learnesp32-survey', JSON.stringify({
       experience: 'hobby', boards: ['ESP32-S3', 'ESP32'], ratings: { buses: 'must', freertos: 'must', 'advanced-gpio': 'must', storage: 'nice' },
       topPick: 'buses', extras: ['Camera', 'LoRa'], length: 'mid', formats: { theory: 5, build: 4, bench: 3 }, variant: 'index',
     })));
-    await p.goto(base + 'thanks.html', { waitUntil: 'networkidle' }); await wait(2500);
+    await p.goto(base + 'survey/thanks.html', { waitUntil: 'networkidle' }); await wait(2500);
     await p.screenshot({ path: `${out}/thanks.png` });
     await p.context().close();
   },
   async prototypes() { // the prototypes gallery
-    const p = await page('prototypes.html');
+    const p = await page('survey/prototypes.html');
     await revealAll(p);
     await p.screenshot({ path: `${out}/prototypes.png`, fullPage: true });
     await p.context().close();
@@ -142,7 +143,7 @@ const jobs = {
       ['b', 'b-steps.html', async (p) => { await p.keyboard.press('Enter'); await wait(500); await p.keyboard.press('2'); await wait(800); await p.keyboard.press('Enter'); await wait(600); await p.keyboard.press('Control+Enter'); await wait(900); await p.keyboard.press('3'); await wait(900); }],
       ['c', 'c-budget.html', async (p) => { for (const [id, n] of [['advanced-gpio', 5], ['buses', 4], ['freertos', 3], ['connectivity', 3]]) for (let i = 0; i < n; i++) await p.click(`.row[data-id="${id}"] .plus`); await wait(700); }],
     ]) {
-      const p = await page(url, { w: 1440, h: 900 });
+      const p = await page('survey/' + url, { w: 1440, h: 900 });
       if (act) await act(p);
       await p.screenshot({ path: `${dir}/${name}.jpg`, type: 'jpeg', quality: 80 });
       await p.context().close();

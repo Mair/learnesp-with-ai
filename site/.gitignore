@@ -1,0 +1,3 @@
+# the PocketBase binary (./setup.sh downloads it) and the live database
+pocketbase
+pb_data/

@@ -1,5 +1,8 @@
 # Course survey
 
+Part of the website (`README.md`): the pages are in `pb_public/survey/`, sharing `pb_public/css/` and
+`pb_public/assets/` with the homepage. Answers go to PocketBase (`survey_responses`).
+
 A static site to ask learners which topics the course should cover. It uses the video house
 style (palette, type and colour meanings from `src/theme/palette.ts` and
 `.pi/skills/explainer-video/STYLE.md`).
@@ -21,19 +24,22 @@ style (palette, type and colour meanings from `src/theme/palette.ts` and
 
 ## Run
 
-Open `index.html` (the survey) directly, or serve the folder: `python3 -m http.server -d survey 8000`.
+Run the site (`./pocketbase serve`, see `README.md`) and open `/survey/`. Opened straight from disk,
+the pages still work, but answers stay in the browser.
 
-QA screenshots: `node survey/tools/shoot.mjs` (`ONLY=a,b,c,thanks,prototypes`; `ONLY=thumbs` rewrites
+QA screenshots: `node site/tools/shoot.mjs` (`ONLY=a,b,c,thanks,prototypes`; `ONLY=thumbs` rewrites
 `assets/shots/`). If Playwright's bundled Chromium is missing, set `CHROME=/path/to/chrome`.
 
 ## Going live
 
-1. ~~Pick a prototype~~: **A** (18 Nov 2026). After a new trailer render, refresh its web copy:
-   `ffmpeg -i out/promo/course-trailer.mp4 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart survey/assets/video/course-trailer.mp4`.
-2. Set `endpoint` in `js/survey.js` to a form backend URL. Every page POSTs the same JSON:
-   `{ experience, boards[], build, ratings{id: skip|nice|must} | points{id: n}, topPick, extras[], extraText, length, formats{id: 1–5}, email, variant, submittedAt }`.
-   With `endpoint = null` (as now) the answers stay in the browser's `localStorage`.
-3. Host the folder on any static host.
+1. ~~Pick a prototype~~: **A** (18 Nov 2026), now `survey/index.html`, with the full trailer at the
+   top. After a new trailer render, refresh its web copy (`README.md`, "After a new trailer render").
+2. ~~Choose a backend~~: **PocketBase** (`README.md`). Every page POSTs
+   `{ answers, variant, email, website }` to `/api/collections/survey_responses/records`, where
+   `answers` = `{ experience, boards[], build, ratings{id: skip|nice|must} | points{id: n}, topPick,
+   extras[], extraText, length, formats{id: 1–5}, email, variant, submittedAt }` and `website` is
+   the honeypot. Opened from disk (`file://`), answers stay in the browser's `localStorage`.
+3. Host it with the rest of the site.
 
 ## Rules the copy follows
 

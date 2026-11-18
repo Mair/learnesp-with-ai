@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you · learnesp32 survey</title>
-<link rel="icon" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/house.css">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/house.css">
 <style>
   body { display: grid; grid-template-rows: auto 1fr auto; }
   main { display: grid; place-items: center; text-align: center; padding: 40px 20px 60px; }
@@ -33,7 +33,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <a class="brand" href="index.html"><img src="../assets/favicon.svg" alt=""> learn<b>esp32</b></a>
   <span class="tag">Survey · done</span>
 </header>
 <main>
@@ -87,7 +87,7 @@
     try { await navigator.clipboard.writeText(url); document.getElementById('note').textContent = 'Copied: ' + url; }
     catch { document.getElementById('note').textContent = url; }
   });
-  if (!S.endpoint) document.getElementById('note').textContent = 'Not connected yet: these answers are stored in this browser only.';
+  document.getElementById('note').textContent = S.endpoint ? 'Sent. A copy is kept in this browser too.' : 'Opened from disk: these answers are stored in this browser only.';
 })();
 </script>
 </body>
