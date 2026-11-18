@@ -54,7 +54,7 @@
     <div class="recap rise d4" id="recap"></div>
     <div class="acts rise d5">
       <button class="btn primary" id="share">Copy the link for a friend</button>
-      <a class="btn ghost" href="index.html">All prototypes</a>
+      <a class="btn ghost" href="index.html">Back to the survey</a>
     </div>
     <p class="note" id="note"></p>
   </div>
@@ -80,14 +80,14 @@
   const el = document.getElementById('recap');
   el.innerHTML = rows.length
     ? rows.map(([k, v, amb]) => `<span class="k">${k}</span><span class="a">→</span><span class="v${amb ? ' amber' : ''}">${String(v).replace(/</g, '&lt;')}</span>`).join('') + '<span class="k">next</span><span class="a">→</span><span class="v">pass it on to someone who builds with an ESP32</span>'
-    : '<span class="empty">No answers found in this browser. Try one of the prototypes first.</span>';
+    : '<span class="empty">No answers found in this browser. Take the survey first.</span>';
   const variant = a.variant ? a.variant + '.html' : 'index.html';
   document.getElementById('share').addEventListener('click', async () => {
     const url = new URL(variant, location.href).href;
     try { await navigator.clipboard.writeText(url); document.getElementById('note').textContent = 'Copied: ' + url; }
     catch { document.getElementById('note').textContent = url; }
   });
-  if (!S.endpoint) document.getElementById('note').textContent = 'Prototype: these answers are stored in this browser only.';
+  if (!S.endpoint) document.getElementById('note').textContent = 'Not connected yet: these answers are stored in this browser only.';
 })();
 </script>
 </body>

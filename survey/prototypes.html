@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey prototypes · learnesp32</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/house.css">
+<style>
+  .wrap { width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
+  .hero { padding: clamp(50px, 10vh, 110px) 0 50px; max-width: 900px; }
+  .hero h1 { margin: 16px 0 22px; }
+
+  .protos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .proto { --accent: var(--cyan); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); transition: transform .35s var(--ease), border-color .3s, box-shadow .3s; }
+  .proto:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 50px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .proto .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .proto .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+  .proto:hover .shot img { transform: scale(1.04); }
+  .proto .letter { position: absolute; left: 16px; top: 12px; font: 900 64px/1 var(--sans); color: var(--accent); text-shadow: 0 0 30px var(--accent), 0 4px 20px rgba(0,0,0,.8); }
+  .proto .body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .proto .kicker { color: var(--accent); text-shadow: none; }
+  .proto h2 { font-size: 28px; }
+  .proto p { margin: 0; color: var(--muted); }
+  .proto ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+  .proto li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+  .proto li.pro::before { content: '✓'; color: var(--green); }
+  .proto li.con::before { content: '✗'; color: var(--red); }
+  .proto .open { margin-top: auto; padding-top: 14px; font: 600 15px var(--mono); color: var(--accent); }
+  .proto .open::after { content: ' →'; transition: margin .2s; }
+  .proto:hover .open::after { margin-left: 6px; }
+
+  section.more { margin: 90px 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+  .more h2 { margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; font: 14px var(--mono); }
+  th, td { padding: 10px 8px; border-bottom: 1px dashed rgba(255,255,255,.08); text-align: left; }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  td.c { text-align: center; width: 54px; } th.c { text-align: center; }
+  td .y { color: var(--green); } td .n { color: rgba(168,159,208,.35); } td .alt { color: var(--amber); }
+  .steps { display: grid; gap: 14px; counter-reset: s; }
+  .steps div { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--muted); }
+  .steps div::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono); color: var(--amber); border: 1px solid var(--amber); box-shadow: 0 0 12px rgba(255,176,46,.3); }
+  .steps b { color: var(--ink); font-weight: 600; }
+
+  .assets { margin: 0 0 100px; }
+  .assets h2 { margin: 8px 0 8px; }
+  .agrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 26px; }
+  .agrid figure { margin: 0; }
+  .agrid img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); }
+  .agrid figcaption { font: 11px var(--mono); color: var(--muted); margin-top: 6px; }
+  .agrid figcaption.real::before { content: '● '; color: var(--magenta); }
+  .agrid figcaption.drawn::before { content: '● '; color: var(--cyan); }
+
+  footer { border-top: 1px solid rgba(255,255,255,.06); padding: 30px 0 50px; font: 12px var(--mono); color: var(--muted); }
+  @media (max-width: 1000px) { .protos, section.more { grid-template-columns: 1fr; } .agrid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <span class="tag">Survey · prototypes (A chosen)</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker rise d1">learnesp32 · course survey · 3 prototypes</div>
+    <h1 class="rise d2">Three ways to<br><span class="grad">ask the question.</span></h1>
+    <p class="lede rise d3">The same survey in three styles: which topics people want, what they're building, and how they like to learn. Every version saves answers in the same format, so we can switch between them later. Try each one, then pick a direction (or mix them).</p>
+  </section>
+
+  <div class="protos">
+    <a class="proto rise d3" href="index.html" style="--accent: var(--pink)">
+      <div class="shot"><img src="assets/shots/a.jpg" alt="Prototype A screenshot"><span class="letter">A</span></div>
+      <div class="body">
+        <div class="kicker">Prototype A</div>
+        <h2>The long scroll</h2>
+        <p>One page, five sections. Topic cards with real video stills, a skip / nice / must switch each, and a ★ for the top pick.</p>
+        <ul><li class="pro">See every question at once, skim and jump</li><li class="pro">Hover a card to play a clip from the video</li><li class="con">Long on a phone</li></ul>
+        <span class="open">Open A</span>
+      </div>
+    </a>
+    <a class="proto rise d4" href="b-steps.html" style="--accent: var(--cyan)">
+      <div class="shot"><img src="assets/shots/b.jpg" alt="Prototype B screenshot"><span class="letter">B</span></div>
+      <div class="body">
+        <div class="kicker">Prototype B</div>
+        <h2>One at a time</h2>
+        <p>Eight full-screen scenes, laid out like the videos: a kicker at the top, one question, the keys you can press. Topics come one card at a time.</p>
+        <ul><li class="pro">Fast: number keys, ⏎, arrow keys</li><li class="pro">Feels like part of the course</li><li class="con">Harder to look back over your answers</li></ul>
+        <span class="open">Open B</span>
+      </div>
+    </a>
+    <a class="proto rise d5" href="c-budget.html" style="--accent: var(--amber)">
+      <div class="shot"><img src="assets/shots/c.jpg" alt="Prototype C screenshot"><span class="letter">C</span></div>
+      <div class="body">
+        <div class="kicker">Prototype C</div>
+        <h2>Spend 100 points</h2>
+        <p>A points budget against a limit line, the same picture the videos use for memory. People have to choose, so the ranking is the clearest of the three.</p>
+        <ul><li class="pro">No "everything is a must"</li><li class="pro">The ranking builds up live as you spend</li><li class="con">Takes more thought, so some people may quit</li></ul>
+        <span class="open">Open C</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="more">
+    <div class="panel reveal">
+      <div class="label"><span>What each one asks</span></div>
+      <table>
+        <thead><tr><th>Question</th><th class="c">A</th><th class="c">B</th><th class="c">C</th></tr></thead>
+        <tbody>
+          <tr><td>Experience level</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+          <tr><td>Boards owned</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+          <tr><td>What you want to build</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+          <tr><td>Topics: skip / nice / must</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="alt">pts</span></td></tr>
+          <tr><td>Top pick</td><td class="c"><span class="y">★</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="alt">most pts</span></td></tr>
+          <tr><td>Missing topics</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+          <tr><td>Video length</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+          <tr><td>Format usefulness (LEDs)</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="n">–</span></td></tr>
+          <tr><td>Email (optional)</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel amber reveal">
+      <div class="label"><span>To go live</span></div>
+      <h2>Next steps</h2>
+      <div class="steps">
+        <div><span><b>Pick a style</b>, or mix them (e.g. B's flow with C's points for the topics).</span></div>
+        <div><span><b>Choose where answers go.</b> Set <code>endpoint</code> in <code>js/survey.js</code> to a form backend URL. Every page then POSTs the same JSON.</span></div>
+        <div><span><b>Host the folder.</b> It's static (HTML, CSS, a little JS), so any static host works.</span></div>
+        <div><span><b>Send it</b> to the mailing list and add it to the video descriptions.</span></div>
+        <div><span><a href="thanks.html" id="preview">Preview the thank-you page</a> (fills in example answers if this browser has none).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="assets reveal">
+    <div class="kicker magenta">The pictures</div>
+    <h2>Real frames, and drawings in the same style</h2>
+    <p class="lede">The stills and clips come from the rendered course videos. Topics without a video yet get a drawing that uses the videos' colours: cyan for structure, magenta for signals, amber for your value.</p>
+    <div class="agrid" id="agrid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">learnesp32 · survey prototypes · <span id="count"></span></div></footer>
+
+<script src="js/survey.js"></script>
+<script>
+(() => {
+  const S = window.SURVEY;
+  S.backdrop();
+  const items = [
+    ['thumb/gpio-title.jpg', 'Basic GPIO intro', 'real'], ['thumb/freertos-scheduler.jpg', 'FreeRTOS intro', 'real'], ['thumb/pwm-saw.jpg', 'PWM', 'real'],
+    ['thumb/interrupt-bounce.jpg', 'GPIO interrupts', 'real'], ['thumb/queue.jpg', 'FreeRTOS queues', 'real'], ['thumb/peripherals.jpg', 'Advanced GPIO intro', 'real'],
+    ['art/core-skills.svg', 'core skills', 'drawn'], ['art/debugging.svg', 'debugging', 'drawn'], ['art/storage.svg', 'storage', 'drawn'],
+    ['art/buses.svg', 'buses', 'drawn'], ['art/connectivity.svg', 'Wi-Fi', 'drawn'], ['art/ble.svg', 'Bluetooth LE', 'drawn'],
+    ['art/adv-freertos.svg', 'advanced FreeRTOS', 'drawn'], ['art/low-power.svg', 'low power', 'drawn'], ['art/shipping.svg', 'shipping', 'drawn'],
+    ['art/bench.svg', 'bench camera', 'drawn'], ['thumb/vscode-code.jpg', 'first project', 'real'], ['thumb/kit.jpg', 'parts list', 'real'],
+  ];
+  document.getElementById('agrid').innerHTML = items.map(([src, cap, kind]) => `<figure><img src="assets/${src}" alt=""><figcaption class="${kind}">${cap}</figcaption></figure>`).join('');
+  document.getElementById('count').textContent = `${S.modules.length} topics · ${items.filter((i) => i[2] === 'real').length} video stills · ${items.filter((i) => i[2] === 'drawn').length} drawings`;
+  document.getElementById('preview').addEventListener('click', () => {
+    if (!localStorage.getItem('learnesp32-survey')) {
+      S.save({ experience: 'hobby', boards: ['ESP32-S3'], ratings: { buses: 'must', 'advanced-gpio': 'must', storage: 'nice' }, topPick: 'buses', extras: ['Camera'], length: 'mid', formats: { theory: 5, build: 4, bench: 3 }, variant: 'index' });
+    }
+  });
+  S.reveals();
+})();
+</script>
+</body>
+</html>

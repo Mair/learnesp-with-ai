@@ -1,4 +1,4 @@
-# Course survey (web prototypes)
+# Course survey
 
 A static site to ask learners which topics the course should cover. It uses the video house
 style (palette, type and colour meanings from `src/theme/palette.ts` and
@@ -6,8 +6,8 @@ style (palette, type and colour meanings from `src/theme/palette.ts` and
 
 | File | What it is |
 |---|---|
-| `index.html` | Gallery: the three prototypes, what each asks, next steps, the image assets |
-| `a-scroll.html` | **A · The long scroll** (the one chosen, 18 Nov 2026). The course trailer at the top, then one page; topic cards with skip / nice / must and a ★ top pick |
+| `index.html` | **The survey** (prototype A, the long scroll, chosen 18 Nov 2026): the course trailer at the top, then one page; topic cards with skip / nice / must and a ★ top pick |
+| `prototypes.html` | Gallery of the three prototypes (A is now `index.html`), what each asks, next steps, the image assets |
 | `b-steps.html` | **B · One at a time.** Eight full-screen scenes laid out like the videos; keyboard-driven; topics rated one card at a time |
 | `c-budget.html` | **C · Spend 100 points.** A points budget against a limit line; forced trade-offs give a clear ranking |
 | `thanks.html` | "That's a survey." end card with a recap of the answers |
@@ -21,9 +21,9 @@ style (palette, type and colour meanings from `src/theme/palette.ts` and
 
 ## Run
 
-Open `index.html` directly, or serve the folder: `python3 -m http.server -d survey 8000`.
+Open `index.html` (the survey) directly, or serve the folder: `python3 -m http.server -d survey 8000`.
 
-QA screenshots: `node survey/tools/shoot.mjs` (`ONLY=a,b,c,thanks,index`; `ONLY=thumbs` rewrites
+QA screenshots: `node survey/tools/shoot.mjs` (`ONLY=a,b,c,thanks,prototypes`; `ONLY=thumbs` rewrites
 `assets/shots/`). If Playwright's bundled Chromium is missing, set `CHROME=/path/to/chrome`.
 
 ## Going live
