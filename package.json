@@ -10,6 +10,8 @@
     "upgrade": "remotion upgrade",
     "vo": "node --disable-warning=ExperimentalWarning scripts/vo.ts",
     "stills": "node scripts/stills.mjs",
+    "course-trailer:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts course-trailer",
+    "course-trailer": "npm run course-trailer:audio && remotion render CourseTrailer out/promo/course-trailer.mp4",
     "basic-gpio-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts basic-gpio-intro",
     "basic-gpio-intro": "npm run basic-gpio-intro:audio && remotion render BasicGPIOIntro out/1-basic-gpio/basic-gpio-intro.mp4",
     "freertos-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts freertos-intro",

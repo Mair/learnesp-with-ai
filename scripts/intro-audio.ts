@@ -8,7 +8,8 @@
  *   SECTION   output folder under out/ ('1-basic-gpio', …)
  *   SOUND     SFX events [{ scene, at, kind, f?, amp? }], cued from the same
  *             values as the visuals
- *   GO        { line } — the "First up" moment: the music resolves there
+ *   GO        { line, scene? } — the "First up" moment: the music resolves there
+ *             (`scene` defaults to 'go')
  *
  * Layers: VO · SFX · MUSIC (the house pad, ducked under VO, cut ~0.15 s before
  * the go scene, resolving to A major on GO.line). No sonification: an intro
@@ -68,9 +69,10 @@ for (const e of SOUND) {
 console.log('── music ──');
 const music = new Float32Array(N);
 {
-  const cut = abs('go', 0) - 0.15;
+  const goScene: string = tl.GO.scene ?? 'go';
+  const cut = abs(goScene, 0) - 0.15;
   pad(music, [130.81, 164.81, 220.0], 0, cut, 1, 3, 0.08);
-  pad(music, [110.0, 164.81, 220.0, 277.18], abs('go', tl.GO.line), SECONDS, 1.15, 0.35, 2.5);
+  pad(music, [110.0, 164.81, 220.0, 277.18], abs(goScene, tl.GO.line), SECONDS, 1.15, 0.35, 2.5);
   biquad(music, 'lp', 1400, 0.6);
   level(music, -30, 3, 6);
   for (let i = 0; i < N; i++) music[i] *= 1 - 0.6 * talking[i];

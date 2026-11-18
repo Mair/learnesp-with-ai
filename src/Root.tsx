@@ -16,6 +16,7 @@ import { PROTO_FPS, PROTO_FRAMES, ProtoBots, ProtoVisual } from './scenes/proto-
 import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
+import { CourseTrailer, COURSE_TRAILER_FRAMES } from './scenes/CourseTrailer';
 import { FreeRTOSIntro, FREERTOS_INTRO_FRAMES } from './scenes/FreeRTOSIntro';
 import { AdvancedGPIOIntro, ADVANCED_INTRO_FRAMES } from './scenes/AdvancedGPIOIntro';
 import { VSCodeSpike, SPIKE_FRAMES } from './scenes/vscode-spike/VSCodeSpike';
@@ -50,6 +51,19 @@ const Stage: React.FC<{ children: React.ReactNode; floor?: boolean; screen?: boo
  */
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* Course trailer: a promo for the survey and social posts */}
+    <Composition
+      id="CourseTrailer"
+      component={() => (
+        <Stage floor={false}>
+          <CourseTrailer />
+        </Stage>
+      )}
+      durationInFrames={COURSE_TRAILER_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
     {/* Section 1 intro: Basic GPIO */}
     <Composition
       id="BasicGPIOIntro"
