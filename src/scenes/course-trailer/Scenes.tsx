@@ -18,7 +18,20 @@ import { Led } from '../../components/Gadgets';
 import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
 import { Wroom, wroomPinXY } from '../gpio/board';
 import { after, Chip, clamp01, type Demo, ease, fadeUp, GREEN, IntroFrame, MapCards, mono, viewWeight } from '../intro/kit';
-import { CLIPS, CODE, CODE_STEP, CTA, GOAL, HOOK, LOOK, MODULES, PARTS, PLAN, PROBLEM, PROMPT, sceneDur, type SceneId, WHY, FPS } from './timeline';
+import * as LONG from './timeline';
+import { FPS, type SceneId } from './timeline';
+
+/**
+ * The cue tables a video hands to these scenes. The full trailer uses ./timeline; a cut (e.g.
+ * course-trailer-short) provides its own, with the same shapes, through <TrailerTimeline>.
+ */
+export type TrailerTL = { [K in (typeof NAMES)[number]]: (typeof LONG)[K] } & { sceneDur: (id: string) => number };
+const NAMES = ['PROBLEM', 'HOOK', 'GOAL', 'WHY', 'LOOK', 'PARTS', 'PLAN', 'CTA', 'PROMPT', 'CODE', 'CODE_STEP', 'MODULES', 'CLIPS'] as const;
+const TLContext = React.createContext<TrailerTL>(LONG as unknown as TrailerTL);
+export const TrailerTimeline: React.FC<{ value: TrailerTL; children: React.ReactNode }> = ({ value, children }) => (
+  <TLContext.Provider value={value}>{children}</TLContext.Provider>
+);
+const useTL = () => React.useContext(TLContext);
 
 const RED = '#ff5470';
 const LED_RED = '#ff4b3a';
@@ -27,7 +40,7 @@ const useT = () => {
   const { fps } = useVideoConfig();
   return frame / fps;
 };
-const frames = (id: SceneId) => Math.round(sceneDur(id) * FPS);
+const frames = (tl: TrailerTL, id: SceneId) => Math.round(tl.sceneDur(id) * FPS);
 const lerp = (a: number, b: number, u: number) => a + (b - a) * clamp01(u);
 const sq = (t: number, periodS: number) => ((t % periodS) + periodS) % periodS < periodS / 2;
 
@@ -307,6 +320,7 @@ const Phone: React.FC<{ ping: number; t: number; t0: number }> = ({ ping, t, t0 
 
 /** q1: the letterbox by the gate; an LED and a phone notification when a letter comes in */
 const Want: React.FC<{ t: number }> = ({ t }) => {
+  const { PROBLEM } = useTL();
   const P = PROBLEM;
   const letter = clamp01((t - P.letter) / 1.2);
   const arrived = P.letter + 1.2;
@@ -369,6 +383,7 @@ const nearAt = (t: number, t0: number) => ease(clamp01((t - t0) / 0.45)) * (1 - 
 
 /** q2: the reed switch and a magnet */
 const Reed: React.FC<{ t: number }> = ({ t }) => {
+  const { PROBLEM } = useTL();
   const P = PROBLEM;
   const near = nearAt(t, P.magnet);
   const closed = clamp01((near - 0.75) / 0.2);
@@ -396,6 +411,7 @@ const Reed: React.FC<{ t: number }> = ({ t }) => {
 
 /** q3: the side cut-away: magnet on the flap, switch on the frame */
 const Fitted: React.FC<{ t: number }> = ({ t }) => {
+  const { PROBLEM } = useTL();
   const P = PROBLEM;
   const open = clamp01((t - P.opening) / 0.35) * (1 - clamp01((t - P.opening - 2.2) / 0.5));
   return (
@@ -416,6 +432,7 @@ const Fitted: React.FC<{ t: number }> = ({ t }) => {
 
 /** q4: the ESP32 module, the switch wired in, the LED wired out */
 const Esp: React.FC<{ t: number }> = ({ t }) => {
+  const { PROBLEM } = useTL();
   const P = PROBLEM;
   const MX = 800;
   const MY = 250;
@@ -454,10 +471,12 @@ const Esp: React.FC<{ t: number }> = ({ t }) => {
 };
 
 export const Problem: React.FC = () => {
+  const tl = useTL();
+  const { PROBLEM } = tl;
   const t = useT();
   const P = PROBLEM;
   return (
-    <IntroFrame frames={frames('problem')} t={t} captions={P.captions}>
+    <IntroFrame frames={frames(tl, 'problem')} t={t} captions={P.captions}>
       <Views t={t} starts={[0, P.reed, P.flapView, P.esp]} views={[Want, Reed, Fitted, Esp]} />
     </IntroFrame>
   );
@@ -472,6 +491,8 @@ const flapAt = (t: number, t0: number) => {
 };
 
 export const Hook: React.FC = () => {
+  const tl = useTL();
+  const { HOOK, PROMPT, CODE, CODE_STEP } = tl;
   const t = useT();
   const H = HOOK;
   const typed = Math.floor(clamp01((t - H.type) / H.typeDur) * PROMPT.length);
@@ -479,7 +500,7 @@ export const Hook: React.FC = () => {
   const open = flapAt(t, H.open);
   const lit = after(t, H.open + 0.2, 0.15) * (1 - after(t, H.open + 1.75, 0.15));
   return (
-    <IntroFrame frames={frames('hook')} t={t} captions={H.captions}>
+    <IntroFrame frames={frames(tl, 'hook')} t={t} captions={H.captions}>
       {/* the letterbox */}
       <svg width={1920} height={1080} style={{ position: 'absolute', ...fadeUp(after(t, H.in, 0.6)) }}>
         <g transform="translate(150 230) scale(1.18)">
@@ -624,6 +645,7 @@ const Cycle: React.FC<{ steps: { label: string; icon?: string }[]; t: number; p:
 
 /** g1: what the agent knows (the prompt) vs your goal (not in the prompt) */
 const Knows: React.FC<{ t: number }> = ({ t }) => {
+  const { GOAL, PROMPT } = useTL();
   const G = GOAL;
   const goal = after(t, G.aiming, 0.6);
   return (
@@ -648,6 +670,7 @@ const Knows: React.FC<{ t: number }> = ({ t }) => {
 
 /** g2: awake all day, checking the flap: the battery is flat in days */
 const Drains: React.FC<{ t: number }> = ({ t }) => {
+  const { GOAL } = useTL();
   const G = GOAL;
   return (
     <AbsoluteFill>
@@ -662,6 +685,7 @@ const Drains: React.FC<{ t: number }> = ({ t }) => {
 
 /** g3: sleep until the flap opens */
 const Sleeps: React.FC<{ t: number }> = ({ t }) => {
+  const { GOAL } = useTL();
   const G = GOAL;
   return (
     <AbsoluteFill>
@@ -674,6 +698,8 @@ const Sleeps: React.FC<{ t: number }> = ({ t }) => {
 };
 
 export const Goal: React.FC = () => {
+  const tl = useTL();
+  const { GOAL } = tl;
   const t = useT();
   const G = GOAL;
   // the battery: full until "drains", flat by "days"; refilled for the new program, barely moving
@@ -683,7 +709,7 @@ export const Goal: React.FC = () => {
   const scene2 = after(t, G.gate, 0.6);
   const flat = !newProg && t >= G.days;
   return (
-    <IntroFrame frames={frames('goal')} t={t} captions={G.captions}>
+    <IntroFrame frames={frames(tl, 'goal')} t={t} captions={G.captions}>
       {/* the letterbox, by the gate from g2 on */}
       <svg width={1920} height={1080} style={{ position: 'absolute' }}>
         <g transform={`translate(${lerp(150, 120, scene2)} ${lerp(230, 250, scene2)}) scale(${lerp(1.18, 0.95, scene2)})`}>
@@ -727,6 +753,7 @@ const CourseTitle: React.FC<{ p: number; size?: number }> = ({ p, size = 190 }) 
 
 /** y1–y2: who I am, and the original course */
 const Who: React.FC<{ t: number }> = ({ t }) => {
+  const { WHY } = useTL();
   const W = WHY;
   return (
     <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 50 }}>
@@ -759,6 +786,7 @@ const Who: React.FC<{ t: number }> = ({ t }) => {
 
 /** y3: code written by AI, and AI can build the wrong thing */
 const Today: React.FC<{ t: number }> = ({ t }) => {
+  const { WHY } = useTL();
   const W = WHY;
   const lines = [0.7, 0.5, 0.82, 0.62, 0.74, 0.45, 0.66, 0.4];
   const u = t - W.ai;
@@ -784,6 +812,7 @@ const Today: React.FC<{ t: number }> = ({ t }) => {
 
 /** y4–y5: the new course */
 const NewCourse: React.FC<{ t: number }> = ({ t }) => {
+  const { WHY } = useTL();
   const W = WHY;
   return (
     <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 50 }}>
@@ -805,6 +834,7 @@ const NewCourse: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const Steer: React.FC<{ t: number }> = ({ t }) => {
+  const { WHY } = useTL();
   const W = WHY;
   const a = after(t, W.goal, 0.45);
   const b = after(t, W.agent, 0.45);
@@ -843,9 +873,11 @@ const Steer: React.FC<{ t: number }> = ({ t }) => {
 };
 
 export const Why: React.FC = () => {
+  const tl = useTL();
+  const { WHY } = tl;
   const t = useT();
   return (
-    <IntroFrame frames={frames('why')} t={t} captions={WHY.captions}>
+    <IntroFrame frames={frames(tl, 'why')} t={t} captions={WHY.captions}>
       <Views t={t} starts={[0, WHY.today, WHY.newCourse, WHY.row]} views={[Who, Today, NewCourse, Steer]} />
     </IntroFrame>
   );
@@ -874,6 +906,8 @@ const Clip: React.FC<{ name: string; w: number; style?: React.CSSProperties }> =
 );
 
 export const Look: React.FC = () => {
+  const tl = useTL();
+  const { LOOK, CLIPS } = tl;
   const t = useT();
   const L = LOOK;
   const back = after(t, L.idf, 0.6);
@@ -883,7 +917,7 @@ export const Look: React.FC = () => {
     { x: 1230, y: 330, r: 4 },
   ];
   return (
-    <IntroFrame frames={frames('look')} t={t} kicker="What it’s like" captions={L.captions}>
+    <IntroFrame frames={frames(tl, 'look')} t={t} kicker="What it’s like" captions={L.captions}>
       {CLIPS.map((c, i) => {
         const p = after(t, L.clips[i], 0.6);
         return (
@@ -963,9 +997,11 @@ const BenchDemo: Demo = ({ t, on }) => {
 };
 
 export const Parts: React.FC = () => {
+  const tl = useTL();
+  const { PARTS } = tl;
   const t = useT();
   return (
-    <IntroFrame frames={frames('parts')} t={t} kicker="Three parts" captions={PARTS.captions}>
+    <IntroFrame frames={frames(tl, 'parts')} t={t} kicker="Three parts" captions={PARTS.captions}>
       <MapCards t={t} cards={PARTS.cards} inAt={PARTS.in} cols={3} w={540} h={480} gap={40} top={240} demos={[TheoryDemo, BuildDemo, BenchDemo]} />
     </IntroFrame>
   );
@@ -999,6 +1035,8 @@ const Tile: React.FC<{ n: number; title: string; img: string; appear: number; gl
 );
 
 export const Plan: React.FC = () => {
+  const tl = useTL();
+  const { PLAN, MODULES } = tl;
   const t = useT();
   const P = PLAN;
   const rows = [MODULES.slice(0, 7), MODULES.slice(7)];
@@ -1008,7 +1046,7 @@ export const Plan: React.FC = () => {
   };
   const yours = after(t, P.yours, 0.5);
   return (
-    <IntroFrame frames={frames('plan')} t={t} kicker="The course" captions={P.captions}>
+    <IntroFrame frames={frames(tl, 'plan')} t={t} kicker="The course" captions={P.captions}>
       <div style={{ position: 'absolute', top: 175, width: '100%', display: 'grid', justifyItems: 'center', ...fadeUp(after(t, P.label, 0.4), 10) }}>
         <Chip color={C.cyan} size={26}>
           the plan so far · 13 modules
@@ -1050,11 +1088,13 @@ export const Plan: React.FC = () => {
 // ── 7. come build ──────────────────────────────────────────────────────────
 
 export const Cta: React.FC = () => {
+  const tl = useTL();
+  const { CTA } = tl;
   const t = useT();
   const title = after(t, CTA.title, 0.8);
   const name = after(t, CTA.name, 0.6);
   return (
-    <IntroFrame frames={frames('cta')} t={t}>
+    <IntroFrame frames={frames(tl, 'cta')} t={t}>
       <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 36 }}>
         <CourseTitle p={title} size={200} />
         <div style={{ fontFamily: FONT.sans, fontSize: 36, color: C.muted, ...fadeUp(name, 10) }}>Mair Swartz</div>

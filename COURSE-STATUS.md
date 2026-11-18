@@ -18,6 +18,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
 |---|---|---|---|---|---|---|---|
 | course trailer (`course-trailer`) | ✓ | – | ? | ? | – | ✓ | v2 (2:23, `out/promo/course-trailer.mp4`), for the survey and social posts: the problem (a letterbox that lights an LED or notifies your phone: reed switch, magnet, ESP32), an agent writes it but not for the goal it wasn't told (months on a battery), who you are (creator of Learn ESP32) and the new course, Learn ESP32 with AI, how it's taught, the 13 modules as "the plan so far". The name is voiced as "Mair" (your pick by ear) |
+| course trailer, short cut (`course-trailer-short`) | ✓ | – | ? | ? | – | ✓ | 59.8 s for social feeds (`out/promo/course-trailer-short.mp4`): the letterbox problem, the agent writes it but not for your goal, who you are and Learn ESP32 with AI. Same scenes and voice clips as the full trailer |
 
 ## 0. Setup
 

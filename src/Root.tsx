@@ -18,6 +18,7 @@ import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
 import { SetupIntro, SETUP_INTRO_FRAMES } from './scenes/SetupIntro';
 import { CourseTrailer, COURSE_TRAILER_FRAMES } from './scenes/CourseTrailer';
+import { CourseTrailerShort, COURSE_TRAILER_SHORT_FRAMES } from './scenes/CourseTrailerShort';
 import { FreeRTOSIntro, FREERTOS_INTRO_FRAMES } from './scenes/FreeRTOSIntro';
 import { AdvancedGPIOIntro, ADVANCED_INTRO_FRAMES } from './scenes/AdvancedGPIOIntro';
 import { VSCodeSpike, SPIKE_FRAMES } from './scenes/vscode-spike/VSCodeSpike';
@@ -61,6 +62,19 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={COURSE_TRAILER_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Course trailer, short cut (45–60 s, social feeds) */}
+    <Composition
+      id="CourseTrailerShort"
+      component={() => (
+        <Stage floor={false}>
+          <CourseTrailerShort />
+        </Stage>
+      )}
+      durationInFrames={COURSE_TRAILER_SHORT_FRAMES}
       fps={FPS}
       width={W}
       height={H}

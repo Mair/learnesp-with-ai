@@ -12,6 +12,8 @@
     "stills": "node scripts/stills.mjs",
     "course-trailer:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts course-trailer",
     "course-trailer": "npm run course-trailer:audio && remotion render CourseTrailer out/promo/course-trailer.mp4",
+    "course-trailer-short:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts course-trailer-short",
+    "course-trailer-short": "npm run course-trailer-short:audio && remotion render CourseTrailerShort out/promo/course-trailer-short.mp4",
     "setup-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts setup-intro",
     "setup-intro": "npm run setup-intro:audio && remotion render SetupIntro out/0-setup/setup-intro.mp4",
     "basic-gpio-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts basic-gpio-intro",
