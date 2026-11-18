@@ -2,10 +2,13 @@
  * Course trailer (a promo, not in the course order): the timeline. Single source of truth for
  * picture AND sound.
  *
- *   hook (plain words → an agent writes the program → the letterbox works)
+ *   problem (a letterbox that tells you when a letter comes in: a reed switch, a magnet on the
+ *     flap, an ESP32)
+ *     → hook (plain words → an agent writes the program → the letterbox works)
  *     → goal (the agent doesn't know your goal: a battery by the gate; awake = flat in days;
  *       sleep until the flap opens = a different program)
- *     → why (Mair Swartz, Learn ESP32: tell the agent your goal and check what it builds)
+ *     → why (Mair Swartz, creator of Learn ESP32; code is written by AI now; the new course,
+ *       Learn ESP32 with AI: tell the agent your goal and check what it builds)
  *     → look (animated, plain ESP-IDF, no experience) → parts (theory, build, bench)
  *     → plan (13 modules, the plan so far, help shape it) → cta
  *
@@ -22,19 +25,26 @@ export const FPS = 30;
 export const SECTION = 'promo';
 
 // ── generated: VO plan (node scripts/vo-plan.ts course-trailer) — do not edit by hand ──
-export const VO_AT: Record<string, number> = {"k1":0.5,"k2":8.2,"g1":0.6,"g2":5.16,"g3":12.6,"y1":0.6,"y1b":3.22,"y2":6.6,"l1":0.5,"l2":4.04,"l3":9.78,"p1":0.4,"p2":3.32,"p3":6.06,"p4":9.64,"n1":0.5,"n2":5.3,"n3":11.82,"c1":0.6};
-export const SCENE_DUR: Record<string, number> = {"hook":10.6,"goal":19.88,"why":14.48,"look":14.16,"parts":14.42,"plan":14.82,"cta":6.5};
+export const VO_AT: Record<string, number> = {"q1":0.6,"q2":8.3,"q3":13.96,"q4":19.7,"k1":0.5,"k2":6.32,"g1":0.6,"g2":5.16,"g3":12.6,"y1":0.6,"y2":3.4,"y3":14.4,"y4":22.48,"y5":26.4,"y6":30.3,"l1":0.5,"l2":4.04,"l3":8.08,"p1":0.4,"p2":3.32,"p3":6.06,"p4":9.64,"n1":0.5,"n2":5.3,"n3":11.82,"c1":0.6};
+export const SCENE_DUR: Record<string, number> = {"problem":29.04,"hook":8.72,"goal":19.88,"why":37.64,"look":12.46,"parts":14.42,"plan":14.82,"cta":6.5};
 export const VO_WORDS: Record<string, [string, number][]> = {
-  k1: [["Describe",0],["what",0.48],["you",0.62],["want",0.76],["in",0.98],["plain",1.18],["words",1.36],["and",1.78],["an",2.18],["AI",2.4],["agent",2.86],["will",3.54],["write",3.78],["your",4.06],["ESP32",4.28],["program",5.32],["in",5.82],["seconds.",6.34]],
+  q1: [["Let's",0],["say",0.38],["you",0.5],["have",0.68],["a",0.8],["letterbox",0.94],["and",1.42],["you",1.94],["want",2.04],["an",2.18],["LED",2.32],["to",2.6],["light",2.86],["up",3.04],["or",3.56],["your",4],["phone",4.14],["to",4.5],["get",4.8],["a",4.9],["notification",5.04],["when",5.62],["a",6.32],["letter",6.46],["comes",6.66],["in.",6.9]],
+  q2: [["To",0],["do",0.14],["this,",0.34],["you",0.76],["need",0.84],["a",0.94],["small",1.12],["read",1.42],["switch,",1.74],["a",2.76],["switch",2.88],["that",3.14],["closes",3.38],["when",3.82],["a",4.08],["magnet",4.2],["is",4.48],["near",4.66],["it.",4.86]],
+  q3: [["The",0],["magnet",0.12],["goes",0.4],["on",0.7],["the",0.84],["flap",0.96],["and",1.18],["the",1.34],["switch",1.48],["on",1.66],["the",1.86],["frame,",2],["so",2.8],["opening",2.88],["the",3.22],["flap",3.44],["opens",3.72],["the",4.4],["switch.",4.62]],
+  q4: [["And",0],["you",0.24],["need",0.4],["an",0.7],["ESP32",0.86],["microcontroller,",2.12],["a",3.48],["tiny",3.6],["computer",3.9],["on",4.42],["one",4.7],["chip",4.96],["which",5.34],["reads",5.84],["the",6.16],["switch",6.4],["and",6.66],["lights",7.14],["the",7.44],["LED.",7.64]],
+  k1: [["Describe",0],["that",0.44],["in",0.64],["plain",0.96],["words,",1.18],["and",1.86],["an",2.16],["AI",2.3],["agent",2.54],["will",2.9],["write",3.22],["the",3.44],["program",3.62],["for",3.96],["you",4.24],["in",4.4],["seconds.",4.6]],
   k2: [["And",0],["it",0.34],["works.",0.5]],
   g1: [["But",0],["the",0.2],["agent",0.4],["only",0.68],["knows",1.04],["what",1.26],["you",1.48],["asked",1.64],["for,",1.84],["not",2.5],["what",2.64],["you're",2.86],["aiming",3.1],["for.",3.32]],
   g2: [["Your",0],["letterbox",0.28],["is",0.62],["out",0.8],["by",1],["the",1.18],["gate",1.32],["with",1.56],["no",1.78],["power",2.02],["socket,",2.36],["so",3.14],["it",3.36],["runs",3.48],["on",3.78],["a",3.96],["battery",4.08],["and",4.44],["this",4.94],["program",5.1],["drains",5.5],["it",5.92],["in",6.1],["days.",6.3]],
   g3: [["To",0],["last",0.16],["for",0.46],["months,",0.66],["the",1.46],["chip",1.52],["has",1.74],["to",2.02],["sleep",2.26],["until",2.52],["the",2.84],["flap",3.02],["opens.",3.28],["That's",4.16],["a",4.32],["whole",4.36],["different",4.54],["program.",5]],
-  y1: [["Hi,",0],["my",0.9],["name",1.04],["is",1.24],["Matt",1.42],["Swartz.",1.6]],
-  y1b: [["And",0],["that's",0.24],["why",0.48],["I",0.62],["made",0.82],["learned",1],["ESP32.",1.34]],
-  y2: [["It",0],["shows",0.22],["you",0.52],["how",0.74],["the",0.9],["ESP32",1.04],["works,",1.88],["so",2.74],["you",2.98],["can",3.16],["tell",3.38],["the",3.58],["agent",3.78],["your",4.1],["goal",4.64],["and",5],["check",5.52],["what",5.78],["it",5.94],["builds.",6.08]],
+  y1: [["Hi,",0],["my",0.82],["name",0.94],["is",1.18],["Maya",1.46],["Swartz.",1.76]],
+  y2: [["and",0],["the",0.24],["creator",0.34],["of",0.74],["Learn",0.98],["ESP32,",1.22],["a",3.08],["course",3.16],["that",3.34],["has",3.54],["taught",3.68],["thousands",3.92],["of",4.4],["people",4.66],["to",4.86],["program",5.04],["the",5.46],["ESP32",5.68],["with",6.6],["ESP",7.16],["-IDF,",7.76],["Espressif's",8.84],["own",9.58],["toolkit.",9.78]],
+  y3: [["Today,",0],["more",0.82],["and",1.14],["more",1.28],["of",1.52],["that",1.74],["code",1.88],["is",2.18],["written",2.4],["by",2.74],["AI,",3.12],["and",4.2],["as",4.3],["you've",4.42],["just",4.72],["seen,",4.86],["AI",5.92],["can",6.18],["build",6.4],["the",6.64],["wrong",6.88],["thing.",7.06]],
+  y4: [["So",0],["I've",0.26],["made",0.44],["a",0.54],["new",0.68],["course,",0.84],["Learn",1.68],["ESP32",1.84],["with",2.86],["AI.",3.14]],
+  y5: [["It",0],["brings",0.22],["AI",0.48],["into",0.88],["the",1.24],["exciting",1.4],["world",1.72],["of",2.06],["microcontrollers.",2.4]],
+  y6: [["and",0],["it",0.24],["shows",0.38],["you",0.64],["how",0.86],["the",1.08],["ESP32",1.26],["works",2.2],["so",2.68],["you",2.94],["can",3.1],["tell",3.3],["the",3.48],["agent",3.68],["your",3.96],["goal",4.2],["and",4.54],["check",5.02],["what",5.26],["it",5.42],["builds.",5.56]],
   l1: [["Every",0],["idea",0.3],["is",0.74],["drawn",1],["and",1.28],["animated",1.46],["one",1.9],["step",2.24],["at",2.52],["a",2.64],["time.",2.74]],
-  l2: [["The",0],["code",0.2],["is",0.56],["plain",0.86],["ESP",1.32],["-IDF,",2.1],["Espressif's",3.36],["own",4.1],["toolkit.",4.34]],
+  l2: [["and",0],["the",0.24],["code",0.34],["is",0.64],["plain",0.82],["ESP",1.26],["-IDF",1.96],["NC",2.84]],
   l3: [["And",0],["you",0.22],["don't",0.32],["need",0.62],["any",0.78],["experience.",1.06],["Every",1.74],["new",1.94],["word",2.16],["is",2.36],["explained.",2.52]],
   p1: [["Every",0],["topic",0.34],["is",0.7],["taught",1],["in",1.28],["three",1.7],["parts.",1.9]],
   p2: [["Animated",0],["videos",0.48],["explain",1.02],["the",1.56],["ideas.",1.74]],
@@ -64,9 +74,10 @@ export function end(id: string): number {
 
 // ── scenes ─────────────────────────────────────────────────────────────────
 
-export const TAIL: Record<string, number> = { hook: 1.6, goal: 1.8, why: 1.4, look: 1.4, parts: 1.6, plan: 1.6, cta: 4.5 };
+export const TAIL: Record<string, number> = { problem: 1.4, hook: 1.6, goal: 1.8, why: 1.4, look: 1.4, parts: 1.6, plan: 1.6, cta: 4.5 };
 const dur = (id: string, fallback: number) => SCENE_DUR[id] ?? fallback;
 export const SCENES = [
+  { id: 'problem', dur: dur('problem', 24) },
   { id: 'hook', dur: dur('hook', 10) },
   { id: 'goal', dur: dur('goal', 20) },
   { id: 'why', dur: dur('why', 12) },
@@ -87,6 +98,29 @@ export function sceneStart(id: SceneId): number {
 export const sceneDur = (id: SceneId) => SCENES.find((s) => s.id === id)!.dur;
 export const SECONDS = SCENES.reduce((a, s) => a + s.dur, 0);
 export const TRAILER_FRAMES = Math.round(SECONDS * FPS);
+
+// ── 0. the problem ─────────────────────────────────────────────────────────
+
+export const PROBLEM = {
+  box: 0.2,
+  led: w('q1', 'LED'),
+  phone: w('q1', 'phone'),
+  letter: w('q1', 'letter', 1), // #0 is "letterbox"
+  reed: at('q2'),
+  magnet: w('q2', 'magnet'),
+  flapView: at('q3'),
+  opening: w('q3', 'opening'),
+  esp: at('q4'),
+  chip: w('q4', 'chip'),
+  reads: w('q4', 'reads'),
+  lights: w('q4', 'lights'),
+  captions: [
+    { at: at('q1'), text: 'a letter comes in → an LED lights up, or your phone gets a notification' },
+    { at: at('q2'), text: 'a reed switch: it closes when a magnet is near it' },
+    { at: at('q3'), text: 'magnet on the flap, switch on the frame: the flap opens → the switch opens' },
+    { at: at('q4'), text: 'an ESP32 microcontroller: a tiny computer on one chip' },
+  ] as Caption[],
+};
 
 // ── 1. hook ────────────────────────────────────────────────────────────────
 
@@ -127,7 +161,7 @@ export const HOOK = {
   works: at('k2'),
   open: at('k2') - 0.1,
   captions: [
-    { at: at('k1'), text: 'say what you want in plain words · an AI agent writes the program' },
+    { at: at('k1'), text: 'describe it in plain words · an AI agent writes the program' },
     { at: at('k2'), text: 'flap opens → the LED lights' },
   ] as Caption[],
 };
@@ -157,15 +191,27 @@ export const GOAL = {
 
 export const WHY = {
   name: w('y1', 'name'),
-  course: w('y1b', 'Learn'),
-  row: at('y2'),
-  goal: w('y2', 'goal'),
-  agent: w('y2', 'agent'),
-  check: w('y2', 'check'),
+  original: w('y2', 'creator'),
+  thousands: w('y2', 'thousands'),
+  idf: w('y2', 'toolkit'),
+  today: at('y3'),
+  ai: w('y3', 'AI'),
+  wrong: w('y3', 'wrong'),
+  newCourse: at('y4'),
+  title: w('y4', 'Learn'),
+  brings: w('y5', 'AI'),
+  micro: w('y5', 'microcontrollers'),
+  row: at('y6'),
+  goal: w('y6', 'goal'),
+  agent: w('y6', 'agent'),
+  check: w('y6', 'check'),
   captions: [
     { at: at('y1'), text: 'Mair Swartz' },
-    { at: at('y1b'), text: 'that’s why I made Learn ESP32' },
-    { at: at('y2'), text: 'learn how the ESP32 works: tell the agent your goal, check what it builds' },
+    { at: at('y2'), text: 'creator of Learn ESP32: thousands taught to program the ESP32 with ESP-IDF' },
+    { at: at('y3'), text: 'today, more and more code is written by AI, and AI can build the wrong thing' },
+    { at: at('y4'), text: 'a new course: Learn ESP32 with AI' },
+    { at: at('y5'), text: 'AI, in the world of microcontrollers' },
+    { at: at('y6'), text: 'learn how the ESP32 works: tell the agent your goal, check what it builds' },
   ] as Caption[],
 };
 
@@ -175,12 +221,12 @@ export const CLIPS = ['pwm-saw', 'queue', 'gpio-blink'] as const;
 export const LOOK = {
   clips: [w('l1', 'drawn'), w('l1', 'animated'), w('l1', 'step')],
   idf: w('l2', 'ESP'),
-  toolkit: w('l2', 'toolkit'),
+  c: w('l2', 'IDF', 0, 0.9), // Whisper writes "in C" as "NC"
   none: at('l3'),
   word: w('l3', 'word'),
   captions: [
     { at: at('l1'), text: 'every idea drawn and animated, one step at a time' },
-    { at: at('l2'), text: 'plain ESP-IDF: Espressif’s own toolkit' },
+    { at: at('l2'), text: 'plain ESP-IDF, in C' },
     { at: at('l3'), text: 'no experience needed: every new word explained' },
   ] as Caption[],
 };
@@ -240,13 +286,22 @@ export const PLAN = {
 
 // ── 7. come build ──────────────────────────────────────────────────────────
 
-export const CTA = { line: at('c1'), title: at('c1') + 0.2, url: at('c1') + 1.2 };
+export const CTA = { line: at('c1'), title: at('c1') + 0.2, name: at('c1') + 1.2 };
 
 // ── sound (scripts/intro-audio.ts) ─────────────────────────────────────────
 
 export const GO = { line: CTA.line, scene: 'cta' as SceneId };
 type Sound = { scene: SceneId; at: number; kind: 'tick' | 'thump' | 'clack' | 'buzz' | 'blip'; f?: number; amp?: number };
 export const SOUND: Sound[] = [
+  { scene: 'problem', at: PROBLEM.led, kind: 'tick', f: 2400, amp: 0.07 },
+  { scene: 'problem', at: PROBLEM.phone, kind: 'tick', f: 2700, amp: 0.07 },
+  { scene: 'problem', at: PROBLEM.letter + 0.6, kind: 'clack', amp: 0.12 },
+  { scene: 'problem', at: PROBLEM.letter + 0.8, kind: 'buzz', amp: 0.05 },
+  { scene: 'problem', at: PROBLEM.magnet + 0.4, kind: 'clack', amp: 0.1 },
+  { scene: 'problem', at: PROBLEM.opening, kind: 'clack', amp: 0.1 },
+  { scene: 'problem', at: PROBLEM.chip, kind: 'thump', amp: 0.2 },
+  { scene: 'problem', at: PROBLEM.reads, kind: 'tick', f: 2600, amp: 0.07 },
+  { scene: 'problem', at: PROBLEM.lights, kind: 'blip', amp: 0.06 },
   { scene: 'hook', at: HOOK.agent, kind: 'tick', f: 2600, amp: 0.08 },
   { scene: 'hook', at: HOOK.open, kind: 'clack', amp: 0.14 },
   { scene: 'hook', at: HOOK.works + 0.3, kind: 'blip', amp: 0.06 },
@@ -255,7 +310,9 @@ export const SOUND: Sound[] = [
   { scene: 'goal', at: GOAL.sleep, kind: 'tick', f: 1800, amp: 0.08 },
   { scene: 'goal', at: GOAL.flap, kind: 'clack', amp: 0.12 },
   { scene: 'goal', at: GOAL.different, kind: 'blip', amp: 0.06 },
-  { scene: 'why', at: WHY.course, kind: 'thump', amp: 0.28 },
+  { scene: 'why', at: WHY.original, kind: 'tick', f: 2200, amp: 0.08 },
+  { scene: 'why', at: WHY.wrong, kind: 'buzz', amp: 0.05 },
+  { scene: 'why', at: WHY.title, kind: 'thump', amp: 0.3 },
   { scene: 'why', at: WHY.goal, kind: 'tick', f: 2400, amp: 0.08 },
   { scene: 'why', at: WHY.agent, kind: 'tick', f: 2700, amp: 0.08 },
   { scene: 'why', at: WHY.check, kind: 'blip', amp: 0.06 },
@@ -273,20 +330,31 @@ export const SOUND: Sound[] = [
 
 export type VoLine = { id: string; scene: SceneId; at: number; text: string; say?: string; pause?: number; fixed?: boolean };
 export const VOICE = 'chatterbox:mair';
+/** spellings from the voice test (out/voice-test/k1/, 18 Nov 2026): the "..." gives "and an AI
+ *  agent" its own beat; "Maya" is the closest spelling to how Mair is said ("Mayu") */
+const K1_SAY = 'Describe that in plain words... and an A.I. agent will write the program for you, in seconds.';
+const NAME_SAY = 'Hi, my name is Maya Swartz.';
+const TITLE_SAY = "So I've made a new course: Learn ESP32 with A I.";
 const L = (id: string, scene: SceneId, text: string, opt: { say?: string; pause?: number } = {}): VoLine => ({ id, scene, at: at(id), text, ...opt });
 
 export const VO: VoLine[] = [
-  // "an AI agent writes the ESP32 program for you" came out as "tracks the ESP32 program"
-  L('k1', 'hook', 'Describe what you want in plain words, and an AI agent will write your ESP32 program in seconds.', { say: 'Describe what you want in plain words, and an A I agent will write your ESP32 program, in seconds.', pause: 0.5 }),
+  L('q1', 'problem', 'Let’s say you have a letterbox, and you want an LED to light up, or your phone to get a notification, when a letter comes in.', { pause: 0.6 }),
+  L('q2', 'problem', 'To do this, you need a small reed switch: a switch that closes when a magnet is near it.', { pause: 0.6 }),
+  L('q3', 'problem', 'The magnet goes on the flap and the switch on the frame, so opening the flap opens the switch.', { pause: 0.6 }),
+  L('q4', 'problem', 'And you need an ESP32 microcontroller: a tiny computer on one chip, which reads the switch and lights the LED.', { pause: 0.8 }),
+  L('k1', 'hook', 'Describe that in plain words, and an AI agent will write the program for you, in seconds.', { say: K1_SAY, pause: 0.5 }),
   L('k2', 'hook', 'And it works.', { pause: 0.9 }),
   L('g1', 'goal', "But the agent only knows what you asked for, not what you're aiming for.", { pause: 0.6 }),
   L('g2', 'goal', 'Your letterbox is out by the gate, with no power socket, so it runs on a battery, and this program drains it in days.', { pause: 0.9 }),
   L('g3', 'goal', "To last for months, the chip has to sleep until the flap opens. That's a whole different program.", { pause: 0.8 }),
-  L('y1', 'why', 'Hi, my name is Mair Swartz.', { pause: 0.6 }),
-  L('y1b', 'why', "And that's why I made Learn ESP32.", { pause: 0.6 }),
-  L('y2', 'why', 'It shows you how the ESP32 works, so you can tell the agent your goal, and check what it builds.', { pause: 0.8 }),
+  L('y1', 'why', 'Hi, my name is Mair Swartz.', { say: NAME_SAY, pause: 0.6 }),
+  L('y2', 'why', "I'm the creator of Learn ESP32, a course that has taught thousands of people to program the ESP32 with ESP-IDF, Espressif's own toolkit.", { say: "I'm the creator of Learn ESP32, a course that has taught thousands of people to program the ESP32 with E S P I D F, Espressif's own toolkit.", pause: 0.6 }),
+  L('y3', 'why', "Today, more and more of that code is written by AI, and as you've just seen, AI can build the wrong thing.", { say: "Today, more and more of that code is written by A I, and as you've just seen, A I can build the wrong thing.", pause: 0.7 }),
+  L('y4', 'why', "So I've made a new course: Learn ESP32 with AI.", { say: TITLE_SAY, pause: 0.6 }),
+  L('y5', 'why', 'It brings AI into the exciting world of microcontrollers.', { say: 'It brings A.I. into the exciting world of microcontrollers.', pause: 0.5 }),
+  L('y6', 'why', 'And it shows you how the ESP32 works, so you can tell the agent your goal, and check what it builds.', { pause: 0.8 }),
   L('l1', 'look', 'Every idea is drawn and animated, one step at a time.', { pause: 0.5 }),
-  L('l2', 'look', "The code is plain ESP-IDF, Espressif's own toolkit.", { say: "The code is plain E S P I D F, Espressif's own toolkit.", pause: 0.5 }),
+  L('l2', 'look', 'And the code is plain ESP-IDF, in C.', { say: 'And the code is plain E S P I D F, in C.', pause: 0.5 }),
   L('l3', 'look', "And you don't need any experience: every new word is explained.", { pause: 0.8 }),
   L('p1', 'parts', 'Every topic is taught in three parts.', { pause: 0.4 }),
   L('p2', 'parts', 'Animated videos explain the ideas.'),

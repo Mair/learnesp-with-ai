@@ -1,20 +1,24 @@
 /**
  * Course trailer: every scene (STORYBOARD.md).
+ *   Problem a letterbox (front view) that should light an LED or notify your phone · the reed
+ *           switch and its magnet · magnet on the flap, switch on the frame · the ESP32
  *   Hook   a prompt → the agent → main.c; the letterbox flap opens and the LED lights
  *   Goal   what the agent knows vs your goal; by the gate on a battery: awake = flat in days;
  *          sleep until the flap opens = lasts months, a different program
- *   Why    Mair Swartz · Learn ESP32 · your goal → the agent → built the right way
+ *   Why    Mair Swartz, creator of Learn ESP32 · code written by AI · Learn ESP32 with AI ·
+ *          your goal → the agent → you check it
  *   Look   real clips from the course · plain ESP-IDF · no experience needed
  *   Parts  theory → build → on the bench
  *   Plan   the 13 modules, the plan so far · your idea?
- *   Cta    Learn ESP32 · learnesp32.com
+ *   Cta    Learn ESP32 with AI
  */
 import React from 'react';
 import { AbsoluteFill, Img, Loop, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Led } from '../../components/Gadgets';
 import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
+import { Wroom, wroomPinXY } from '../gpio/board';
 import { after, Chip, clamp01, type Demo, ease, fadeUp, GREEN, IntroFrame, MapCards, mono, viewWeight } from '../intro/kit';
-import { CLIPS, CODE, CODE_STEP, CTA, GOAL, HOOK, LOOK, MODULES, PARTS, PLAN, PROMPT, sceneDur, type SceneId, WHY, FPS } from './timeline';
+import { CLIPS, CODE, CODE_STEP, CTA, GOAL, HOOK, LOOK, MODULES, PARTS, PLAN, PROBLEM, PROMPT, sceneDur, type SceneId, WHY, FPS } from './timeline';
 
 const RED = '#ff5470';
 const LED_RED = '#ff4b3a';
@@ -94,13 +98,14 @@ const Letterbox: React.FC<{ open: number; led: number; letter?: number; battery?
   const flapLen = 74;
   const ang = 72 * ease(open);
   const closed = open < 0.12;
-  const metal = '#3a3456';
+  const metal = '#2f6553';
   const chargeCol = charge > 0.5 ? GREEN : charge > 0.2 ? C.amber : RED;
   return (
     <g>
       {/* body, cut away */}
-      <path d={`M 0 40 L ${W / 2} 0 L ${W + 20} 40 L ${W + 20} 56 L 0 56 Z`} fill="#4a4370" stroke={hexA(C.ink, 0.35)} strokeWidth={2} />
-      <rect x={0} y={56} width={W} height={H} rx={6} fill="#120d26" stroke={metal} strokeWidth={10} />
+      <rect x={W / 2 - 26} y={56 + H} width={52} height={100} fill="#5a3f2b" />
+      <rect x={-10} y={40} width={W + 26} height={20} rx={5} fill="#24503f" stroke="#173329" strokeWidth={2} />
+      <rect x={0} y={56} width={W} height={H} rx={6} fill="#0f1a18" stroke={metal} strokeWidth={10} />
       {/* the slot opening in the front wall */}
       <rect x={W - 6} y={hingeY} width={14} height={flapLen + 6} fill="#120d26" />
       {/* the flap, hinged at the top of the slot */}
@@ -121,6 +126,21 @@ const Letterbox: React.FC<{ open: number; led: number; letter?: number; battery?
       <path d={`M ${W - 110} ${hingeY + flapLen + 18} C ${W - 160} ${hingeY + 140}, 150 260, 150 ${H - 60}`} stroke={hexA(C.magenta, 0.8)} strokeWidth={3} fill="none" />
       <path d={`M ${W - 30} ${hingeY + flapLen + 18} C ${W - 20} 260, ${W - 60} ${H - 110}, 270 ${H - 60}`} stroke={hexA(C.muted, 0.6)} strokeWidth={3} fill="none" />
       <path d={`M 250 ${H - 40} C 300 ${H - 70}, ${W - 30} 300, ${W + 2} 300`} stroke={hexA(C.amber, 0.8)} strokeWidth={3} fill="none" />
+      {/* an envelope coming in through the slot */}
+      {letter > 0.01 && (() => {
+        // through the slot (0 → 0.35), then down to the floor of the box (0.35 → 1), where it stays
+        const slide = ease(clamp01(letter / 0.35));
+        const fall = clamp01((letter - 0.35) / 0.65);
+        const x = lerp(W + 150, W - 120, slide) - 60 * fall;
+        const y = hingeY + 40 + (H + 56 - 18 - (hingeY + 40)) * fall * fall; // the floor, under the board
+        const rot = -10 * Math.sin(Math.PI * fall);
+        return (
+          <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+            <rect x={-70} y={-10} width={140} height={20} rx={3} fill="#f4efe1" />
+            <rect x={-70} y={-10} width={140} height={5} rx={2} fill="#d9d1bd" />
+          </g>
+        );
+      })()}
       {/* the board */}
       <g transform={`translate(70 ${H - 60})`}>
         <rect x={0} y={0} width={220} height={70} rx={8} fill="#1d3b6a" stroke="#3f6fb5" strokeWidth={2} />
@@ -151,13 +171,6 @@ const Letterbox: React.FC<{ open: number; led: number; letter?: number; battery?
         <circle cx={12} cy={0} r={46 * Math.max(led, 0.001)} fill={LED_RED} opacity={0.35 * led} style={{ filter: 'blur(10px)' }} />
         <circle cx={12} cy={0} r={13} fill={led > 0.05 ? '#ff8a7a' : '#5a1a24'} stroke={LED_RED} strokeWidth={2} style={led > 0.05 ? { filter: `drop-shadow(0 0 ${14 * led}px ${LED_RED})` } : undefined} />
       </g>
-      {/* an envelope coming in through the slot */}
-      {letter > 0.01 && letter < 0.999 && (
-        <g transform={`translate(${lerp(W + 140, W - 150, Math.min(1, letter * 1.6))} ${hingeY + 20 + 200 * Math.max(0, letter - 0.6) ** 2 * 6}) rotate(${letter > 0.6 ? (letter - 0.6) * 120 : 0})`}>
-          <rect x={-60} y={-18} width={120} height={36} rx={3} fill="#f4efe1" />
-          <path d="M -60 -18 L 0 6 L 60 -18" stroke="#b9b09a" strokeWidth={2} fill="none" />
-        </g>
-      )}
       {/* labels */}
       {labels > 0.01 && (
         <g opacity={labels} style={{ pointerEvents: 'none' }}>
@@ -173,6 +186,280 @@ const Letterbox: React.FC<{ open: number; led: number; letter?: number; battery?
         </g>
       )}
     </g>
+  );
+};
+
+// ── 0. the problem ─────────────────────────────────────────────────────────
+
+/**
+ * A wall-style letterbox on a post, front view: an arched steel body, a slot with a hinged flap,
+ * a brass nameplate, a door with a lock, and a small LED. `letter` 0..1 posts an envelope through
+ * the slot (the flap tips in as it passes); `led` 0..1 lights the LED.
+ */
+const LetterboxFront: React.FC<{ letter: number; led: number }> = ({ letter, led }) => {
+  const toSlot = ease(clamp01(letter / 0.55));
+  const into = ease(clamp01((letter - 0.55) / 0.45));
+  const tip = Math.sin(Math.PI * clamp01((letter - 0.5) / 0.5));
+  const ex = lerp(520, 180, toSlot);
+  const ey = lerp(-170, 112 - 46, toSlot);
+  return (
+    <g>
+      <defs>
+        <linearGradient id="lbBody" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#1d3f35" />
+          <stop offset="0.35" stopColor="#2f6553" />
+          <stop offset="0.6" stopColor="#285847" />
+          <stop offset="1" stopColor="#173329" />
+        </linearGradient>
+        <linearGradient id="lbFlap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d9dde4" />
+          <stop offset="1" stopColor="#8e95a2" />
+        </linearGradient>
+        <linearGradient id="lbBrass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f0d48a" />
+          <stop offset="1" stopColor="#a8823a" />
+        </linearGradient>
+        <linearGradient id="lbPost" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#4a3424" />
+          <stop offset="0.5" stopColor="#6e4f36" />
+          <stop offset="1" stopColor="#3e2b1e" />
+        </linearGradient>
+        <clipPath id="lbSlot">
+          <rect x={-400} y={-400} width={1200} height={400 + 112} />
+        </clipPath>
+      </defs>
+      <ellipse cx={180} cy={640} rx={150} ry={16} fill="rgba(0,0,0,.45)" />
+      <rect x={150} y={290} width={60} height={350} fill="url(#lbPost)" />
+      <path d="M 0 300 V 95 Q 0 0 180 0 Q 360 0 360 95 V 300 Z" fill="url(#lbBody)" stroke="#0f241d" strokeWidth={4} />
+      <path d="M 18 290 V 98 Q 18 18 180 18" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth={4} />
+      <rect x={-8} y={290} width={376} height={18} rx={4} fill="#173329" />
+      {/* nameplate */}
+      <rect x={125} y={52} width={110} height={30} rx={5} fill="url(#lbBrass)" />
+      <text x={180} y={74} textAnchor="middle" style={{ fontFamily: FONT.sans, fontSize: 19, fontWeight: 800, letterSpacing: '.18em', fill: '#4a3410' }}>
+        POST
+      </text>
+      {/* slot + flap */}
+      <rect x={76} y={108} width={208} height={40} rx={6} fill="#07070b" stroke="#0f241d" strokeWidth={3} />
+      <rect x={82} y={112} width={196} height={32 * (1 - 0.75 * tip)} rx={3} fill="url(#lbFlap)" opacity={1 - 0.3 * tip} />
+      <circle cx={92} cy={113} r={3} fill="#5a606b" />
+      <circle cx={268} cy={113} r={3} fill="#5a606b" />
+      {/* door + lock */}
+      <rect x={70} y={172} width={220} height={104} rx={8} fill="none" stroke="rgba(0,0,0,.35)" strokeWidth={3} />
+      <rect x={72} y={174} width={216} height={100} rx={7} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth={2} />
+      <circle cx={258} cy={224} r={12} fill="url(#lbBrass)" />
+      <rect x={256} y={218} width={4} height={12} rx={2} fill="#4a3410" />
+      {/* LED */}
+      <g transform="translate(318 128)">
+        <circle r={60 * Math.max(led, 0.001)} fill={LED_RED} opacity={0.35 * led} style={{ filter: 'blur(12px)' }} />
+        <circle r={14} fill="#1a1a1f" />
+        <circle r={10} fill={led > 0.05 ? '#ff8a7a' : '#5a1a24'} stroke={LED_RED} strokeWidth={2} style={led > 0.05 ? { filter: `drop-shadow(0 0 ${14 * led}px ${LED_RED})` } : undefined} />
+      </g>
+      {/* the envelope: flies to the slot, then slides in (clipped at the slot's lower edge) */}
+      {letter > 0.01 && into < 0.999 && (
+        <g clipPath={into > 0 ? 'url(#lbSlot)' : undefined}>
+          <g transform={`translate(${ex} ${ey + 100 * into}) rotate(${lerp(-18, 0, toSlot)}) scale(${lerp(1.15, 0.92, toSlot)})`}>
+            <rect x={-80} y={-50} width={160} height={100} rx={4} fill="#f4efe1" stroke="#cfc6b0" strokeWidth={2} />
+            <path d="M -80 -50 L 0 8 L 80 -50" fill="none" stroke="#b9b09a" strokeWidth={2.5} />
+            <rect x={44} y={-38} width={24} height={28} rx={2} fill={hexA(C.magenta, 0.7)} />
+          </g>
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** a phone with a notification that slides down at `ping` (0..1) and buzzes */
+const Phone: React.FC<{ ping: number; t: number; t0: number }> = ({ ping, t, t0 }) => {
+  const buzz = t > t0 && t < t0 + 0.7 ? Math.sin((t - t0) * 70) * 3 * (1 - (t - t0) / 0.7) : 0;
+  return (
+    <div style={{ position: 'relative', width: 250, height: 500, borderRadius: 40, background: '#0d0b14', border: '3px solid #3a3550', boxShadow: '0 30px 80px rgba(0,0,0,.6)', transform: `rotate(${buzz}deg)` }}>
+      <div style={{ position: 'absolute', inset: 12, borderRadius: 30, background: 'linear-gradient(170deg, #241a4a, #0b0818)', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)', width: 70, height: 18, borderRadius: 9, background: '#000' }} />
+        <div style={{ position: 'absolute', top: 60, width: '100%', textAlign: 'center', fontFamily: FONT.sans, fontSize: 52, fontWeight: 300, color: hexA(C.ink, 0.85) }}>7:42</div>
+        <div
+          style={{
+            position: 'absolute',
+            left: 10,
+            right: 10,
+            top: 150 - 40 * (1 - ping),
+            opacity: ping,
+            borderRadius: 16,
+            padding: '12px 14px',
+            background: 'rgba(255,255,255,.14)',
+            display: 'flex',
+            gap: 10,
+            alignItems: 'center',
+          }}
+        >
+          <svg width={34} height={26} viewBox="0 0 34 26">
+            <rect x={1} y={1} width={32} height={24} rx={3} fill="#f4efe1" />
+            <path d="M 1 1 L 17 14 L 33 1" fill="none" stroke="#b9b09a" strokeWidth={2} />
+          </svg>
+          <div style={{ display: 'grid', gap: 2 }}>
+            <span style={{ fontFamily: FONT.sans, fontSize: 15, fontWeight: 700, color: C.ink }}>Letterbox</span>
+            <span style={{ fontFamily: FONT.sans, fontSize: 14, color: hexA(C.ink, 0.8) }}>A letter just arrived</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** q1: the letterbox by the gate; an LED and a phone notification when a letter comes in */
+const Want: React.FC<{ t: number }> = ({ t }) => {
+  const P = PROBLEM;
+  const letter = clamp01((t - P.letter) / 1.2);
+  const arrived = P.letter + 1.2;
+  const led = after(t, arrived, 0.2);
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: 'absolute' }}>
+        <g transform="translate(150 900)" opacity={0.6}>
+          <Gate />
+        </g>
+        <g transform="translate(560 230) scale(1.25)">
+          <g opacity={after(t, P.box, 0.6)}>
+            <LetterboxFront letter={letter} led={led} />
+          </g>
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 1080, top: 330, ...fadeUp(after(t, P.led, 0.4), 12) }}>
+        <Chip color={C.amber} size={30}>
+          LED lights up
+        </Chip>
+      </div>
+      <div style={{ position: 'absolute', left: 1370, top: 220, ...fadeUp(after(t, P.phone, 0.5), 20) }}>
+        <Phone ping={after(t, arrived + 0.15, 0.4)} t={t} t0={arrived + 0.15} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** a reed switch, close up: two metal reeds in a glass tube; `closed` 0..1 brings their tips together */
+const ReedSwitch: React.FC<{ closed: number; s?: number }> = ({ closed, s = 1 }) => {
+  const gap = 10 * (1 - closed);
+  return (
+    <g transform={`scale(${s})`}>
+      <path d="M -330 0 H -205" stroke="#c9a96a" strokeWidth={7} strokeLinecap="round" />
+      <path d="M 205 0 H 330" stroke="#c9a96a" strokeWidth={7} strokeLinecap="round" />
+      <rect x={-215} y={-42} width={430} height={84} rx={42} fill="rgba(191,232,255,.10)" stroke="rgba(191,232,255,.75)" strokeWidth={3} />
+      <path d="M -190 -24 H 170" stroke="rgba(255,255,255,.35)" strokeWidth={4} strokeLinecap="round" />
+      <path d={`M -205 0 H -60 L 26 ${-gap}`} stroke="#d8c08a" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M 205 0 H 60 L -26 ${gap}`} stroke="#d8c08a" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  );
+};
+
+/** a bar magnet, N red / S blue */
+const Magnet: React.FC = () => (
+  <g>
+    <rect x={-110} y={-32} width={110} height={64} rx={6} fill="#e0413a" />
+    <rect x={0} y={-32} width={110} height={64} rx={6} fill="#3b62d6" />
+    <text x={-55} y={12} textAnchor="middle" style={{ fontFamily: FONT.sans, fontSize: 34, fontWeight: 800, fill: '#fff' }}>
+      N
+    </text>
+    <text x={55} y={12} textAnchor="middle" style={{ fontFamily: FONT.sans, fontSize: 34, fontWeight: 800, fill: '#fff' }}>
+      S
+    </text>
+  </g>
+);
+
+/** magnet distance over time: comes in on "magnet", stays ~1.8 s, leaves */
+const nearAt = (t: number, t0: number) => ease(clamp01((t - t0) / 0.45)) * (1 - ease(clamp01((t - t0 - 1.9) / 0.45)));
+
+/** q2: the reed switch and a magnet */
+const Reed: React.FC<{ t: number }> = ({ t }) => {
+  const P = PROBLEM;
+  const near = nearAt(t, P.magnet);
+  const closed = clamp01((near - 0.75) / 0.2);
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: 'absolute' }}>
+        <g transform="translate(960 400)">
+          <ReedSwitch closed={closed} s={1.25} />
+        </g>
+        <g transform={`translate(${lerp(1700, 960, near)} 570)`} opacity={after(t, P.magnet - 0.3, 0.3)}>
+          <Magnet />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', top: 220, width: '100%', textAlign: 'center', fontFamily: FONT.sans, fontSize: 52, fontWeight: 800, color: C.ink, ...fadeUp(after(t, P.reed, 0.5), 14) }}>
+        reed switch
+      </div>
+      <div style={{ position: 'absolute', top: 690, width: '100%', display: 'grid', justifyItems: 'center', opacity: after(t, P.magnet, 0.3) }}>
+        <Chip color={closed > 0.5 ? GREEN : C.muted} size={32}>
+          {closed > 0.5 ? 'magnet near → closed' : 'no magnet → open'}
+        </Chip>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** q3: the side cut-away: magnet on the flap, switch on the frame */
+const Fitted: React.FC<{ t: number }> = ({ t }) => {
+  const P = PROBLEM;
+  const open = clamp01((t - P.opening) / 0.35) * (1 - clamp01((t - P.opening - 2.2) / 0.5));
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: 'absolute' }}>
+        <g transform="translate(640 190) scale(1.3)">
+          <Letterbox open={open} led={0} labels={1} t={t} />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 1260, top: 600, opacity: after(t, P.opening, 0.3) }}>
+        <Chip color={open > 0.3 ? C.amber : C.muted} size={30}>
+          {open > 0.3 ? 'flap open → switch open' : 'flap shut → switch closed'}
+        </Chip>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** q4: the ESP32 module, the switch wired in, the LED wired out */
+const Esp: React.FC<{ t: number }> = ({ t }) => {
+  const P = PROBLEM;
+  const MX = 800;
+  const MY = 250;
+  const [sx, sy] = wroomPinXY(MX, MY, 26); // IO4 ← the switch
+  const [lx, ly] = wroomPinXY(MX, MY, 24); // IO2 → the LED
+  const read = clamp01((t - P.reads) / 0.6);
+  const lit = after(t, P.lights + 0.4, 0.25);
+  const sw: [number, number] = [1420, sy];
+  const ledP: [number, number] = [lx, 840];
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: 'absolute' }}>
+        <g opacity={after(t, P.esp, 0.6)}>
+          <Wroom x={MX} y={MY} showNumbers={0} />
+        </g>
+        <g opacity={after(t, P.esp + 0.3, 0.5)}>
+          <path d={`M ${sx} ${sy} H ${sw[0] - 160}`} stroke={read > 0 ? C.magenta : hexA(C.muted, 0.6)} strokeWidth={5} fill="none" />
+          <g transform={`translate(${sw[0]} ${sw[1]})`}>
+            <ReedSwitch closed={0} s={0.42} />
+          </g>
+          <path d={`M ${lx} ${ly} V ${ledP[1] - 30}`} stroke={lit > 0 ? C.amber : hexA(C.muted, 0.6)} strokeWidth={5} fill="none" />
+          {read > 0 && read < 1 && <circle cx={lerp(sw[0] - 160, sx, read)} cy={sy} r={9} fill={C.magenta} style={{ filter: `drop-shadow(0 0 8px ${C.magenta})` }} />}
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: ledP[0] - 60, top: ledP[1] - 40, opacity: after(t, P.esp + 0.3, 0.5) }}>
+        <Led brightness={lit} size={120} color={LED_RED} />
+      </div>
+      <div style={{ position: 'absolute', left: 1330, top: sy - 90, ...mono(22, C.muted), opacity: after(t, P.esp + 0.3, 0.5) }}>the reed switch</div>
+      <div style={{ position: 'absolute', left: 120, top: 330, width: 620, display: 'grid', gap: 18 }}>
+        <div style={{ fontFamily: FONT.sans, fontSize: 64, fontWeight: 800, color: C.ink, ...fadeUp(after(t, P.esp, 0.5), 14) }}>ESP32</div>
+        <div style={{ fontFamily: FONT.sans, fontSize: 36, fontWeight: 600, color: C.cyan, ...fadeUp(after(t, P.esp + 0.4, 0.5), 10) }}>microcontroller</div>
+        <div style={{ fontFamily: FONT.sans, fontSize: 32, color: C.ink, ...fadeUp(after(t, P.chip, 0.5), 10) }}>a tiny computer on one chip</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Problem: React.FC = () => {
+  const t = useT();
+  const P = PROBLEM;
+  return (
+    <IntroFrame frames={frames('problem')} t={t} captions={P.captions}>
+      <Views t={t} starts={[0, P.reed, P.flapView, P.esp]} views={[Want, Reed, Fitted, Esp]} />
+    </IntroFrame>
   );
 };
 
@@ -199,7 +486,7 @@ export const Hook: React.FC = () => {
           <Letterbox open={open} led={lit} letter={clamp01((t - H.open) / 1.4)} labels={after(t, H.works, 0.5)} t={t} />
         </g>
       </svg>
-      <div style={{ position: 'absolute', left: 300, top: 860, ...fadeUp(after(t, H.works + 0.3, 0.4), 10) }}>
+      <div style={{ position: 'absolute', left: 640, top: 690, ...fadeUp(after(t, H.works + 0.3, 0.4), 10) }}>
         <Chip color={GREEN} size={34}>
           ✓ works
         </Chip>
@@ -403,8 +690,6 @@ export const Goal: React.FC = () => {
           <Letterbox open={0} led={0} battery={batteryOn} charge={charge} awake={!newProg ? after(t, G.battery, 0.4) : 0} asleep={newProg ? after(t, G.sleep, 0.4) : 0} t={t} />
         </g>
         <g opacity={scene2}>
-          {/* the post */}
-          <rect x={290} y={690} width={36} height={190} fill="#4a4370" />
           <g transform="translate(400 880)">
             <Gate />
           </g>
@@ -432,14 +717,89 @@ export const Goal: React.FC = () => {
 
 // ── 3. why ─────────────────────────────────────────────────────────────────
 
-const TitleCard: React.FC<{ t: number }> = ({ t }) => {
+/** the new course's name: "Learn ESP32" over "with AI" */
+const CourseTitle: React.FC<{ p: number; size?: number }> = ({ p, size = 190 }) => (
+  <div style={{ display: 'grid', justifyItems: 'center', gap: size * 0.05, opacity: p, transform: `scale(${0.92 + 0.08 * p})` }}>
+    <div style={{ ...GRAD_TEXT, fontSize: size, fontWeight: 800, letterSpacing: '.03em', lineHeight: 1 }}>Learn ESP32</div>
+    <div style={{ fontFamily: FONT.sans, fontSize: size * 0.55, fontWeight: 800, letterSpacing: '.04em', lineHeight: 1, color: '#e7d4ff', textShadow: `0 0 40px ${hexA(C.purple, 0.8)}` }}>with AI</div>
+  </div>
+);
+
+/** y1–y2: who I am, and the original course */
+const Who: React.FC<{ t: number }> = ({ t }) => {
   const W = WHY;
-  const name = after(t, W.name, 0.6);
-  const course = after(t, W.course, 0.7);
   return (
-    <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 40 }}>
-      <div style={{ fontFamily: FONT.sans, fontSize: 64, fontWeight: 600, color: C.ink, letterSpacing: '.02em', ...fadeUp(name, 18) }}>Mair Swartz</div>
-      <div style={{ ...GRAD_TEXT, fontSize: 200, fontWeight: 800, letterSpacing: '.03em', lineHeight: 1, opacity: course, transform: `scale(${0.92 + 0.08 * course})` }}>Learn ESP32</div>
+    <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 50 }}>
+      <div style={{ fontFamily: FONT.sans, fontSize: 72, fontWeight: 600, color: C.ink, letterSpacing: '.02em', ...fadeUp(after(t, W.name, 0.6), 18) }}>Mair Swartz</div>
+      <div
+        style={{
+          display: 'grid',
+          justifyItems: 'center',
+          gap: 18,
+          padding: '34px 70px',
+          borderRadius: 24,
+          border: `1px solid ${hexA(C.cyan, 0.4)}`,
+          background: hexA('#0a0420', 0.6),
+          ...fadeUp(after(t, W.original, 0.6), 20),
+        }}
+      >
+        <span style={mono(20, C.muted, { letterSpacing: '.25em' })}>CREATOR OF</span>
+        <span style={{ fontFamily: FONT.sans, fontSize: 84, fontWeight: 800, color: C.ink, lineHeight: 1 }}>Learn ESP32</span>
+        <span style={{ fontFamily: FONT.sans, fontSize: 32, color: C.amber, fontWeight: 600, ...fadeUp(after(t, W.thousands, 0.4), 8) }}>thousands of learners</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 6, ...fadeUp(after(t, W.idf, 0.4), 8) }}>
+          <Chip color={C.cyan} size={26} solid>
+            ESP-IDF
+          </Chip>
+          <span style={{ fontFamily: FONT.sans, fontSize: 26, color: C.ink }}>Espressif’s own toolkit</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** y3: code written by AI, and AI can build the wrong thing */
+const Today: React.FC<{ t: number }> = ({ t }) => {
+  const W = WHY;
+  const lines = [0.7, 0.5, 0.82, 0.62, 0.74, 0.45, 0.66, 0.4];
+  const u = t - W.ai;
+  return (
+    <AbsoluteFill style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 90 }}>
+      <div style={{ display: 'grid', justifyItems: 'center', gap: 24, ...fadeUp(after(t, W.today, 0.5), 16) }}>
+        <AgentBadge size={150} working={u > 0 && u < 3} t={t} />
+        <span style={{ fontFamily: FONT.sans, fontSize: 40, fontWeight: 700, color: C.ink }}>written by AI</span>
+      </div>
+      <div style={{ width: 560, borderRadius: 18, background: '#0b0818', border: `1px solid ${hexA(C.cyan, 0.35)}`, padding: '26px 30px', boxSizing: 'border-box', ...fadeUp(after(t, W.today, 0.5), 16) }}>
+        {lines.map((wd, i) => (
+          <div key={i} style={{ height: 16, width: `${wd * 100}%`, marginLeft: i > 1 && i < 7 ? 34 : 0, borderRadius: 8, background: hexA(C.cyan, 0.55), marginTop: i ? 14 : 0, opacity: u > 0.2 + i * 0.18 ? 1 : 0.08 }} />
+        ))}
+      </div>
+      <div style={{ position: 'absolute', top: 760, width: '100%', display: 'grid', justifyItems: 'center', ...fadeUp(after(t, W.wrong, 0.4), 12) }}>
+        <Chip color={RED} size={36}>
+          ✗ it can build the wrong thing
+        </Chip>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** y4–y5: the new course */
+const NewCourse: React.FC<{ t: number }> = ({ t }) => {
+  const W = WHY;
+  return (
+    <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 50 }}>
+      <span style={{ ...mono(26, C.muted, { letterSpacing: '.35em' }), opacity: after(t, W.newCourse, 0.5) }}>A NEW COURSE</span>
+      <CourseTitle p={after(t, W.title, 0.7)} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 22, ...fadeUp(after(t, W.brings, 0.5), 12) }}>
+        <Chip color="#c9a2ff" size={32}>
+          AI
+        </Chip>
+        <span style={{ ...mono(36, C.muted) }}>+</span>
+        <span style={fadeUp(after(t, W.micro, 0.4), 8)}>
+          <Chip color={C.cyan} size={32}>
+            microcontrollers
+          </Chip>
+        </span>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -486,7 +846,7 @@ export const Why: React.FC = () => {
   const t = useT();
   return (
     <IntroFrame frames={frames('why')} t={t} captions={WHY.captions}>
-      <Views t={t} starts={[0, WHY.row]} views={[TitleCard, Steer]} />
+      <Views t={t} starts={[0, WHY.today, WHY.newCourse, WHY.row]} views={[Who, Today, NewCourse, Steer]} />
     </IntroFrame>
   );
 };
@@ -550,7 +910,7 @@ export const Look: React.FC = () => {
             ESP-IDF
           </Chip>
         </div>
-        <div style={{ fontFamily: FONT.sans, fontSize: 44, color: C.ink, ...fadeUp(after(t, L.toolkit, 0.5), 12) }}>Espressif’s own toolkit · in C</div>
+        <div style={{ fontFamily: FONT.sans, fontSize: 44, color: C.ink, ...fadeUp(after(t, L.c, 0.5), 12) }}>in C</div>
       </div>
       {/* no experience */}
       <div style={{ position: 'absolute', zIndex: 3, top: 330, width: '100%', display: 'grid', justifyItems: 'center', gap: 20, ...fadeUp(after(t, L.none, 0.5), 20) }}>
@@ -692,16 +1052,15 @@ export const Plan: React.FC = () => {
 export const Cta: React.FC = () => {
   const t = useT();
   const title = after(t, CTA.title, 0.8);
-  const url = after(t, CTA.url, 0.6);
+  const name = after(t, CTA.name, 0.6);
   return (
     <IntroFrame frames={frames('cta')} t={t}>
       <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 36 }}>
-        <div style={{ ...GRAD_TEXT, fontSize: 210, fontWeight: 800, letterSpacing: '.03em', lineHeight: 1, opacity: title, transform: `scale(${0.92 + 0.08 * title})` }}>Learn ESP32</div>
-        <div style={{ ...mono(52, C.cyan, { fontWeight: 700, letterSpacing: '.04em' }), ...fadeUp(url, 14) }}>learnesp32.com</div>
-        <div style={{ fontFamily: FONT.sans, fontSize: 32, color: C.muted, ...fadeUp(after(t, CTA.url + 0.5, 0.6), 10) }}>Mair Swartz</div>
+        <CourseTitle p={title} size={200} />
+        <div style={{ fontFamily: FONT.sans, fontSize: 36, color: C.muted, ...fadeUp(name, 10) }}>Mair Swartz</div>
       </AbsoluteFill>
     </IntroFrame>
   );
 };
 
-export const SCENE_COMPONENTS: Record<SceneId, React.FC> = { hook: Hook, goal: Goal, why: Why, look: Look, parts: Parts, plan: Plan, cta: Cta };
+export const SCENE_COMPONENTS: Record<SceneId, React.FC> = { problem: Problem, hook: Hook, goal: Goal, why: Why, look: Look, parts: Parts, plan: Plan, cta: Cta };

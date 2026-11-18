@@ -5,7 +5,13 @@
 
 | Claim (screen / VO) | Source |
 |---|---|
-| The course is Learn ESP32, by Mair Swartz; the site is learnesp32.com | the author's recordings (`voices/mair/ref.wav`, `ref-2.wav`); `setup-intro/FACTS.md` |
+| This course is **Learn ESP32 with AI**, by Mair Swartz | the author, 18 Nov 2026 |
+| Mair Swartz created **Learn ESP32** (learnesp32.com), which "has taught thousands of people to program the ESP32 with ESP-IDF" | the author's own statement, 18 Nov 2026 (not independently checked) |
+| "More and more code is written by AI" | general statement of the author's (18 Nov 2026); no figure on screen |
+| A reed switch is a small switch that closes when a magnet is near it | how a normally-open reed switch works (two ferromagnetic reeds in a sealed glass tube, pulled together by a magnetic field) |
+| An ESP32 is a microcontroller: a tiny computer on one chip | `setup-intro/FACTS.md` (datasheet §1: CPU, memory, GPIOs on one chip) |
+| The module drawing: ESP32-WROOM-32E, the switch on module pin 26 (IO4), the LED on pin 24 (IO2) | `gpio/board.tsx` (WROOM-32E datasheet v2.1, Table 3) |
+| "Your phone gets a notification": shown only as what you want; the program on screen lights the LED | no claim about how (it would need Wi-Fi, which the program doesn't use) |
 | An AI agent writes the program from what you ask in plain words | general definition, as in `setup-intro/FACTS.md`; no product named |
 | The agent's program (on screen): `gpio_reset_pin`, `gpio_set_direction` (input / output), `gpio_set_pull_mode(FLAP, GPIO_PULLUP_ONLY)`, `while (1) { gpio_get_level; gpio_set_level; vTaskDelay(pdMS_TO_TICKS(50)); }` | Basic GPIO calls, as taught in `gpio` and `gpio-input` (`gpio-input/FACTS.md`: pull-up, `gpio_get_level`); compiled in `lab/` (below) |
 | A reed switch closes when a magnet is near it. Magnet on the flap, switch on the frame: flap shut = switch closed = the pin pulled to GND = 0; flap open = switch open = the pull-up holds the pin at 1, so `gpio_set_level(LED, open)` lights the LED while the flap is open | how a normally-open reed switch works; pull-up behaviour from `gpio-input/FACTS.md` (internal pull-up ≈ 45 kΩ, datasheet Table 5-3) |
