@@ -25,8 +25,8 @@ export const FPS = 30;
 export const SECTION = 'promo';
 
 // ── generated: VO plan (node scripts/vo-plan.ts course-trailer) — do not edit by hand ──
-export const VO_AT: Record<string, number> = {"q1":0.6,"q2":8.3,"q3":13.96,"q4":19.7,"k1":0.5,"k2":6.32,"g1":0.6,"g2":5.16,"g3":12.6,"y1":0.6,"y2":3.4,"y3":14.4,"y4":22.48,"y5":26.4,"y6":30.3,"l1":0.5,"l2":4.04,"l3":8.08,"p1":0.4,"p2":3.32,"p3":6.06,"p4":9.64,"n1":0.5,"n2":5.3,"n3":11.82,"c1":0.6};
-export const SCENE_DUR: Record<string, number> = {"problem":29.04,"hook":8.72,"goal":19.88,"why":37.64,"look":12.46,"parts":14.42,"plan":14.82,"cta":6.5};
+export const VO_AT: Record<string, number> = {"q1":0.6,"q2":8.3,"q3":13.96,"q4":19.7,"k1":0.5,"k2":6.32,"g1":0.6,"g2":5.16,"g3":12.6,"y1":0.6,"y2":3.22,"y3":14.22,"y4":22.3,"y5":26.22,"y6":30.12,"l1":0.5,"l2":4.04,"l3":8.08,"p1":0.4,"p2":3.32,"p3":6.06,"p4":9.64,"n1":0.5,"n2":5.3,"n3":11.82,"c1":0.6};
+export const SCENE_DUR: Record<string, number> = {"problem":29.04,"hook":8.72,"goal":19.88,"why":37.46,"look":12.46,"parts":14.42,"plan":14.82,"cta":6.5};
 export const VO_WORDS: Record<string, [string, number][]> = {
   q1: [["Let's",0],["say",0.38],["you",0.5],["have",0.68],["a",0.8],["letterbox",0.94],["and",1.42],["you",1.94],["want",2.04],["an",2.18],["LED",2.32],["to",2.6],["light",2.86],["up",3.04],["or",3.56],["your",4],["phone",4.14],["to",4.5],["get",4.8],["a",4.9],["notification",5.04],["when",5.62],["a",6.32],["letter",6.46],["comes",6.66],["in.",6.9]],
   q2: [["To",0],["do",0.14],["this,",0.34],["you",0.76],["need",0.84],["a",0.94],["small",1.12],["read",1.42],["switch,",1.74],["a",2.76],["switch",2.88],["that",3.14],["closes",3.38],["when",3.82],["a",4.08],["magnet",4.2],["is",4.48],["near",4.66],["it.",4.86]],
@@ -37,7 +37,7 @@ export const VO_WORDS: Record<string, [string, number][]> = {
   g1: [["But",0],["the",0.2],["agent",0.4],["only",0.68],["knows",1.04],["what",1.26],["you",1.48],["asked",1.64],["for,",1.84],["not",2.5],["what",2.64],["you're",2.86],["aiming",3.1],["for.",3.32]],
   g2: [["Your",0],["letterbox",0.28],["is",0.62],["out",0.8],["by",1],["the",1.18],["gate",1.32],["with",1.56],["no",1.78],["power",2.02],["socket,",2.36],["so",3.14],["it",3.36],["runs",3.48],["on",3.78],["a",3.96],["battery",4.08],["and",4.44],["this",4.94],["program",5.1],["drains",5.5],["it",5.92],["in",6.1],["days.",6.3]],
   g3: [["To",0],["last",0.16],["for",0.46],["months,",0.66],["the",1.46],["chip",1.52],["has",1.74],["to",2.02],["sleep",2.26],["until",2.52],["the",2.84],["flap",3.02],["opens.",3.28],["That's",4.16],["a",4.32],["whole",4.36],["different",4.54],["program.",5]],
-  y1: [["Hi,",0],["my",0.82],["name",0.94],["is",1.18],["Maya",1.46],["Swartz.",1.76]],
+  y1: [["Hi,",0],["my",0.9],["name",1.04],["is",1.24],["Matt",1.42],["Swartz.",1.6]],
   y2: [["and",0],["the",0.24],["creator",0.34],["of",0.74],["Learn",0.98],["ESP32,",1.22],["a",3.08],["course",3.16],["that",3.34],["has",3.54],["taught",3.68],["thousands",3.92],["of",4.4],["people",4.66],["to",4.86],["program",5.04],["the",5.46],["ESP32",5.68],["with",6.6],["ESP",7.16],["-IDF,",7.76],["Espressif's",8.84],["own",9.58],["toolkit.",9.78]],
   y3: [["Today,",0],["more",0.82],["and",1.14],["more",1.28],["of",1.52],["that",1.74],["code",1.88],["is",2.18],["written",2.4],["by",2.74],["AI,",3.12],["and",4.2],["as",4.3],["you've",4.42],["just",4.72],["seen,",4.86],["AI",5.92],["can",6.18],["build",6.4],["the",6.64],["wrong",6.88],["thing.",7.06]],
   y4: [["So",0],["I've",0.26],["made",0.44],["a",0.54],["new",0.68],["course,",0.84],["Learn",1.68],["ESP32",1.84],["with",2.86],["AI.",3.14]],
@@ -331,9 +331,9 @@ export const SOUND: Sound[] = [
 export type VoLine = { id: string; scene: SceneId; at: number; text: string; say?: string; pause?: number; fixed?: boolean };
 export const VOICE = 'chatterbox:mair';
 /** spellings from the voice test (out/voice-test/k1/, 18 Nov 2026): the "..." gives "and an AI
- *  agent" its own beat; "Maya" is the closest spelling to how Mair is said ("Mayu") */
+ *  agent" its own beat. The name stays "Mair": the author preferred it to "Maya" by ear */
 const K1_SAY = 'Describe that in plain words... and an A.I. agent will write the program for you, in seconds.';
-const NAME_SAY = 'Hi, my name is Maya Swartz.';
+const NAME_SAY = 'Hi, my name is Mair Swartz.';
 const TITLE_SAY = "So I've made a new course: Learn ESP32 with A I.";
 const L = (id: string, scene: SceneId, text: string, opt: { say?: string; pause?: number } = {}): VoLine => ({ id, scene, at: at(id), text, ...opt });
 

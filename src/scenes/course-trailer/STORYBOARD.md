@@ -26,7 +26,7 @@
   letterbox; the course is **Learn ESP32 with AI** (learnesp32.com is the original course, so
   no URL on the end card); the introduction says who the author is (creator of Learn ESP32,
   thousands taught) and why the new course exists; "and an AI agent" gets its own beat at 0:03.
-  The name is voiced as "Maya" (how Mair is said: "Mayu"); on screen it stays "Mair".
+  The name is voiced as written, "Mair" (the author preferred it by ear to "Maya").
   **v2 rendered (2:23).** Voicing notes: "A I" came out as "a ein" in y5 (now "A.I."); "still
   plain E S P I D F" was garbled (now "plain"); Whisper writes "reed" as "read" and "in C" as
   "NC" (cues avoid both).
