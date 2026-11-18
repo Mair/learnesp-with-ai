@@ -5,6 +5,11 @@
   "Section intro"), with two beats added for a course opening: a first-person welcome, and how
   every module is taught.
 - Narrated in the author's cloned voice (`chatterbox:mair`), first person.
+- v1 rendered (2:48). Voicing notes: the name and the course in one sentence came out garbled
+  ("I'm S.W.A.R.T.", "loan ESP32"), so the welcome is two short lines, with "my name is" as in
+  the author's own recording; Whisper hears the name as "Mayor Swartz" (his own recording: "Meir
+  Swartz"), to be checked by ear. "What you ask it is called" came out as "ask of" → "What you
+  ask it to do is called".
 - Decisions (the author, 17 Nov 2026): one video (no separate trailer); show *how* modules are
   taught but no list of later modules; open in first person; AI is the headline, with the
   theory videos as how you understand what the agent writes; "an ESP32 board", no model named.
@@ -26,8 +31,9 @@
 ## 1 · Welcome
 | VO | Visual |
 |---|---|
-| w1 "Hi, I'm Mair Swartz, and this is Learn ESP32." | the title **Learn ESP32** builds in gradient type; under it `with Mair Swartz` |
-| w2 "Let's say you have an idea for a gadget: a plant pot with a light that comes on when the soil gets too dry." | a plant pot with a probe in the soil and a small LED on the rim; the soil dries (dark brown → pale), the leaves droop, the LED comes on: `water me` |
+| w1 "Hi, my name is Mair Swartz." | `Mair Swartz` fades up |
+| w1b "Welcome to Learn ESP32." | `WELCOME TO` and the title **Learn ESP32** in gradient type |
+| w2 "Let's say you have an idea for a gadget: a plant pot with a light that comes on when the soil gets too dry." | a plant pot with a probe in the soil and a small LED on the rim; the soil dries during the sentence (dark brown → pale, `soil: damp` → `dry`), the leaves droop, and the LED comes on at "dry": `water me!` |
 | w3 "Inside a gadget like that, there's a tiny computer that reads the soil and switches the light." | the pot fades back; a cut-away: probe → a chip → LED, the wires lighting from probe to chip, then chip to LED |
 
 ## 2 · What it is
@@ -43,7 +49,7 @@
 |---|---|
 | a1 "This course is about building ESP32 projects with the help of an AI agent." | split frame: a prompt box (left), an empty `main.c` (right); title `you + an AI agent` |
 | a2 "An AI agent is a program that writes code for you, from what you ask it in plain words." | the prompt types itself: `Make the LED on GPIO 2 blink once a second.` → an agent badge pulses → the blink program fills `main.c` line by line |
-| a3 "What you ask it is called a prompt." | the prompt box gets its label: **prompt** |
+| a3 "What you ask it to do is called a prompt." | the prompt box gets its label: **prompt** |
 | a4 "But an agent can get things wrong, and if you can't read its code, you can't tell." | one line turns red: `vTaskDelay(500);` with a note `waits 5 s, not half a second`; a `?` over the reader |
 | a5 "So these videos teach you how the ESP32 works, one idea at a time, until you can read every line the agent writes." | the line is fixed to `vTaskDelay(pdMS_TO_TICKS(500));`; green ticks run down the code, line by line |
 | a6 "The code is plain ESP-IDF, which is Espressif's own toolkit for writing ESP32 programs, in the C programming language." | badges `ESP-IDF · Espressif's toolkit` and `C · the language`; the code stays |

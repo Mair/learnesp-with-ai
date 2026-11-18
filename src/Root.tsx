@@ -16,6 +16,7 @@ import { PROTO_FPS, PROTO_FRAMES, ProtoBots, ProtoVisual } from './scenes/proto-
 import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
+import { SetupIntro, SETUP_INTRO_FRAMES } from './scenes/SetupIntro';
 import { CourseTrailer, COURSE_TRAILER_FRAMES } from './scenes/CourseTrailer';
 import { FreeRTOSIntro, FREERTOS_INTRO_FRAMES } from './scenes/FreeRTOSIntro';
 import { AdvancedGPIOIntro, ADVANCED_INTRO_FRAMES } from './scenes/AdvancedGPIOIntro';
@@ -60,6 +61,19 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={COURSE_TRAILER_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Setup intro: the course's first video */}
+    <Composition
+      id="SetupIntro"
+      component={() => (
+        <Stage floor={false}>
+          <SetupIntro />
+        </Stage>
+      )}
+      durationInFrames={SETUP_INTRO_FRAMES}
       fps={FPS}
       width={W}
       height={H}
