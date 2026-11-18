@@ -9,16 +9,22 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | Listened | someone has listened to the finished audio: not recorded anywhere yet, fill in as you go |
 | Approved | you have signed the video off: not recorded anywhere yet, fill in as you go |
 | New look | re-rendered with the 3D bench and the task characters (prototype only so far; Rive was dropped) |
-| Your voice | narrated in your cloned voice with Chatterbox (`voices/mair/`, Turbo model, cloned from a 34 s recording; tried on the prototype, `out/prototypes/proto-visual-your-voice.mp4`) |
+| Your voice | narrated in your cloned voice with Chatterbox (`voices/mair/`, Turbo model; re-recorded 18 Nov 2026 as `ref-2.wav`, 35.6 s, clearer than the first 34 s take). Videos voiced before then are in the first recording until their next build |
 
 ✓ yes · – no · ? not recorded
+
+## Promo (not in the course order)
+
+| Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
+|---|---|---|---|---|---|---|---|
+| course trailer (`course-trailer`) | ✓ | – | ? | ? | – | ✓ | v2 (2:23, `out/promo/course-trailer.mp4`), for the survey and social posts: the problem (a letterbox that lights an LED or notifies your phone: reed switch, magnet, ESP32), an agent writes it but not for the goal it wasn't told (months on a battery), who you are (creator of Learn ESP32) and the new course, Learn ESP32 with AI, how it's taught, the 13 modules as "the plan so far". The name is voiced as "Mair" (your pick by ear) |
 
 ## 0. Setup
 
 | Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
 |---|---|---|---|---|---|---|---|
-| intro | – | – | – | – | – | – | new: every module now opens with an intro |
-| install ESP-IDF (`install-esp-idf`) | ✓ | – | ✓ | ✓ | – | ✓ | in your voice (5:16), listened and signed off 16 Nov 2026 |
+| intro (`setup-intro`) | ✓ | – | ? | ? | – | ✓ | the course's first video: welcome, what an ESP32 is, the AI agent, how modules are taught, Setup's four videos (2:48), voiced in the first recording. To do: re-voice in the new recording, then listen to the name in the first line (Whisper hears "Mayor Swartz") |
+| install ESP-IDF (`install-esp-idf`) | ✓ | – | ✓ | ✓ | – | ✓ | in your voice (5:16), listened and signed off 16 Nov 2026, in the first recording. The next build re-voices it in the new one (times move: re-plan, render, listen again) |
 | first project (`first-project`) | ✓ | – | ? | ? | – | – |  |
 | working with an AI agent | – | – | – | – | – | – | new module; every build depends on it |
 | chips and boards | – | – | – | – | – | – |  |
@@ -53,7 +59,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 | stacks and watchdog (`freertos-stacks-watchdog`) | ✓ | – | ? | ? | – | – |  |
 | queues (`freertos-queues`) | ✓ | – | ? | ? | – | – |  |
 | mutexes (`freertos-mutexes`) | ✓ | – | ? | ? | – | – | check against the split: uses tasks pinned to a core (two cores, module 8) |
-| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take"). To do: listen to `t2` ("give" is only moderately clear, and the pause falls after "takes" instead of "take"), and `f2` ("checks the flag" is heard as "ticks", and "work task" as "word task"), then render in your voice |
+| semaphores (`freertos-semaphores`) | ✓ | ✓ | ? | ? | – | – | re-cut if the split goes ahead: its trap scene leans on priority inversion. The timeline is switched to your voice (voiced and re-timed, not rendered yet; `t2` re-voiced because the clone dropped "take"). `t2` and `f2` sound great in the new recording (tested 18 Nov 2026). To do: re-voice and re-plan in the new recording, then render in your voice |
 | AI-prompt build | – | – | – | – | – | – | VS Code recording; bench camera where the hardware shows something |
 
 ## 4. Advanced GPIO
@@ -179,8 +185,8 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 
 ## Totals
 
-- Theory videos: 82, of which 18 rendered and 2 reviewed.
+- Theory videos: 82, of which 19 rendered and 2 reviewed.
 - AI-prompt builds: 11, none started.
-- New look: 0. Your voice: 1.
+- New look: 0. Your voice: 2.
 
 Optional later modules, not listed: USB on the S3; Thread, Zigbee or Matter on the C5s.
