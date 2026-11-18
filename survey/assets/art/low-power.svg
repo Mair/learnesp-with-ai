@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#1b0d46"/><stop offset=".55" stop-color="#0d0527"/><stop offset="1" stop-color="#07031a"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9d4edd" stroke-opacity=".09"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9d4edd" stop-opacity=".22"/><stop offset="1" stop-color="#0a0420" stop-opacity=".88"/></linearGradient>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<g id="board">
+<rect width="96" height="132" rx="6" fill="#163d2c" stroke="#2c6b4c" stroke-width="1.5"/>
+<path d="M12 22h14v-12h14v12h14v-12h14v12h14" fill="none" stroke="#d9b65a" stroke-width="2.5"/>
+<rect x="22" y="40" width="52" height="70" rx="4" fill="#3f6b5c" stroke="#5f8f7c"/>
+<text x="48" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#dfe">ESP32</text>
+<g fill="#d9b65a"><rect x="-5" y="34" width="7" height="3"/><rect x="-5" y="46" width="7" height="3"/><rect x="-5" y="58" width="7" height="3"/><rect x="-5" y="70" width="7" height="3"/><rect x="-5" y="82" width="7" height="3"/><rect x="-5" y="94" width="7" height="3"/><rect x="-5" y="106" width="7" height="3"/><rect x="94" y="34" width="7" height="3"/><rect x="94" y="46" width="7" height="3"/><rect x="94" y="58" width="7" height="3"/><rect x="94" y="70" width="7" height="3"/><rect x="94" y="82" width="7" height="3"/><rect x="94" y="94" width="7" height="3"/><rect x="94" y="106" width="7" height="3"/></g>
+</g>
+</defs>
+<rect width="800" height="400" fill="url(#bg)"/><rect width="800" height="400" fill="url(#grid)"/>
+<ellipse cx="400" cy="210" rx="260" ry="150" fill="#ff2bd1" opacity=".07" filter="url(#soft)"/>
+<text x="400" y="40" text-anchor="middle" font-size="13" letter-spacing="5" fill="#00e5ff" filter="url(#glow)">LOW POWER</text>
+<g transform="translate(50 70)"><rect width="560" height="270" rx="14" fill="url(#glass)" stroke="#fff" stroke-opacity=".1"/><rect width="560" height="2.5" fill="#ff2bd1" opacity=".9"/><text x="16" y="24" font-size="10" letter-spacing="2.5" fill="#ff2bd1" fill-opacity=".85">CURRENT OVER TIME · ILLUSTRATION</text></g>
+<g transform="translate(90 120)" font-size="11">
+<line x1="0" y1="180" x2="500" y2="180" stroke="#00e5ff" stroke-opacity=".5"/><line x1="0" y1="0" x2="0" y2="180" stroke="#00e5ff" stroke-opacity=".5"/>
+<path d="M0 172 H40 V20 H80 V172 H250 V20 H290 V172 H460 V20 H500" fill="none" stroke="#ff2bd1" stroke-width="2.5" filter="url(#glow)"/>
+<path d="M80 172 H250 M290 172 H460" stroke="#7dffb0" stroke-width="4" filter="url(#glow)"/>
+<text x="60" y="12" text-anchor="middle" fill="#ff6ec7">awake</text><text x="165" y="160" text-anchor="middle" fill="#7dffb0">deep sleep</text><text x="375" y="160" text-anchor="middle" fill="#7dffb0">deep sleep</text>
+<text x="500" y="198" text-anchor="end" fill="#a89fd0">time →</text>
+</g>
+<g transform="translate(650 110)" filter="url(#glow)">
+<path d="M40 0 a50 50 0 1 0 50 64 a40 40 0 1 1 -50 -64z" fill="#ffb02e" fill-opacity=".15" stroke="#ffb02e" stroke-width="3"/>
+</g>
+<g transform="translate(640 240)">
+<rect width="90" height="44" rx="7" fill="#0a0420" stroke="#eef2ff" stroke-opacity=".6" stroke-width="2.5"/><rect x="90" y="14" width="8" height="16" rx="2" fill="#eef2ff" fill-opacity=".6"/>
+<rect x="6" y="6" width="66" height="32" rx="4" fill="#7dffb0" filter="url(#glow)"/>
+</g></svg>

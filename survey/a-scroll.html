@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should the course cover? · learnesp32 survey</title>
+<meta name="description" content="A two-minute survey: tell us which ESP-IDF topics you want covered.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/house.css">
+<style>
+  .wrap { width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px)); margin-inline: auto; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding: clamp(48px, 9vh, 110px) 0 60px; }
+  .hero h1 { margin: 18px 0 22px; }
+  .hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: 34px; }
+  .hero .meta { font: 13px var(--mono); color: var(--muted); }
+  .hero .meta b { color: var(--amber); font-weight: 500; }
+  .flow { margin-top: 40px; font: 14px var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .flow span { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .flow span.you { color: var(--amber); border-color: rgba(255,176,46,.5); background: rgba(255,176,46,.08); }
+  .flow i { font-style: normal; color: var(--cyan); }
+
+  .collage { position: relative; aspect-ratio: 16 / 11.5; }
+  .collage .screen { position: absolute; transition: transform .6s var(--ease); }
+  .collage .main { inset: 8% 0 auto 6%; width: 94%; aspect-ratio: 16 / 9; z-index: 2; }
+  .collage .s1 { left: -4%; bottom: 0; width: 46%; aspect-ratio: 16 / 9; z-index: 3; transform: rotate(-4deg); }
+  .collage .s2 { right: -3%; top: -2%; width: 40%; aspect-ratio: 16 / 9; z-index: 1; transform: rotate(5deg); opacity: .8; }
+  .collage .led {
+    position: absolute; right: 8%; bottom: 6%; z-index: 4; width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff6d8, var(--amber) 40%, #b86d00 75%);
+    box-shadow: 0 0 40px 10px rgba(255,176,46,.55), 0 0 120px 40px rgba(255,176,46,.25);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .collage .led::after { content: 'your answers'; position: absolute; top: 100%; left: 50%; transform: translate(-50%, 14px); white-space: nowrap; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  @keyframes pulse { 50% { box-shadow: 0 0 20px 4px rgba(255,176,46,.35), 0 0 70px 20px rgba(255,176,46,.12); filter: brightness(.8); } }
+
+  /* ---------- Film strip ---------- */
+  .strip { position: relative; margin: 30px 0 10px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .strip .track { display: flex; gap: 16px; width: max-content; animation: marquee 60s linear infinite; }
+  .strip:hover .track { animation-play-state: paused; }
+  .strip img { width: 300px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); opacity: .85; transition: opacity .3s, transform .3s var(--ease); }
+  .strip img:hover { opacity: 1; transform: translateY(-4px); }
+  .strip-cap { text-align: center; font: 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 60px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Form layout with pin rail ---------- */
+  .form { display: grid; grid-template-columns: 210px 1fr; gap: 48px; padding-bottom: 120px; }
+  .rail { position: sticky; top: 96px; align-self: start; display: grid; gap: 4px; }
+  .rail a { display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 10px; padding: 10px 0; text-decoration: none; color: var(--muted); font: 13px var(--mono); }
+  .rail .pin {
+    position: relative; height: 22px; border-radius: 4px;
+    background: linear-gradient(90deg, #d9b65a 0 12px, transparent 12px), rgba(255,255,255,.04);
+    border: 1px solid var(--line); font-size: 10px; display: grid; place-items: center; padding-left: 12px; color: var(--pink);
+  }
+  .rail a.done { color: var(--ink); }
+  .rail a.done .pin { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 18px rgba(255,176,46,.35); }
+  .rail a.done .pin::after { content: ''; position: absolute; right: -8px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .rail .total { margin-top: 18px; font: 12px var(--mono); color: var(--muted); }
+  .rail .total b { color: var(--amber); font-weight: 500; }
+
+  section.q { scroll-margin-top: 90px; margin-bottom: 40px; }
+  section.q > .panel { padding: 64px clamp(20px, 3.5vw, 48px) 44px; }
+  .qhead { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .qhead .num { font: 700 14px var(--mono); color: var(--accent); }
+  .qsub { color: var(--muted); margin: 6px 0 26px; max-width: 46em; }
+  .ask { font: 600 18px var(--sans); margin: 34px 0 14px; }
+  .ask:first-of-type { margin-top: 26px; }
+  .ask small { font: 400 13px var(--mono); color: var(--muted); margin-left: 8px; }
+
+  /* experience cards */
+  .exp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .exp label { position: relative; cursor: pointer; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: all .2s var(--ease); }
+  .exp label:hover { border-color: rgba(255,176,46,.5); transform: translateY(-2px); }
+  .exp input { position: absolute; opacity: 0; }
+  .exp .g { font-size: 28px; color: var(--muted); line-height: 1; }
+  .exp b { display: block; margin: 14px 0 4px; font-size: 16px; }
+  .exp span { font-size: 13px; color: var(--muted); }
+  .exp label:has(input:checked) { border-color: var(--amber); background: rgba(255,176,46,.1); box-shadow: 0 0 30px rgba(255,176,46,.2); }
+  .exp label:has(input:checked) .g { color: var(--amber); text-shadow: 0 0 16px var(--amber); }
+  .exp label:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* editor */
+  .editor { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: rgba(7,3,26,.75); }
+  .editor .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); }
+  .editor .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--red); opacity: .8; }
+  .editor .bar i:nth-child(2) { background: var(--amber); } .editor .bar i:nth-child(3) { background: var(--green); }
+  .editor .bar span { margin-left: 8px; } .editor .bar em { margin-left: auto; font-style: normal; color: var(--cyan); }
+  .editor .body { display: grid; grid-template-columns: 44px 1fr; }
+  .editor .gutter { padding: 14px 0; text-align: right; padding-right: 12px; font: 15px/1.6 var(--mono); color: rgba(168,159,208,.35); user-select: none; }
+  .editor textarea { border: 0; border-radius: 0; background: transparent; min-height: 140px; box-shadow: none !important; }
+
+  /* module cards */
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; font: 13px var(--mono); color: var(--muted); margin-bottom: 22px; }
+  .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; background: var(--c); box-shadow: 0 0 10px var(--c); vertical-align: -1px; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mod { --accent: var(--cyan); position: relative; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: rgba(10,4,32,.6); transition: border-color .25s, box-shadow .25s, transform .25s var(--ease); }
+  .mod:hover { transform: translateY(-3px); }
+  .mod[data-r="must"] { border-color: var(--amber); box-shadow: 0 0 34px rgba(255,176,46,.22); }
+  .mod[data-r="nice"] { border-color: rgba(0,229,255,.55); }
+  .mod[data-r="skip"] { opacity: .55; }
+  .mod .thumb { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #0d0527; }
+  .mod .thumb img, .mod .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .6s var(--ease), opacity .4s; }
+  .mod .thumb video { opacity: 0; }
+  .mod:hover .thumb img { transform: scale(1.04); }
+  .mod.playing .thumb video { opacity: 1; }
+  .mod .thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,4,32,.9), transparent 55%); pointer-events: none; }
+  .mod .n { position: absolute; left: 14px; bottom: 10px; z-index: 2; font: 700 12px var(--mono); letter-spacing: .14em; color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+  .mod .live { position: absolute; right: 12px; bottom: 10px; z-index: 2; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .mod .live::before { content: '▶ '; color: var(--magenta); }
+  .star { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(7,3,26,.7); color: var(--muted); font-size: 18px; cursor: pointer; transition: all .2s var(--ease); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .star:hover { color: var(--amber); transform: scale(1.08); }
+  .star[aria-pressed="true"] { color: #12041f; background: var(--amber); border-color: var(--amber); box-shadow: 0 0 24px var(--amber); }
+  .mod .txt { padding: 14px 16px 0; flex: 1; }
+  .mod .txt p { margin: 6px 0 12px; font-size: 14px; color: var(--muted); }
+  .mod .tops { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mod .tops span { font: 11px var(--mono); color: var(--cyan); padding: 3px 7px; border-radius: 5px; background: rgba(0,229,255,.07); border: 1px solid rgba(0,229,255,.15); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .seg label { position: relative; text-align: center; padding: 10px 0; font: 600 13px var(--mono); color: var(--muted); cursor: pointer; transition: all .2s; }
+  .seg label + label { border-left: 1px solid var(--line); }
+  .seg input { position: absolute; opacity: 0; }
+  .seg label:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+  .seg label:has(input:checked) { color: #12041f; background: var(--c); box-shadow: 0 0 20px var(--c); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .tally { position: sticky; bottom: 18px; z-index: 5; margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 14px 20px; border-radius: 14px; font: 13px var(--mono); color: var(--muted); background: rgba(7,3,26,.85); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .tally b { font-weight: 700; } .tally .m b { color: var(--amber); } .tally .ni b { color: var(--cyan); } .tally .st { margin-left: auto; color: var(--amber); }
+
+  /* lengths */
+  .lens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .lens label { position: relative; cursor: pointer; padding: 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); transition: all .2s var(--ease); }
+  .lens input { position: absolute; opacity: 0; }
+  .lens .track { height: 8px; border-radius: 4px; background: rgba(255,255,255,.06); margin-bottom: 14px; overflow: hidden; }
+  .lens .track i { display: block; height: 100%; width: var(--w); background: var(--cyan); box-shadow: 0 0 12px var(--cyan); border-radius: 4px; }
+  .lens .track.any i { width: 100%; background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 12px); box-shadow: none; opacity: .5; }
+  .lens span { font: 14px var(--mono); }
+  .lens label:has(input:checked) { border-color: var(--amber); background: rgba(255,176,46,.1); }
+  .lens label:has(input:checked) .track i { background: var(--amber); box-shadow: 0 0 12px var(--amber); }
+  .lens label:has(input:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* formats with LED ratings */
+  .fmts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .fmt { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: rgba(10,4,32,.6); }
+  .fmt .thumb { aspect-ratio: 2 / 1; overflow: hidden; } .fmt .thumb img, .fmt .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .fmt .txt { padding: 16px; } .fmt p { margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
+  .leds { display: flex; align-items: center; gap: 10px; }
+  .leds button { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,176,46,.35); background: radial-gradient(circle at 40% 35%, rgba(255,176,46,.25), rgba(255,176,46,.05) 70%); transition: all .2s var(--ease); }
+  .leds button.on { border-color: var(--amber); background: radial-gradient(circle at 40% 35%, #fff6d8, var(--amber) 45%, #b86d00 85%); box-shadow: 0 0 14px rgba(255,176,46,.8); }
+  .leds button:hover { transform: scale(1.12); }
+  .leds output { margin-left: 6px; font: 12px var(--mono); color: var(--muted); min-width: 7em; }
+
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 30px; }
+  .send small { color: var(--muted); font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  footer { border-top: 1px solid rgba(255,255,255,.06); padding: 30px 0 50px; font: 12px var(--mono); color: var(--muted); }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; }
+    .form { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .mods, .fmts { grid-template-columns: repeat(2, 1fr); }
+    .exp, .lens { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .mods, .fmts, .row2 { grid-template-columns: 1fr; }
+    .collage .s2 { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <span class="tag">Prototype A · the long scroll</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker rise d1">Course survey · about 2 minutes</div>
+      <h1 class="rise d2">What do you want to <span class="grad">learn next?</span></h1>
+      <p class="lede rise d3">This ESP-IDF course is built one video at a time, and its plan can still change. Tell us what you want to build and which topics matter most to you.</p>
+      <div class="cta rise d4">
+        <a class="btn primary" href="#about">Start the survey <span aria-hidden="true">↓</span></a>
+        <span class="meta"><b>5</b> short sections · no sign-up</span>
+      </div>
+      <div class="flow rise d5" aria-hidden="true">
+        <span class="you">your answers</span><i>→</i><span>the topic list</span><i>→</i><span>the order of the videos</span>
+      </div>
+    </div>
+    <div class="collage rise d3" id="collage">
+      <div class="screen s2"><img src="assets/img/interrupt-title.jpg" alt="The INTERRUPT title card from the GPIO interrupts video"></div>
+      <div class="screen main">
+        <video src="assets/clips/pwm-saw.mp4" poster="assets/img/pwm-saw.jpg" autoplay muted loop playsinline aria-label="The PWM video: a counter sawtooth, your duty line, and the pin's square wave"></video>
+        <span class="badge">from the PWM video</span>
+      </div>
+      <div class="screen s1"><img src="assets/img/freertos-title.jpg" alt="The FreeRTOS title card"></div>
+      <div class="led" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div class="track" id="strip"></div></div>
+  <div class="strip-cap">Stills from the course videos</div>
+
+  <form class="form" id="form" novalidate>
+    <nav class="rail" aria-label="Sections">
+      <a href="#about" data-sec="about"><span class="pin">IO1</span>About you</a>
+      <a href="#topics" data-sec="topics"><span class="pin">IO2</span>Topics</a>
+      <a href="#missing" data-sec="missing"><span class="pin">IO3</span>Anything missing</a>
+      <a href="#format" data-sec="format"><span class="pin">IO4</span>How you learn</a>
+      <a href="#send" data-sec="send"><span class="pin">IO5</span>Send</a>
+      <div class="total" id="railTotal"><b>0</b> of 5 done</div>
+    </nav>
+
+    <div>
+      <section class="q reveal" id="about">
+        <div class="panel pink">
+          <div class="label"><span>01 · About you</span><span class="right">so we pitch it right</span></div>
+          <h2>Who's watching?</h2>
+          <p class="qsub">No wrong answers. This tells us how much to explain.</p>
+
+          <div class="ask">How much embedded programming have you done?</div>
+          <div class="exp" id="exp"></div>
+
+          <div class="ask">Which boards do you have? <small>pick any</small></div>
+          <div class="chips" id="boards"></div>
+
+          <div class="ask">What do you want to build? <small>optional</small></div>
+          <div class="editor">
+            <div class="bar"><i></i><i></i><i></i><span>main/my_idea.c</span><em>C</em></div>
+            <div class="body">
+              <div class="gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5</div>
+              <textarea class="field" name="build" rows="5" placeholder="// a plant waterer that messages my phone when the soil is dry…"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="q reveal" id="topics">
+        <div class="panel">
+          <div class="label"><span>02 · Topics</span><span class="right">the main question</span></div>
+          <h2>What should it cover?</h2>
+          <p class="qsub">Here's the topic list as it stands. Rate each one, then star the <b style="color:var(--amber)">one</b> you want most. Hover a card with a ▶ to see a clip.</p>
+          <div class="legend">
+            <span style="--c: var(--muted)">skip: not for me</span>
+            <span style="--c: var(--cyan)">nice: I'd watch it</span>
+            <span style="--c: var(--amber)">must: I need this</span>
+          </div>
+          <div class="mods" id="mods"></div>
+          <div class="tally" id="tally" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="q reveal" id="missing">
+        <div class="panel magenta">
+          <div class="label"><span>03 · Anything missing?</span><span class="right">optional</span></div>
+          <h2>What's not on the list?</h2>
+          <p class="qsub">Pick any that you'd want, or write your own.</p>
+          <div class="chips" id="extras"></div>
+          <div class="ask">Something else? <small>optional</small></div>
+          <textarea class="field" name="extraText" rows="3" placeholder="e.g. driving a stepper motor, reading a GPS…"></textarea>
+        </div>
+      </section>
+
+      <section class="q reveal" id="format">
+        <div class="panel amber">
+          <div class="label"><span>04 · How you learn</span><span class="right">format</span></div>
+          <h2>How do you like it?</h2>
+          <div class="ask">How long should one video be?</div>
+          <div class="lens" id="lens"></div>
+          <div class="ask">How useful is each kind of video to you? <small>tap the LEDs</small></div>
+          <div class="fmts" id="fmts"></div>
+        </div>
+      </section>
+
+      <section class="q reveal" id="send">
+        <div class="panel green">
+          <div class="label"><span>05 · Send</span><span class="right">last step</span></div>
+          <h2>That's everything.</h2>
+          <p class="qsub">Add your email only if you're happy for us to ask a follow-up question. Without it, your answers are anonymous.</p>
+          <div class="row2">
+            <input class="field" type="email" name="email" placeholder="you@example.com (optional)" autocomplete="email">
+            <input class="field" type="text" name="name" placeholder="first name (optional)" autocomplete="given-name">
+          </div>
+          <div class="send">
+            <button class="btn primary" type="submit">Send my answers <span aria-hidden="true">→</span></button>
+            <small id="sendNote">Prototype: answers are saved in this browser only.</small>
+          </div>
+        </div>
+      </section>
+    </div>
+  </form>
+</main>
+
+<footer><div class="wrap">learnesp32 · course survey · prototype A</div></footer>
+
+<script src="js/survey.js"></script>
+<script>
+(() => {
+  const S = window.SURVEY;
+  S.backdrop();
+  const $ = (s, el = document) => el.querySelector(s);
+  const form = $('#form');
+  const state = { ratings: {}, topPick: null, formats: {} };
+
+  /* film strip (doubled for a seamless loop) */
+  const stills = ['gpio-title', 'board-circuit', 'gpio-blink', 'freertos-title', 'freertos-scheduler', 'queue', 'peripherals', 'pwm-saw', 'interrupt-bounce', 'pwm-title', 'kit'];
+  $('#strip').innerHTML = [...stills, ...stills].map((s) => `<img src="assets/thumb/${s}.jpg" alt="" loading="lazy">`).join('');
+
+  /* experience */
+  $('#exp').innerHTML = S.experience.map((e) => `
+    <label><input type="radio" name="experience" value="${e.id}"><div class="g">${e.glyph}</div><b>${e.label}</b><span>${e.hint}</span></label>`).join('');
+
+  /* boards + extras */
+  $('#boards').innerHTML = S.boards.map((b) => `<label class="chip"><input type="checkbox" name="boards" value="${b}">${b}</label>`).join('');
+  $('#extras').innerHTML = S.extras.map((b) => `<label class="chip"><input type="checkbox" name="extras" value="${b}">${b}</label>`).join('');
+
+  /* modules */
+  const levels = [['skip', 'skip', 'var(--muted)'], ['nice', 'nice', 'var(--cyan)'], ['must', 'must', 'var(--amber)']];
+  $('#mods').innerHTML = S.modules.map((m) => `
+    <article class="mod" data-id="${m.id}" style="--accent:${S.colour[m.accent]}">
+      <div class="thumb">
+        <img src="${m.img}" alt="" loading="lazy">
+        ${m.clip ? `<video muted loop playsinline preload="none" src="${m.clip}"></video><span class="live">clip</span>` : ''}
+        <span class="n">${String(m.n).padStart(2, '0')}</span>
+      </div>
+      <button type="button" class="star" aria-pressed="false" aria-label="Make ${m.title} my top pick">★</button>
+      <div class="txt">
+        <h3>${m.title}</h3>
+        <p>${m.blurb}</p>
+        <div class="tops">${m.topics.map((t) => `<span>${t}</span>`).join('')}</div>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="${m.title}">
+        ${levels.map(([v, l, c]) => `<label style="--c:${c}"><input type="radio" name="r-${m.id}" value="${v}">${l}</label>`).join('')}
+      </div>
+    </article>`).join('');
+
+  document.querySelectorAll('.mod').forEach((card) => {
+    const v = $('video', card);
+    if (v) {
+      card.addEventListener('mouseenter', () => { v.play().then(() => card.classList.add('playing')).catch(() => {}); });
+      card.addEventListener('mouseleave', () => { card.classList.remove('playing'); v.pause(); });
+    }
+    $('.star', card).addEventListener('click', () => {
+      const id = card.dataset.id;
+      state.topPick = state.topPick === id ? null : id;
+      document.querySelectorAll('.star').forEach((b) => b.setAttribute('aria-pressed', String(b.closest('.mod').dataset.id === state.topPick)));
+      if (state.topPick && !state.ratings[id]) { $(`input[name="r-${id}"][value="must"]`, card).click(); }
+      update();
+    });
+  });
+
+  /* lengths */
+  $('#lens').innerHTML = S.lengths.map((l) => `
+    <label><input type="radio" name="length" value="${l.id}"><div class="track ${l.bar ? '' : 'any'}"><i style="--w:${(l.bar / 3.4) * 100}%"></i></div><span>${l.label}</span></label>`).join('');
+
+  /* formats with 5 LEDs each */
+  const words = ['', 'not for me', 'a little', 'useful', 'very useful', 'essential'];
+  $('#fmts').innerHTML = S.formats.map((f) => `
+    <div class="fmt" data-id="${f.id}">
+      <div class="thumb">${f.clip ? `<video src="${f.clip}" poster="${f.img}" muted loop playsinline autoplay></video>` : `<img src="${f.img}" alt="" loading="lazy">`}</div>
+      <div class="txt"><h3>${f.title}</h3><p>${f.blurb}</p>
+        <div class="leds" role="radiogroup" aria-label="${f.title}">
+          ${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n}: ${words[n]}"></button>`).join('')}
+          <output>tap to rate</output>
+        </div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.fmt').forEach((f) => {
+    const btns = [...f.querySelectorAll('.leds button')];
+    const paint = (n) => btns.forEach((b, i) => b.classList.toggle('on', i < n));
+    btns.forEach((b) => {
+      b.addEventListener('mouseenter', () => paint(+b.dataset.n));
+      b.addEventListener('click', () => { state.formats[f.dataset.id] = +b.dataset.n; $('output', f).textContent = words[b.dataset.n]; update(); });
+    });
+    $('.leds', f).addEventListener('mouseleave', () => paint(state.formats[f.dataset.id] || 0));
+  });
+
+  /* collage parallax */
+  const col = $('#collage');
+  col.addEventListener('mousemove', (e) => {
+    const r = col.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    $('.s1', col).style.transform = `rotate(-4deg) translate(${x * -18}px, ${y * -12}px)`;
+    $('.s2', col).style.transform = `rotate(5deg) translate(${x * 14}px, ${y * 10}px)`;
+    $('.main', col).style.transform = `translate(${x * 6}px, ${y * 4}px)`;
+  });
+
+  /* gather + progress */
+  function gather() {
+    const fd = new FormData(form);
+    S.modules.forEach((m) => { const v = fd.get('r-' + m.id); if (v) state.ratings[m.id] = v; });
+    return {
+      experience: fd.get('experience'), boards: fd.getAll('boards'), build: fd.get('build') || '',
+      ratings: { ...state.ratings }, topPick: state.topPick,
+      extras: fd.getAll('extras'), extraText: fd.get('extraText') || '',
+      length: fd.get('length'), formats: { ...state.formats },
+      email: fd.get('email') || '', name: fd.get('name') || '',
+    };
+  }
+  function update() {
+    const a = gather();
+    document.querySelectorAll('.mod').forEach((c) => { c.dataset.r = a.ratings[c.dataset.id] || ''; });
+    const count = (v) => Object.values(a.ratings).filter((x) => x === v).length;
+    const rated = Object.keys(a.ratings).length;
+    const top = S.modules.find((m) => m.id === a.topPick);
+    $('#tally').innerHTML = `<span>${rated} / ${S.modules.length} rated</span><span class="m"><b>${count('must')}</b> must</span><span class="ni"><b>${count('nice')}</b> nice</span><span><b>${count('skip')}</b> skip</span><span class="st">${top ? '★ ' + top.title : '★ no top pick yet'}</span>`;
+    const done = {
+      about: !!a.experience,
+      topics: rated >= 6 && !!a.topPick,
+      missing: a.extras.length > 0 || a.extraText.trim().length > 0,
+      format: !!a.length && Object.keys(a.formats).length === S.formats.length,
+      send: false,
+    };
+    let n = 0;
+    document.querySelectorAll('.rail a').forEach((l) => { const d = done[l.dataset.sec]; l.classList.toggle('done', d); n += d ? 1 : 0; });
+    $('#railTotal').innerHTML = `<b>${n}</b> of 5 done`;
+    return a;
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => { e.preventDefault(); S.submit(update(), 'a-scroll'); });
+  if (S.endpoint) $('#sendNote').textContent = 'Your answers are sent securely.';
+  update();
+  S.reveals();
+})();
+</script>
+</body>
+</html>

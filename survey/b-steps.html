@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help shape the course · learnesp32 survey</title>
+<meta name="description" content="Nine quick scenes: tell us which ESP-IDF topics you want covered.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/house.css">
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+
+  /* ---------- scrubber (like a video timeline) ---------- */
+  .scrub { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 18px clamp(16px, 4vw, 48px) 0; }
+  .scrub .label { font: 500 12px var(--mono); letter-spacing: .18em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .scrub .label b { color: var(--cyan); font-weight: 500; }
+  .segs { display: flex; gap: 6px; height: 6px; }
+  .segs i { flex: 1; border-radius: 3px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; }
+  .segs i::after { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--cyan), var(--magenta)); box-shadow: 0 0 10px var(--magenta); transition: transform .5s var(--ease); }
+  .segs i.done::after { transform: none; }
+  .segs i.now::after { transform: scaleX(.5); }
+  .brand { font-size: 14px; }
+
+  /* ---------- stage + steps ---------- */
+  .stage { position: relative; overflow: hidden; }
+  .step {
+    position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; justify-items: center;
+    padding: clamp(18px, 4vh, 44px) clamp(16px, 4vw, 48px) 0;
+    opacity: 0; visibility: hidden; transform: translateY(28px);
+    transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s .5s;
+  }
+  .step.on { opacity: 1; visibility: visible; transform: none; transition-delay: .12s, .12s, 0s; }
+  .step.gone { transform: translateY(-28px); }
+  .step > .kicker { text-align: center; }
+  .body { align-self: center; width: min(1100px, 100%); display: grid; justify-items: center; gap: 28px; padding-bottom: 20px; overflow-y: auto; max-height: 100%; }
+  .body h2 { text-align: center; font-size: clamp(30px, 4.2vw, 56px); max-width: 18em; }
+  .sub { color: var(--muted); text-align: center; margin-top: -12px; font-size: 17px; }
+
+  /* intro */
+  .intro { text-align: center; }
+  .intro h1 { font-size: clamp(48px, 8vw, 120px); line-height: .98; }
+  .intro .shots { position: relative; width: min(760px, 92vw); height: clamp(150px, 24vh, 230px); margin-bottom: 8px; }
+  .intro .shots .screen { position: absolute; width: 44%; aspect-ratio: 16 / 9; animation: float 9s ease-in-out infinite; }
+  .intro .shots .screen:nth-child(1) { left: 0; top: 18%; transform: rotate(-6deg); animation-delay: -2s; }
+  .intro .shots .screen:nth-child(2) { left: 28%; top: 0; z-index: 2; width: 46%; }
+  .intro .shots .screen:nth-child(3) { right: 0; top: 22%; transform: rotate(5deg); animation-delay: -5s; }
+  @keyframes float { 50% { translate: 0 -8px; } }
+
+  /* tiles (single choice) */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; }
+  .tile { position: relative; cursor: pointer; padding: 22px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow); transition: all .25s var(--ease); text-align: left; color: var(--ink); font: inherit; }
+  .tile:hover { transform: translateY(-3px); border-color: rgba(255,176,46,.5); }
+  .tile .k { position: absolute; top: 14px; right: 14px; font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; }
+  .tile .g { font-size: 34px; color: var(--muted); line-height: 1; }
+  .tile b { display: block; margin: 18px 0 6px; font-size: 19px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile.sel { border-color: var(--amber); background: linear-gradient(165deg, rgba(255,176,46,.18), rgba(10,4,32,.85)); box-shadow: 0 0 40px rgba(255,176,46,.25); }
+  .tile.sel .g, .tile.sel .k { color: var(--amber); border-color: var(--amber); }
+  .tile img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+  .tile.pick { padding: 12px 12px 16px; }
+  .tile.pick b { margin: 0 0 2px; font-size: 16px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; width: 100%; }
+  .two .chips { justify-content: flex-start; }
+  .chips.big .chip { font-size: 16px; padding: 15px 20px; }
+  .chips { justify-content: center; }
+
+  .editor { width: min(820px, 100%); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: rgba(7,3,26,.8); box-shadow: var(--shadow); }
+  .editor .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); }
+  .editor .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+  .editor .bar i:nth-child(2) { background: var(--amber); } .editor .bar i:nth-child(3) { background: var(--green); }
+  .editor .bar span { margin-left: 8px; }
+  .editor textarea { border: 0; border-radius: 0; min-height: 200px; font-size: 17px; background: transparent; box-shadow: none !important; padding: 20px 22px; }
+
+  /* ---------- topic rater ---------- */
+  .rater { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 36px; width: 100%; align-items: center; }
+  .deck { position: relative; }
+  .card { position: relative; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(165deg, #1d0f45, #0a0420); box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: transform .45s var(--ease), opacity .45s var(--ease); }
+  .card.behind { position: absolute; inset: 0; transform: translateY(14px) scale(.95); opacity: .5; filter: brightness(.6); }
+  .card[class*="out-"] { position: absolute; inset: 0 0 auto 0; }
+  .card.out-skip { transform: translateX(-60%) rotate(-10deg); opacity: 0; }
+  .card.out-nice { transform: translateY(40%) scale(.9); opacity: 0; }
+  .card.out-must { transform: translateX(60%) rotate(10deg); opacity: 0; box-shadow: 0 0 80px var(--amber); }
+  .card .img { position: relative; aspect-ratio: 2 / 1; background: #0d0527; }
+  .card .img img, .card .img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .card .img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #120836 2%, transparent 45%); }
+  .card .meta { padding: 0 26px 24px; margin-top: -40px; position: relative; z-index: 1; }
+  .card .n { font: 700 13px var(--mono); letter-spacing: .2em; color: var(--accent); text-shadow: 0 0 12px var(--accent); }
+  .card h3 { font-size: clamp(26px, 2.8vw, 38px); margin: 6px 0 6px; font-weight: 800; }
+  .card p { margin: 0 0 12px; color: var(--muted); }
+  .card .tops { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .tops span { font: 12px var(--mono); color: var(--cyan); padding: 4px 8px; border-radius: 6px; background: rgba(0,229,255,.07); border: 1px solid rgba(0,229,255,.18); }
+  .votes { display: grid; gap: 12px; }
+  .vote { --c: var(--cyan); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 14px; cursor: pointer; text-align: left; color: var(--ink); font: inherit; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 7%, transparent); transition: all .2s var(--ease); }
+  .vote:hover, .vote.flash { background: color-mix(in srgb, var(--c) 22%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--c) 40%, transparent); transform: translateX(4px); }
+  .vote b { font-size: 18px; } .vote small { display: block; color: var(--muted); font-size: 13px; }
+  .vote .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+  .vote .k { font: 500 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; }
+  .tally { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 10px; }
+  .tally i { height: 22px; border-radius: 4px; border: 1px solid var(--line); background: rgba(255,255,255,.03); display: grid; place-items: center; font: 9px var(--mono); color: var(--muted); font-style: normal; transition: all .3s; }
+  .tally i.now { border-color: var(--cyan); color: var(--cyan); }
+  .tally i.skip { background: rgba(168,159,208,.25); color: transparent; }
+  .tally i.nice { background: var(--cyan); color: transparent; box-shadow: 0 0 8px var(--cyan); }
+  .tally i.must { background: var(--amber); color: transparent; box-shadow: 0 0 8px var(--amber); }
+  .count { font: 13px var(--mono); color: var(--muted); }
+  .count b { color: var(--ink); }
+
+  /* format */
+  .lens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+  .lens .tile { padding: 16px; }
+  .lens .tile b { margin: 0; font-size: 15px; font-family: var(--mono); font-weight: 500; }
+  .lens .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); margin-bottom: 12px; overflow: hidden; }
+  .lens .bar i { display: block; height: 100%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  .lens .tile.sel .bar i { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .fmts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  .fmt { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(10,4,32,.6); }
+  .fmt img { width: 110px; aspect-ratio: 2/1; object-fit: cover; border-radius: 8px; }
+  .fmt b { font-size: 15px; display: block; margin-bottom: 8px; }
+  .leds { display: flex; gap: 7px; }
+  .leds button { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(255,176,46,.35); background: rgba(255,176,46,.08); transition: all .15s; }
+  .leds button.on { border-color: var(--amber); background: radial-gradient(circle at 40% 35%, #fff6d8, var(--amber) 45%, #b86d00 85%); box-shadow: 0 0 12px rgba(255,176,46,.8); }
+  .h-sm { font-size: 18px; font-weight: 600; justify-self: start; margin-bottom: -14px; }
+
+  .final { display: grid; gap: 14px; width: min(560px, 100%); }
+  .final .btn { justify-content: center; }
+
+  /* ---------- bottom bar (caption area) ---------- */
+  .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 48px) 22px; }
+  .foot .hint { font: 13px var(--mono); color: var(--muted); text-align: center; }
+  .foot .hint kbd { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; margin: 0 2px; }
+  .foot .next { justify-self: end; }
+  .foot #back { justify-self: start; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .step { position: relative; display: none; inset: auto; min-height: calc(100vh - 160px); }
+    .step.on { display: grid; }
+    .tiles, .lens { grid-template-columns: 1fr 1fr; }
+    .two, .rater { grid-template-columns: 1fr; }
+    .fmts { grid-template-columns: 1fr; }
+    .foot .hint { display: none; }
+    .foot { grid-template-columns: 1fr 1fr; position: sticky; bottom: 0; background: rgba(7,3,26,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .scrub .brand { display: none; }
+    .step > .kicker { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="scrub">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt=""> learn<b>esp32</b></a>
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="label" id="sceneLabel"></div>
+</div>
+
+<main class="stage" id="stage">
+  <!-- 0 intro -->
+  <section class="step" data-name="Welcome">
+    <div class="kicker">learnesp32 · course survey</div>
+    <div class="body intro">
+      <div class="shots" aria-hidden="true">
+        <div class="screen"><img src="assets/thumb/gpio-title.jpg" alt=""></div>
+        <div class="screen"><video src="assets/clips/gpio-blink.mp4" poster="assets/thumb/gpio-blink.jpg" autoplay muted loop playsinline></video></div>
+        <div class="screen"><img src="assets/thumb/pwm-title.jpg" alt=""></div>
+      </div>
+      <h1>Help shape<br><span class="grad">the course.</span></h1>
+      <p class="caption">8 quick scenes <span class="arrow">·</span> about 2 minutes <span class="arrow">·</span> no sign-up</p>
+      <button class="btn primary" data-next>Start <span class="key">⏎</span></button>
+    </div>
+  </section>
+
+  <!-- 1 experience -->
+  <section class="step" data-name="About you" data-key="experience">
+    <div class="kicker">Scene 1 · about you</div>
+    <div class="body">
+      <h2>How much embedded programming have you done?</h2>
+      <div class="tiles" id="exp"></div>
+    </div>
+  </section>
+
+  <!-- 2 boards -->
+  <section class="step" data-name="Your board">
+    <div class="kicker">Scene 2 · your board</div>
+    <div class="body">
+      <div class="two">
+        <div>
+          <h2 style="text-align:left">Which boards do you have?</h2>
+          <p class="sub" style="text-align:left;margin:12px 0 24px">Pick any. "No board yet" is fine too.</p>
+          <div class="chips big" id="boards"></div>
+        </div>
+        <div class="screen" style="aspect-ratio:2/1"><img src="assets/thumb/kit.jpg" alt="The parts list from the Basic GPIO intro: an ESP32 board, USB cable, breadboard, wires, an LED, a resistor and a push button"><span class="badge">from the Basic GPIO intro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 build -->
+  <section class="step" data-name="Your idea">
+    <div class="kicker">Scene 3 · your idea</div>
+    <div class="body">
+      <h2>What do you want to build?</h2>
+      <p class="sub">Optional, but it's the answer we learn the most from.</p>
+      <div class="editor">
+        <div class="bar"><i></i><i></i><i></i><span>main/my_idea.c</span></div>
+        <textarea class="field" id="build" placeholder="// a plant waterer that messages my phone when the soil is dry…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 topics -->
+  <section class="step" data-name="Topics" data-key="topics">
+    <div class="kicker amber">Scene 4 · the topics</div>
+    <div class="body">
+      <div class="rater">
+        <div class="deck" id="deck"></div>
+        <div>
+          <h2 style="text-align:left;font-size:clamp(26px,3vw,40px);margin-bottom:22px">How much do you want this one?</h2>
+          <div class="votes">
+            <button class="vote" data-v="must" style="--c:var(--amber)"><span class="dot"></span><span><b>Must have</b><small>I need this</small></span><span class="k">3 · →</span></button>
+            <button class="vote" data-v="nice" style="--c:var(--cyan)"><span class="dot"></span><span><b>Nice to have</b><small>I'd watch it</small></span><span class="k">2 · ↓</span></button>
+            <button class="vote" data-v="skip" style="--c:var(--muted)"><span class="dot"></span><span><b>Skip</b><small>not for me</small></span><span class="k">1 · ←</span></button>
+          </div>
+          <div class="tally" id="tally" aria-hidden="true"></div>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 top pick -->
+  <section class="step" data-name="Top pick" data-key="topPick">
+    <div class="kicker amber">Scene 5 · your top pick</div>
+    <div class="body">
+      <h2 id="pickTitle">If only one got made next, which one?</h2>
+      <div class="tiles" id="picks"></div>
+    </div>
+  </section>
+
+  <!-- 6 missing -->
+  <section class="step" data-name="Missing">
+    <div class="kicker magenta">Scene 6 · anything missing?</div>
+    <div class="body">
+      <h2>What's not on the list?</h2>
+      <p class="sub">Pick any, or write your own.</p>
+      <div class="chips big" id="extras"></div>
+      <textarea class="field" id="extraText" rows="2" style="max-width:820px" placeholder="something else…"></textarea>
+    </div>
+  </section>
+
+  <!-- 7 format -->
+  <section class="step" data-name="Format">
+    <div class="kicker">Scene 7 · how you learn</div>
+    <div class="body">
+      <h2>How do you like it?</h2>
+      <div class="h-sm">How long should one video be?</div>
+      <div class="lens" id="lens"></div>
+      <div class="h-sm">How useful is each kind of video? <span class="muted" style="font:13px var(--mono)">tap the LEDs</span></div>
+      <div class="fmts" id="fmts"></div>
+    </div>
+  </section>
+
+  <!-- 8 send -->
+  <section class="step" data-name="Send">
+    <div class="kicker" style="color:var(--green)">Scene 8 · send</div>
+    <div class="body">
+      <h2>That's <span class="grad">everything.</span></h2>
+      <p class="sub">Add your email only if you're happy for us to ask a follow-up question.</p>
+      <div class="final">
+        <input class="field" id="email" type="email" placeholder="you@example.com (optional)" autocomplete="email">
+        <button class="btn primary" id="send">Send my answers <span class="key">⏎</span></button>
+        <p class="count" style="text-align:center">Prototype: answers are saved in this browser only.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <button class="btn ghost" id="back">← Back</button>
+  <div class="hint" id="hint"></div>
+  <button class="btn next" id="next">Next <span class="key">⏎</span></button>
+</footer>
+
+<script src="js/survey.js"></script>
+<script>
+(() => {
+  const S = window.SURVEY;
+  S.backdrop();
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const steps = $$('.step');
+  const A = { experience: null, boards: [], build: '', ratings: {}, topPick: null, extras: [], extraText: '', length: null, formats: {}, email: '' };
+  let at = 0, card = 0;
+
+  /* scrubber */
+  $('#segs').innerHTML = steps.map(() => '<i></i>').join('');
+
+  /* experience tiles */
+  $('#exp').innerHTML = S.experience.map((e, i) => `<button class="tile" data-v="${e.id}"><span class="k">${i + 1}</span><div class="g">${e.glyph}</div><b>${e.label}</b><span>${e.hint}</span></button>`).join('');
+  $$('#exp .tile').forEach((t) => t.addEventListener('click', () => { A.experience = t.dataset.v; paintSel('#exp', A.experience); setTimeout(next, 380); }));
+
+  /* chips */
+  const chipGroup = (sel, list, key) => {
+    $(sel).innerHTML = list.map((b) => `<label class="chip"><input type="checkbox" value="${b}">${b}</label>`).join('');
+    $(sel).addEventListener('change', () => { A[key] = $$(`${sel} input:checked`).map((i) => i.value); });
+  };
+  chipGroup('#boards', S.boards, 'boards');
+  chipGroup('#extras', S.extras, 'extras');
+  $('#build').addEventListener('input', (e) => { A.build = e.target.value; });
+  $('#extraText').addEventListener('input', (e) => { A.extraText = e.target.value; });
+  $('#email').addEventListener('input', (e) => { A.email = e.target.value; });
+
+  /* topic deck */
+  const M = S.modules;
+  const cardHTML = (m) => `
+    <div class="img">${m.clip ? `<video src="${m.clip}" poster="${m.img}" muted loop playsinline autoplay></video>` : `<img src="${m.img}" alt="">`}</div>
+    <div class="meta" style="--accent:${S.colour[m.accent]}">
+      <div class="n">TOPIC ${String(m.n).padStart(2, '0')} / ${M.length}</div>
+      <h3>${m.title}</h3><p>${m.blurb}</p>
+      <div class="tops">${m.topics.map((t) => `<span>${t}</span>`).join('')}</div>
+    </div>`;
+  $('#tally').innerHTML = M.map((m) => `<i title="${m.title}">${m.n}</i>`).join('');
+  function renderDeck() {
+    const deck = $('#deck');
+    deck.innerHTML = '';
+    [card + 1, card].forEach((i) => {
+      if (i >= M.length) return;
+      const el = document.createElement('article');
+      el.className = 'card' + (i === card ? '' : ' behind');
+      el.innerHTML = cardHTML(M[i]);
+      deck.append(el);
+    });
+    $$('#tally i').forEach((t, i) => { t.className = (A.ratings[M[i].id] || '') + (i === card ? ' now' : ''); });
+    const n = (v) => Object.values(A.ratings).filter((x) => x === v).length;
+    $('#count').innerHTML = card < M.length
+      ? `<b>${card + 1}</b> of ${M.length} · ${n('must')} must · ${n('nice')} nice · ${n('skip')} skip`
+      : `All ${M.length} rated · ${n('must')} must · ${n('nice')} nice`;
+  }
+  let busy = false;
+  function vote(v) {
+    if (busy || card >= M.length) return;
+    busy = true;
+    A.ratings[M[card].id] = v;
+    const btn = $(`.vote[data-v="${v}"]`); btn.classList.add('flash'); setTimeout(() => btn.classList.remove('flash'), 300);
+    const top = $('#deck .card:last-child');
+    top.classList.add('out-' + v);
+    const behind = $('#deck .card.behind'); if (behind) behind.classList.remove('behind');
+    setTimeout(() => { card++; renderDeck(); busy = false; if (card >= M.length) setTimeout(next, 350); }, 420);
+  }
+  $$('.vote').forEach((b) => b.addEventListener('click', () => vote(b.dataset.v)));
+
+  /* top pick, built from the ratings */
+  function renderPicks() {
+    let list = M.filter((m) => A.ratings[m.id] === 'must');
+    $('#pickTitle').textContent = list.length ? 'Of your must-haves, which one first?' : 'If only one got made next, which one?';
+    if (list.length < 2) list = M.filter((m) => A.ratings[m.id] !== 'skip');
+    list = list.slice(0, 8);
+    $('#picks').innerHTML = list.map((m, i) => `<button class="tile pick" data-v="${m.id}"><span class="k">${i + 1}</span><img src="${m.img}" alt=""><b>${m.title}</b><span>${m.topics.slice(0, 3).join(' · ')}</span></button>`).join('');
+    $$('#picks .tile').forEach((t) => t.addEventListener('click', () => { A.topPick = t.dataset.v; paintSel('#picks', A.topPick); setTimeout(next, 380); }));
+    paintSel('#picks', A.topPick);
+  }
+
+  /* format */
+  $('#lens').innerHTML = S.lengths.map((l, i) => `<button class="tile" data-v="${l.id}"><span class="k">${i + 1}</span><div class="bar"><i style="width:${l.bar ? (l.bar / 3.4) * 100 : 0}%"></i></div><b>${l.label}</b></button>`).join('');
+  $$('#lens .tile').forEach((t) => t.addEventListener('click', () => { A.length = t.dataset.v; paintSel('#lens', A.length); }));
+  $('#fmts').innerHTML = S.formats.map((f) => `<div class="fmt" data-id="${f.id}"><img src="${f.img}" alt=""><div><b>${f.title}</b><div class="leds">${[1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" aria-label="${f.title}: ${n} of 5"></button>`).join('')}</div></div></div>`).join('');
+  $$('.fmt').forEach((f) => {
+    const bs = $$('button', f);
+    const paint = (n) => bs.forEach((b, i) => b.classList.toggle('on', i < n));
+    bs.forEach((b) => {
+      b.addEventListener('mouseenter', () => paint(+b.dataset.n));
+      b.addEventListener('click', () => { A.formats[f.dataset.id] = +b.dataset.n; paint(+b.dataset.n); });
+    });
+    $('.leds', f).addEventListener('mouseleave', () => paint(A.formats[f.dataset.id] || 0));
+  });
+
+  function paintSel(sel, v) { $$(`${sel} .tile`).forEach((t) => t.classList.toggle('sel', t.dataset.v === v)); }
+
+  /* navigation */
+  const hints = {
+    0: '<kbd>⏎</kbd> start',
+    1: '<kbd>1</kbd>–<kbd>4</kbd> pick',
+    2: 'click to pick · <kbd>⏎</kbd> next',
+    3: '<kbd>Ctrl</kbd>+<kbd>⏎</kbd> next',
+    4: '<kbd>1</kbd> skip · <kbd>2</kbd> nice · <kbd>3</kbd> must',
+    5: 'number keys pick',
+    6: 'click to pick · <kbd>⏎</kbd> next',
+    7: '<kbd>1</kbd>–<kbd>4</kbd> length · LEDs to rate',
+    8: '<kbd>⏎</kbd> send',
+  };
+  function go(i) {
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('gone', k < i); s.setAttribute('aria-hidden', String(k !== i)); s.inert = k !== i; });
+    at = i;
+    if (i === 4) renderDeck();
+    if (i === 5) renderPicks();
+    $$('#segs i').forEach((s, k) => { s.className = k < i ? 'done' : k === i ? 'now' : ''; });
+    $('#sceneLabel').innerHTML = i === 0 ? 'Welcome' : `Scene <b>${i}</b> / ${steps.length - 1} · ${steps[i].dataset.name}`;
+    $('#hint').innerHTML = hints[i] || '';
+    $('#back').style.visibility = i === 0 ? 'hidden' : 'visible';
+    $('#next').style.visibility = i === 0 || i === steps.length - 1 ? 'hidden' : 'visible';
+    const f = steps[i].querySelector('#build, #email');
+    if (f && matchMedia('(min-width: 901px)').matches) setTimeout(() => f.focus(), 450);
+    else document.activeElement && document.activeElement.blur();
+    history.replaceState(null, '', '#' + i);
+  }
+  const next = () => go(at + 1);
+  const back = () => go(at - 1);
+  $('#next').addEventListener('click', next);
+  $('#back').addEventListener('click', back);
+  $$('[data-next]').forEach((b) => b.addEventListener('click', next));
+  $('#send').addEventListener('click', () => S.submit(A, 'b-steps'));
+
+  document.addEventListener('keydown', (e) => {
+    const typing = /TEXTAREA|INPUT/.test(e.target.tagName) && e.target.type !== 'checkbox';
+    if (e.key === 'Enter') {
+      if (e.target.tagName === 'TEXTAREA' && !(e.ctrlKey || e.metaKey)) return;
+      if (e.target.tagName === 'BUTTON' && !e.target.matches('.chip, .leds button')) return; // let the button act
+      e.preventDefault();
+      if (at === steps.length - 1) S.submit(A, 'b-steps'); else next();
+      return;
+    }
+    if (typing) return;
+    if (at === 4) {
+      const map = { 1: 'skip', 2: 'nice', 3: 'must', ArrowLeft: 'skip', ArrowDown: 'nice', ArrowRight: 'must' };
+      if (map[e.key]) { e.preventDefault(); vote(map[e.key]); return; }
+    }
+    if (e.key === 'Backspace' || (e.key === 'ArrowLeft' && at !== 4)) { e.preventDefault(); back(); return; }
+    if (/^[1-9]$/.test(e.key)) {
+      const grid = { 1: '#exp', 5: '#picks', 7: '#lens' }[at];
+      const t = grid && $$(`${grid} .tile`)[+e.key - 1];
+      if (t) t.click();
+    }
+  });
+
+  go(Math.min(+(location.hash.slice(1)) || 0, 3));
+})();
+</script>
+</body>
+</html>
