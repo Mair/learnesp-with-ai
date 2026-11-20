@@ -1,6 +1,6 @@
 # Setup intro: storyboard v1
 
-- Slug `setup-intro`, composition `SetupIntro`, output `out/0-setup/setup-intro.mp4`, about 2½ min.
+- Slug `setup-intro`, composition `SetupIntro`, output `out/0-setup/0-setup-intro.mp4`, about 2½ min.
 - **The course's first video**, and the Setup module's intro. A section intro (`SCRIPT.md`,
   "Section intro"), with two beats added for a course opening: a first-person welcome, and how
   every module is taught.

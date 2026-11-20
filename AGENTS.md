@@ -200,6 +200,11 @@ pin(s), and no two tasks touch the same pin.
   where `<section>` is `0-setup`, `1-basic-gpio`, `2-freertos` or `3-advanced-gpio`
   for the videos made so far. Those folders keep their names even though the modules were
   renumbered; a new module's folder is named when its first video is made.
+- **Rendered files are numbered**: `out/<section>/<n>-<slug>.mp4` and
+  `out/<section>/<n>-<slug>-stems/`, where `<n>` is the video's place in its module
+  (intro = 0, as in the course order above). The timeline exports `NUMBER`; the audio
+  script and the `package.json` render path use it. Slugs, `src/scenes/<slug>/` and
+  `public/<slug>/` stay unnumbered. Done so far: `0-setup`.
 - **Never edit the old spike** at
   `~/projects/learnesp32.com/spike-course/esp32-remotion`. It's the
   pre-migration prototype ("first-light" there = "pwm" here), kept frozen as

@@ -15,7 +15,7 @@
  * the go scene, resolving to A major on GO.line). No sonification: an intro
  * shows results, it doesn't explain a signal.
  *
- * Output: public/<slug>/mix.wav (−16 LUFS, −1.5 dBTP) + stems in out/<section>/<slug>-stems/.
+ * Output: public/<slug>/mix.wav (−16 LUFS, −1.5 dBTP) + stems in out/<section>/[<n>-]<slug>-stems/.
  */
 import { join } from 'node:path';
 import { biquad, level, master, pad, ROOT, sfx, talkingEnvelope, track, voiceover } from './lib/audio.ts';
@@ -37,7 +37,8 @@ const sceneStart: (id: string) => number = tl.sceneStart;
 const sceneDur: (id: string) => number = tl.sceneDur;
 
 const PUBLIC = join(ROOT, 'public', slug);
-const STEMS = join(ROOT, 'out', tl.SECTION, `${slug}-stems`);
+const PREFIX = tl.NUMBER === undefined ? '' : `${tl.NUMBER}-`; // out/<section>/<n>-<slug>…
+const STEMS = join(ROOT, 'out', tl.SECTION, `${PREFIX}${slug}-stems`);
 const T = track(SECONDS);
 const N = T.N;
 const abs = (scene: string, t: number) => sceneStart(scene) + t;

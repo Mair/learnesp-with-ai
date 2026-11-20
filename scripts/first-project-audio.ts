@@ -6,7 +6,7 @@
  * Layers: VO · SFX (timeline SOUND, cued like the visuals) · MUSIC (the house
  * pad, ducked under VO, resolving to A major under the outro line).
  * Output: public/first-project/mix.wav (−16 LUFS, −1.5 dBTP) + stems in
- * out/0-setup/first-project-stems/.
+ * out/0-setup/2-first-project-stems/.
  */
 import { join } from 'node:path';
 import { biquad, level, master, pad, ROOT, sfx, talkingEnvelope, track, voiceover } from './lib/audio.ts';
@@ -14,7 +14,8 @@ import * as tl from '../src/scenes/first-project/timeline.ts';
 
 const slug = 'first-project';
 const PUBLIC = join(ROOT, 'public', slug);
-const STEMS = join(ROOT, 'out', tl.SECTION, `${slug}-stems`);
+const PREFIX = tl.NUMBER === undefined ? '' : `${tl.NUMBER}-`; // out/<section>/<n>-<slug>…
+const STEMS = join(ROOT, 'out', tl.SECTION, `${PREFIX}${slug}-stems`);
 const T = track(tl.SECONDS);
 const N = T.N;
 const abs = (scene: tl.SceneId, t: number) => tl.sceneStart(scene) + t;

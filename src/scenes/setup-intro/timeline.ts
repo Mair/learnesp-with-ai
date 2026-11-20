@@ -16,6 +16,8 @@ import type { Caption } from '../../components/pwm';
 
 export const FPS = 30;
 export const SECTION = '0-setup';
+/** Position in its module (intro = 0); prefixes the files in out/<section>/. */
+export const NUMBER = 0;
 
 // ── generated: VO plan (node scripts/vo-plan.ts setup-intro) — do not edit by hand ──
 export const VO_AT: Record<string, number> = {"w1":0.8,"w1b":3.46,"w2":6.52,"w3":14.48,"e1":0.6,"e2":3.78,"e3":10.52,"e4":16.32,"a1":0.6,"a2":5.78,"a3":11.26,"a4":14.78,"a5":20.72,"a6":29.04,"h1":0.6,"h2":5.86,"h3":13.54,"h4":19.12,"m1":0.6,"m2":4.58,"m3":12.88,"m4":18.08,"m5":21.46,"n1":0.6,"n2":5.3,"n3":11.66,"n4":16.1,"z1":0.6};

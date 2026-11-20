@@ -20,6 +20,8 @@ import take from './take.json' with { type: 'json' };
 
 export const FPS = 30;
 export const SECTION = '0-setup';
+/** Position in its module (intro = 0); prefixes the files in out/<section>/. */
+export const NUMBER = 1;
 export const VOICE = 'chatterbox:mair';
 
 // ── generated: VO plan (node scripts/vo-plan.ts install-esp-idf) — do not edit by hand ──

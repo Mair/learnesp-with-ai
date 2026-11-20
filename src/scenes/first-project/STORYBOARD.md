@@ -2,7 +2,7 @@
 
 **Narration** follows `SCRIPT.md` "Sound like a teacher, not a list"; the exact lines are in
 `timeline.ts` `VO`. Slug `first-project`, composition `FirstProject`, output
-`out/0-setup/first-project.mp4`. After `install-esp-idf`; next: `basic-gpio-intro`.
+`out/0-setup/2-first-project.mp4`. After `install-esp-idf`; next: `basic-gpio-intro`.
 
 **Goal:** a beginner makes an empty ESP-IDF project, adds one `printf`, picks the chip, builds,
 then flashes it and sees "Hello world!" in the monitor, clicking along.

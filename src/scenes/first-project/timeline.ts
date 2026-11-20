@@ -18,6 +18,8 @@ import take from './take.json' with { type: 'json' };
 
 export const FPS = 30;
 export const SECTION = '0-setup';
+/** Position in its module (intro = 0); prefixes the files in out/<section>/. */
+export const NUMBER = 2;
 export const VOICE = 'en-US-AndrewMultilingualNeural';
 
 // ── generated: VO plan (node scripts/vo-plan.ts first-project) — do not edit by hand ──
