@@ -30,6 +30,7 @@ For a new topic, map onto these meanings (ADC: input voltage = magenta signal; r
 
 ## Code on screen
 
+- **Every line of code is syntax-coloured.** Whenever a video writes code out (a program panel, a call line, a snippet), colour it with `highlightC(line, { strong })` from `src/components/syntax.tsx`: keywords and `#include` purple, function names cyan, ESP-IDF capitals blue, `GPIO_NUM_n` pink (pins), strings beige, comments muted italic. The colours avoid the meaning colours: amber stays "your value" (`strong`), and green and red stay "right" and "wrong" (a wrong line is drawn all red with `{ color: RED }`). Plain white code is not allowed. `CodeLine` and the older videos predate this rule and are coloured at their next build.
 - **Full ESP-IDF names, always.** Write `LEDC_LOW_SPEED_MODE`, `LEDC_CHANNEL_0`, `GPIO_MODE_OUTPUT`, never a `#define` shorthand for them (`MODE`, `CH`), so every line matches the ESP-IDF docs the learner will look up. (`#define LED GPIO_NUM_2` for *your* pin is fine — it names a wire on your board, not an API constant.)
 - **Highlight the value that matters.** In each call, the argument the scene is about (the duty `128`, the time `2800`, the frequency `440`) is drawn in amber (`C.amber`, bold, tinted background) every time it appears, so it never gets lost among the long constants.
 - **Long calls wrap one argument per line** in the Explainer call line rather than shrinking the font; the highlighted value stays on its own line.

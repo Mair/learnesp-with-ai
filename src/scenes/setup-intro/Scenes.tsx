@@ -1,8 +1,13 @@
 /**
  * Setup intro (the course's first video): every scene (STORYBOARD.md).
- *   Welcome  name + course title · a plant pot that lights up when the soil is dry · the tiny computer inside
+ *   Welcome  name + course title · a letterbox that lights up and messages your phone when a letter comes in ·
+ *            the tiny computer inside
  *   What     microcontroller: a computer on one chip running one program · the ESP32 family · Wi-Fi + Bluetooth
- *   AI       prompt → agent → main.c · a wrong line (vTaskDelay(500)) · fixed, every line ticked · ESP-IDF, C
+ *   AI       prompt → agent → the letterbox program · it works · a wrong line (vTaskDelay(50)) · fixed,
+ *            every line ticked · ESP-IDF, C
+ *   Goal     the course trailer's Goal scene: what the agent knows vs what you're aiming for, flat in days
+ *            on a battery, sleep until the flap opens
+ *   Steer    your goal → the AI agent → you check it
  *   Method   modules: theory → build → on the bench
  *   Map      Setup's four videos
  *   Needs    a computer, a board and a cable, no experience
@@ -13,8 +18,11 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Led } from '../../components/Gadgets';
 import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
 import { Wroom } from '../gpio/board';
+import { highlightC } from '../../components/syntax';
+import { CourseTitle, Goal as TrailerGoal, Steer, TrailerTimeline, type TrailerTL } from '../course-trailer/Scenes';
+import { Gate, LetterboxFront, Phone, ReedSwitch } from '../intro/letterbox';
 import { after, Checklist, Chip, clamp01, type Demo, fadeUp, GoCard, GREEN, IntroFrame, MapCards, mono, PartsList, viewWeight } from '../intro/kit';
-import { AI, BAD_LINE, BAD_TEXT, CODE, FPS, GO, MAP, METHOD, NEEDS, PROMPT, sceneDur, type SceneId, WELCOME, WHAT } from './timeline';
+import { AI, BAD_LINE, BAD_TEXT, CODE, FIX_STRONG, FPS, GO, GOAL, MAP, METHOD, NEEDS, PROMPT, sceneDur, type SceneId, STEER, WELCOME, WHAT } from './timeline';
 
 const RED = '#ff5470';
 const useT = () => {
@@ -100,60 +108,6 @@ const MicroChip: React.FC<{ x: number; y: number; size: number; label?: string; 
   );
 };
 
-/** the soil probe: two metal prongs on a small board */
-const Probe: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-26} y={-30} width={52} height={34} rx={4} fill="#1d5a3a" stroke="#2f8a5a" strokeWidth={2} />
-    <path d="M -16 4 L -16 80 L -10 92 L -4 80 L -4 4 Z" fill="#cfd6e6" />
-    <path d="M 4 4 L 4 80 L 10 92 L 16 80 L 16 4 Z" fill="#cfd6e6" />
-  </g>
-);
-
-/** a plant pot: `dry` 0..1 pales the soil and droops the leaves; `led` lights the rim LED */
-const PlantPot: React.FC<{ x: number; y: number; dry: number; led: number }> = ({ x, y, dry, led }) => {
-  const soil = mix('#3a2414', '#b39066', dry);
-  const droop = 38 * dry;
-  const leaf = mix('#3fbf6a', '#8f9a4a', dry);
-  const leaves: [number, number][] = [
-    [-60, -150],
-    [55, -175],
-    [-35, -225],
-    [40, -255],
-  ];
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      {/* stem + leaves */}
-      <path d={`M 0 -40 C 0 -120, ${-6 + dry * 10} -200, ${dry * 22} -280`} fill="none" stroke={leaf} strokeWidth={8} strokeLinecap="round" />
-      {leaves.map(([lx, ly], i) => {
-        const side = lx < 0 ? -1 : 1;
-        return (
-          <ellipse
-            key={i}
-            cx={lx * 0.5}
-            cy={ly * 0.62}
-            rx={46}
-            ry={18}
-            fill={leaf}
-            transform={`rotate(${side * (-28 + droop)} ${0} ${ly * 0.62}) translate(${side * 28} 0)`}
-          />
-        );
-      })}
-      {/* pot */}
-      <path d="M -150 -40 L 150 -40 L 118 170 L -118 170 Z" fill="#c4643a" stroke="#8d4223" strokeWidth={3} />
-      <rect x={-166} y={-60} width={332} height={34} rx={6} fill="#d27445" stroke="#8d4223" strokeWidth={3} />
-      <ellipse cx={0} cy={-52} rx={148} ry={22} fill={soil} stroke={hexA('#000000', 0.25)} strokeWidth={2} />
-      {/* the probe in the soil, and the LED on the rim */}
-      <g opacity={0.95}>
-        <Probe x={-70} y={-110} s={0.8} />
-      </g>
-      <g transform="translate(120 -78)">
-        <circle cx={0} cy={0} r={60 * Math.max(led, 0.001)} fill={RED} opacity={0.3 * led} style={{ filter: 'blur(12px)' }} />
-        <circle cx={0} cy={0} r={13} fill={led > 0.05 ? mix('#5a1a24', '#ff8a8a', led) : '#5a1a24'} stroke={RED} strokeWidth={2} style={led > 0.05 ? { filter: `drop-shadow(0 0 ${14 * led}px ${RED})` } : undefined} />
-      </g>
-    </g>
-  );
-};
-
 // ── 1. welcome ─────────────────────────────────────────────────────────────
 
 const Title: React.FC<{ t: number }> = ({ t }) => {
@@ -164,29 +118,36 @@ const Title: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 34 }}>
       <div style={{ fontFamily: FONT.sans, fontSize: 64, fontWeight: 600, color: C.ink, letterSpacing: '.02em', ...fadeUp(name, 18) }}>Mair Swartz</div>
       <div style={{ ...mono(26, C.muted, { letterSpacing: '.4em' }), opacity: course }}>WELCOME TO</div>
-      <div style={{ ...GRAD_TEXT, fontSize: 190, fontWeight: 800, letterSpacing: '.03em', lineHeight: 1, opacity: course, transform: `scale(${0.92 + 0.08 * course})` }}>Learn ESP32</div>
+      <CourseTitle p={course} size={170} />
     </AbsoluteFill>
   );
 };
 
+/** w2: the letterbox by the gate; a letter comes in, the light comes on, the phone gets a message */
 const Gadget: React.FC<{ t: number }> = ({ t }) => {
   const W = WELCOME;
-  const dry = clamp01((t - W.dry) / Math.max(0.5, W.light - W.dry));
-  const led = after(t, W.light, 0.3);
+  const letter = clamp01((t - W.letter) / 1.2);
+  const arrived = W.letter + 1.2;
+  const led = after(t, arrived, 0.2);
   return (
     <AbsoluteFill>
       <svg width={1920} height={1080} style={{ position: 'absolute' }}>
-        <g transform="translate(960 610) scale(1.45)">
-          <PlantPot x={0} y={0} dry={dry} led={led} />
+        <g transform="translate(150 900)" opacity={0.6}>
+          <Gate />
+        </g>
+        <g transform="translate(560 230) scale(1.25)">
+          <g opacity={after(t, W.box, 0.6)}>
+            <LetterboxFront letter={letter} led={led} />
+          </g>
         </g>
       </svg>
-      <div style={{ position: 'absolute', left: 1210, top: 360, ...fadeUp(after(t, W.light + 0.3, 0.4)) }}>
+      <div style={{ position: 'absolute', left: 1080, top: 330, ...fadeUp(after(t, W.light, 0.4), 12) }}>
         <Chip color={C.amber} size={30}>
-          water me!
+          light on
         </Chip>
       </div>
-      <div style={{ position: 'absolute', left: 470, top: 600, ...mono(28, C.muted), opacity: after(t, W.dry, 0.5) }}>
-        soil: <span style={{ color: dry > 0.6 ? C.amber : C.ink }}>{dry > 0.6 ? 'dry' : 'damp'}</span>
+      <div style={{ position: 'absolute', left: 1370, top: 220, ...fadeUp(after(t, W.phone, 0.5), 20) }}>
+        <Phone ping={after(t, arrived + 0.15, 0.4)} t={t} t0={arrived + 0.15} />
       </div>
     </AbsoluteFill>
   );
@@ -194,7 +155,7 @@ const Gadget: React.FC<{ t: number }> = ({ t }) => {
 
 const Inside: React.FC<{ t: number }> = ({ t }) => {
   const W = WELCOME;
-  const read = clamp01((t - W.reads) / 0.6);
+  const read = clamp01((t - W.flap) / 0.6);
   const sw = clamp01((t - W.switches) / 0.6);
   const lit = after(t, W.switches + 0.5, 0.3);
   return (
@@ -202,7 +163,9 @@ const Inside: React.FC<{ t: number }> = ({ t }) => {
       <svg width={1920} height={1080} style={{ position: 'absolute' }}>
         <path d="M 520 470 H 830" stroke={read > 0 ? C.magenta : hexA(C.muted, 0.5)} strokeWidth={5} pathLength={1} strokeDasharray={read > 0 ? `${read} 1` : undefined} fill="none" style={read > 0 ? { filter: `drop-shadow(0 0 8px ${C.magenta})` } : undefined} />
         <path d="M 1090 470 H 1400" stroke={sw > 0 ? C.amber : hexA(C.muted, 0.5)} strokeWidth={5} pathLength={1} strokeDasharray={sw > 0 ? `${sw} 1` : undefined} fill="none" style={sw > 0 ? { filter: `drop-shadow(0 0 8px ${C.amber})` } : undefined} />
-        <Probe x={440} y={420} s={1.5} />
+        <g transform="translate(360 470)">
+          <ReedSwitch closed={read > 0 ? 0 : 1} s={0.48} />
+        </g>
         <MicroChip x={960} y={470} size={220} label="?" />
       </svg>
       <div style={{ position: 'absolute', left: 1420, top: 370 }}>
@@ -210,7 +173,7 @@ const Inside: React.FC<{ t: number }> = ({ t }) => {
       </div>
       <div style={{ position: 'absolute', top: 650, left: 0, width: '100%' }}>
         {[
-          ['the soil probe', 440, 1],
+          ['a switch on the flap', 360, 1],
           ['a tiny computer', 960, 1],
           ['the light', 1515, 1],
         ].map(([label, cx]) => (
@@ -219,7 +182,7 @@ const Inside: React.FC<{ t: number }> = ({ t }) => {
           </div>
         ))}
       </div>
-      <div style={{ position: 'absolute', top: 400, left: 560, width: 240, textAlign: 'center', ...mono(22, C.magenta), opacity: read }}>reads</div>
+      <div style={{ position: 'absolute', top: 400, left: 560, width: 240, textAlign: 'center', ...mono(22, C.magenta), opacity: read }}>flap open</div>
       <div style={{ position: 'absolute', top: 400, left: 1130, width: 240, textAlign: 'center', ...mono(22, C.amber), opacity: sw }}>switches</div>
     </AbsoluteFill>
   );
@@ -228,8 +191,8 @@ const Inside: React.FC<{ t: number }> = ({ t }) => {
 export const Welcome: React.FC = () => {
   const t = useT();
   return (
-    <IntroFrame frames={frames('welcome')} t={t} kicker="Learn ESP32" captions={WELCOME.captions}>
-      <Views t={t} starts={[WELCOME.title, WELCOME.pot, WELCOME.inside]} views={[Title, Gadget, Inside]} />
+    <IntroFrame frames={frames('welcome')} t={t} kicker="Learn ESP32 with AI" captions={WELCOME.captions}>
+      <Views t={t} starts={[WELCOME.title, WELCOME.box, WELCOME.inside]} views={[Title, Gadget, Inside]} />
     </IntroFrame>
   );
 };
@@ -249,7 +212,9 @@ const Micro: React.FC<{ t: number }> = ({ t }) => {
         <g opacity={parts}>
           <path d="M 1150 380 H 1380" stroke={C.amber} strokeWidth={5} fill="none" />
           <path d="M 1150 560 H 1300" stroke={C.magenta} strokeWidth={5} fill="none" />
-          <Probe x={1360} y={520} s={1.1} />
+          <g transform="translate(1405 560)">
+            <ReedSwitch closed={1} s={0.3} />
+          </g>
         </g>
         <MicroChip x={960} y={470} size={340} inside={inside} pins={parts} />
       </svg>
@@ -325,6 +290,11 @@ const Family: React.FC<{ t: number }> = ({ t }) => {
           <span style={{ fontFamily: FONT.sans, fontSize: 34, fontWeight: 600, color: C.ink, opacity: after(t, W.bt, 0.4) }}>Bluetooth</span>
         </div>
         <div style={{ ...mono(22, C.muted), opacity: after(t, W.bt + 0.4, 0.4) }}>built into most ESP32 chips</div>
+        <div style={{ ...fadeUp(after(t, W.phone, 0.4), 10), marginTop: 10 }}>
+          <Chip color={C.cyan} size={28}>
+            letterbox → Wi-Fi → your phone
+          </Chip>
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -397,6 +367,11 @@ export const Ai: React.FC = () => {
         </div>
         <span style={{ ...mono(48, hexA(C.muted, 0.8)), marginLeft: 20 }}>→</span>
       </div>
+      <div style={{ position: 'absolute', left: 110, top: 640, ...fadeUp(after(t, A.works, 0.4) * (1 - after(t, A.idf - 0.3, 0.4)), 10) }}>
+        <Chip color={GREEN} size={28}>
+          ✓ it works: flap opens → light on
+        </Chip>
+      </div>
       {/* ESP-IDF and C */}
       <div style={{ position: 'absolute', left: 110, top: 690, display: 'grid', gap: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, ...fadeUp(after(t, A.idf, 0.4), 10) }}>
@@ -450,19 +425,9 @@ export const Ai: React.FC = () => {
               }}
             >
               <span style={{ width: 34, ...mono(22, GREEN, { fontWeight: 800 }), opacity: tick }}>✓</span>
-              <span style={mono(24, isRed ? RED : C.ink, { whiteSpace: 'pre' })}>
-                {isFix ? (
-                  <>
-                    {'        vTaskDelay('}
-                    <span style={{ color: C.amber, fontWeight: 700 }}>pdMS_TO_TICKS(500)</span>
-                    {');'}
-                  </>
-                ) : (
-                  text
-                )}
-              </span>
+              <span style={mono(24, C.ink, { whiteSpace: 'pre' })}>{highlightC(text, isRed ? { color: RED } : isFix ? { strong: [FIX_STRONG] } : {})}</span>
               {isRed && (
-                <span style={{ marginLeft: 26, ...mono(22, RED, { fontWeight: 700 }), opacity: wrong }}>← waits 5 s, not half a second</span>
+                <span style={{ marginLeft: 26, ...mono(22, RED, { fontWeight: 700 }), opacity: wrong }}>← waits ½ s, not 50 ms</span>
               )}
             </div>
           );
@@ -470,6 +435,29 @@ export const Ai: React.FC = () => {
       </div>
       {/* "you can't tell" */}
       <div style={{ position: 'absolute', left: 620, top: 520, ...GRAD_TEXT, fontSize: 120, fontWeight: 800, opacity: after(t, A.tell, 0.4) * (1 - after(t, A.fix, 0.4)) }}>?</div>
+    </IntroFrame>
+  );
+};
+
+// ── 3b. what you're aiming for: the course trailer's Goal scene, on this video's cues ──
+
+const GOAL_TL = { GOAL, PROMPT, sceneDur } as unknown as TrailerTL;
+export const GoalScene: React.FC = () => (
+  <TrailerTimeline value={GOAL_TL}>
+    <TrailerGoal />
+  </TrailerTimeline>
+);
+
+// ── 3c. you steer: your goal → the agent → you check it ────────────────────
+
+const STEER_TL = { WHY: STEER, sceneDur } as unknown as TrailerTL;
+export const SteerScene: React.FC = () => {
+  const t = useT();
+  return (
+    <IntroFrame frames={frames('steer')} t={t} kicker="Why learn how it works" captions={STEER.captions}>
+      <TrailerTimeline value={STEER_TL}>
+        <Steer t={t} />
+      </TrailerTimeline>
     </IntroFrame>
   );
 };
@@ -633,4 +621,4 @@ export const Go: React.FC = () => {
   );
 };
 
-export const SCENE_COMPONENTS: Record<SceneId, React.FC> = { welcome: Welcome, what: What, ai: Ai, method: Method, map: Map, needs: Needs, go: Go };
+export const SCENE_COMPONENTS: Record<SceneId, React.FC> = { welcome: Welcome, what: What, ai: Ai, goal: GoalScene, steer: SteerScene, method: Method, map: Map, needs: Needs, go: Go };

@@ -1,6 +1,6 @@
 /**
  * Setup intro: the course's first video (section intro + welcome, SCRIPT.md "Section intro").
- *   welcome → what (microcontroller, ESP32) → ai → method → map (Setup) → needs → go
+ *   welcome → what (microcontroller, ESP32) → ai → goal → steer → method → map (Setup) → needs → go
  * Picture and soundtrack are both driven by ./setup-intro/timeline.ts.
  */
 import React from 'react';

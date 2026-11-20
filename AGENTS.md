@@ -31,6 +31,12 @@ plain ESP-IDF C:
   (`ledc_timer_config`, `ledc_channel_config`, `ledc_set_duty` +
   `ledc_update_duty`, the fade calls and `ledc_set_freq`).
 
+## Code on screen is always syntax-coloured
+
+Whenever a video writes code out, it is colour-highlighted like an editor would show it, never
+plain white: `highlightC()` in `src/components/syntax.tsx`, colours in the explainer-video skill,
+`STYLE.md` "Code on screen". Videos made before this rule (20 Nov 2026) get it at their next build.
+
 ## Teach driving, not the engine
 
 The course teaches people **how to use** the ESP32. You don't need to know how

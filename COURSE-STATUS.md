@@ -24,7 +24,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 
 | Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
 |---|---|---|---|---|---|---|---|
-| intro (`setup-intro`) | ✓ | – | ? | ? | – | ✓ | the course's first video: welcome, what an ESP32 is, the AI agent, how modules are taught, Setup's four videos (2:48), voiced in the first recording. To do: re-voice in the new recording, then listen to the name in the first line (Whisper hears "Mayor Swartz") |
+| intro (`setup-intro`) | ✓ | – | ? | ? | – | ✓ | the course's first video (`out/0-setup/0-setup-intro.mp4`, 3:34): welcome to **Learn ESP32 with AI**, what an ESP32 is, the AI agent, why learn how it works (the agent can get a line wrong; it only knows what you asked, not what you're aiming for: the trailer's battery letterbox), how modules are taught, Setup's four videos. v2 (20 Nov 2026): the trailer's letterbox instead of the plant pot, syntax-coloured code, re-voiced in the new recording (`ref-2.wav`). To do: listen to the name (Whisper hears "Mayor" / "Matt Swartz", as in the trailer) and "letterbox" (the small model hears "litter box") |
 | install ESP-IDF (`install-esp-idf`) | ✓ | – | ✓ | ✓ | – | ✓ | in your voice (5:16), listened and signed off 16 Nov 2026, in the first recording. The next build re-voices it in the new one (times move: re-plan, render, listen again) |
 | first project (`first-project`) | ✓ | – | ? | ? | – | – |  |
 | working with an AI agent | – | – | – | – | – | – | new module; every build depends on it |

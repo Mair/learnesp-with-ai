@@ -1,4 +1,16 @@
-# Setup intro: storyboard v1
+# Setup intro: storyboard v2
+
+- **v2 (20 Nov 2026, the author):** the plant pot is replaced by the course trailer's letterbox
+  (w2, w3; e4 links Wi-Fi to the phone message), and the whole video is re-voiced in the second
+  recording (`voices/mair/ref-2.wav`). The drawings are shared with the trailer
+  (`src/scenes/intro/letterbox.tsx`).
+- **v2, second pass (20 Nov 2026, the author):** the course is **Learn ESP32 with AI** (w1b, the
+  title and the kicker); the code is syntax-coloured (a new rule, `STYLE.md` "Code on screen");
+  the trailer's reasons for learning how the ESP32 works are in: more and more code is written
+  by AI (a1), the agent's program is the letterbox one and it works (a3b), and two new scenes,
+  `goal` (the trailer's Goal scene on this video's cues: what the agent knows vs what you're
+  aiming for, flat in days on a battery, sleep until the flap opens) and `steer` (your goal →
+  the AI agent → you check it).
 
 - Slug `setup-intro`, composition `SetupIntro`, output `out/0-setup/0-setup-intro.mp4`, about 2½ min.
 - **The course's first video**, and the Setup module's intro. A section intro (`SCRIPT.md`,
@@ -20,9 +32,11 @@
 
 | # | Scene | Job |
 |---|---|---|
-| 1 | Welcome (the want) | who I am, the course's name; a gadget idea (a plant pot that lights up when the soil is dry); the tiny computer inside it |
+| 1 | Welcome (the want) | who I am, the course's name; a gadget idea (a letterbox that lights up and messages your phone when a letter comes in); the tiny computer inside it |
 | 2 | What it is | microcontroller = a whole computer on one chip running one program; the ESP32 family by Espressif; most have Wi-Fi and Bluetooth |
-| 3 | With an AI agent | AI agent, prompt; the agent can get it wrong (`vTaskDelay(500)` = 5 s); these videos teach you to read every line; ESP-IDF in C |
+| 3 | With an AI agent | more and more code is written by AI; AI agent, prompt; the letterbox program, and it works; the agent can get a line wrong (`vTaskDelay(50)` = ½ s); these videos teach you to read every line; ESP-IDF in C |
+| 3b | What you're aiming for | the agent only knows what you asked for; on a battery the program is flat in days; to last months the chip sleeps until the flap opens: a different program |
+| 3c | You steer | when you know how the ESP32 works, you tell the agent your goal and check what it builds |
 | 4 | How it's taught | modules; three parts: theory videos, an AI build, the real board on camera |
 | 5 | The map | Setup's four videos, the first two with their result |
 | 6 | What you need | a computer (Windows, macOS, Linux); for the first project an ESP32 board and a USB cable; no experience needed |
@@ -32,9 +46,9 @@
 | VO | Visual |
 |---|---|
 | w1 "Hi, my name is Mair Swartz." | `Mair Swartz` fades up |
-| w1b "Welcome to Learn ESP32." | `WELCOME TO` and the title **Learn ESP32** in gradient type |
-| w2 "Let's say you have an idea for a gadget: a plant pot with a light that comes on when the soil gets too dry." | a plant pot with a probe in the soil and a small LED on the rim; the soil dries during the sentence (dark brown → pale, `soil: damp` → `dry`), the leaves droop, and the LED comes on at "dry": `water me!` |
-| w3 "Inside a gadget like that, there's a tiny computer that reads the soil and switches the light." | the pot fades back; a cut-away: probe → a chip → LED, the wires lighting from probe to chip, then chip to LED |
+| w1b "Welcome to Learn ESP32 with AI." | `WELCOME TO` and the title **Learn ESP32** / **with AI** (the trailer's title) |
+| w2 "Let's say you have an idea for a gadget: a letterbox that switches on a light, and sends a message to your phone, when a letter comes in." | the course trailer's letterbox: green steel, on a post by a gate, front view; an envelope drops into the slot on "letter", the LED lights (`light on`) and a phone gets "Letterbox · A letter just arrived" |
+| w3 "Inside a gadget like that, there's a tiny computer that notices when the flap opens, and switches on the light." | a cut-away: a switch on the flap → a chip → LED; the switch opens on "flap" (`flap open`), then the wire to the LED lights on "switches" |
 
 ## 2 · What it is
 | VO | Visual |
@@ -42,17 +56,33 @@
 | e1 "That tiny computer is called a microcontroller." | the chip grows to the middle; the word **microcontroller** under it |
 | e2 "It's a whole computer on one chip, and it runs one program, which controls the parts that are wired to it." | inside the chip: `processor`, `memory`, `pins`; a file `main.c` slides into it (`one program`); pins → LED and probe light up |
 | e3 "The ESP32 is a family of microcontrollers, made by a company called Espressif." | the WROOM module drawing; a row of chip names: ESP32 · ESP32-S3 · ESP32-C3 · ESP32-C6 · `by Espressif` |
-| e4 "They're small, and most of them have Wi-Fi and Bluetooth built in." | Wi-Fi and Bluetooth icons beside the module; caption `most ESP32 chips: Wi-Fi + Bluetooth` |
+| e4 "They're small, and most of them have Wi-Fi and Bluetooth built in, so a letterbox like that can send a message to your phone." | Wi-Fi and Bluetooth icons beside the module; `built into most ESP32 chips`; on "phone": `letterbox → Wi-Fi → your phone` |
 
 ## 3 · With an AI agent
+All code is syntax-coloured (`highlightC`).
+
 | VO | Visual |
 |---|---|
-| a1 "This course is about building ESP32 projects with the help of an AI agent." | split frame: a prompt box (left), an empty `main.c` (right); title `you + an AI agent` |
-| a2 "An AI agent is a program that writes code for you, from what you ask it in plain words." | the prompt types itself: `Make the LED on GPIO 2 blink once a second.` → an agent badge pulses → the blink program fills `main.c` line by line |
+| a1 "Today, more and more code is written by AI, and this course is about building ESP32 projects with the help of an AI agent." | split frame: a prompt box (left), an empty `main.c` (right) |
+| a2 "An AI agent is a program that writes code for you, from what you ask it in plain words." | the prompt types itself: `Light the LED when the letterbox flap opens.` → an agent badge pulses → the letterbox program fills `main.c` line by line |
 | a3 "What you ask it to do is called a prompt." | the prompt box gets its label: **prompt** |
-| a4 "But an agent can get things wrong, and if you can't read its code, you can't tell." | one line turns red: `vTaskDelay(500);` with a note `waits 5 s, not half a second`; a `?` over the reader |
-| a5 "So these videos teach you how the ESP32 works, one idea at a time, until you can read every line the agent writes." | the line is fixed to `vTaskDelay(pdMS_TO_TICKS(500));`; green ticks run down the code, line by line |
-| a6 "The code is plain ESP-IDF, which is Espressif's own toolkit for writing ESP32 programs, in the C programming language." | badges `ESP-IDF · Espressif's toolkit` and `C · the language`; the code stays |
+| a3b "And the program works: open the flap, and the light comes on." | `✓ it works: flap opens → light on` under the agent |
+| a4 "But an agent can get a line wrong, and if you can't read its code, you can't tell." | one line turns red: `vTaskDelay(50);` with a note `waits ½ s, not 50 ms`; a `?` |
+| a5 "So these videos teach you how the ESP32 works, one idea at a time, until you can read every line the agent writes." | the line is fixed to `vTaskDelay(pdMS_TO_TICKS(50));` (the value in amber); green ticks run down the code |
+| a6 "The code is plain ESP-IDF, which is Espressif's own toolkit for writing ESP32 programs, in the C programming language." | badges `ESP-IDF · Espressif's toolkit` and `C · the language` |
+
+## 3b · What you're aiming for (the course trailer's Goal scene)
+| VO | Visual |
+|---|---|
+| g1 "There's a second reason. The agent only knows what you asked for, not what you're aiming for." | the letterbox, cut away; WHAT THE AGENT KNOWS: the prompt; on "aiming": WHAT YOU'RE AIMING FOR, dashed: `runs on a battery for months` · `not in the prompt` |
+| g2 "Your letterbox is out by the gate, with no power socket, so it runs on a battery, and this program drains it in days." | the letterbox moves to the gate; a crossed-out plug, `no socket`; a battery inside; THE AGENT'S PROGRAM as a cycle (check the flap → set the LED → wait 50 ms), `awake all day`; the battery empties: `✗ flat in days` |
+| g3 "To last for months, the chip has to sleep, with almost everything in it switched off, until the flap swings open." | A DIFFERENT PROGRAM: sleep ☾ → flap opens → wake → light the LED; the battery refilled, barely moving: `✓ lasts months` |
+| g3b "And that's a whole different program." | the cycle keeps turning |
+
+## 3c · You steer
+| VO | Visual |
+|---|---|
+| s1 "When you know how the ESP32 works, you can tell the agent your goal, and check what it builds." | three boxes: ◎ **your goal** → the agent badge, **the AI agent** → ✓ **you check it**, each on its word |
 
 ## 4 · How it's taught
 | VO | Visual |
