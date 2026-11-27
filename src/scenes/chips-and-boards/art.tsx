@@ -176,8 +176,10 @@ export const Defs: React.FC = () => (
 export const BOARD = {
   w: 1200,
   h: 470,
-  usb: [0, 192, 92, 86] as const,
-  uart: [150, 200, 70, 70] as const,
+  /** the USB-C wired to the USB-to-serial chip (bottom) and the one wired straight to the ESP32 (top) */
+  usb: [0, 282, 92, 86] as const,
+  usbNative: [0, 102, 92, 86] as const,
+  uart: [150, 290, 70, 70] as const,
   boot: [282, 92, 58, 58] as const,
   rst: [282, 320, 58, 58] as const,
   pinsTop: [60, 14, 1080, 40] as const,
@@ -193,11 +195,13 @@ export const BOARD = {
 /** The dev board. `lift` 0..1 takes the module's lid off; `hi` lights parts by name. */
 export const DevBoard: React.FC<{
   lift?: number;
-  hi?: Partial<Record<'usb' | 'uart' | 'buttons' | 'pins' | 'module' | 'crystal' | 'flash' | 'antenna' | 'chip', number>>;
+  hi?: Partial<Record<'usb' | 'usbNative' | 'uart' | 'buttons' | 'pins' | 'module' | 'crystal' | 'flash' | 'antenna' | 'chip', number>>;
+  /** 0..1: light the path from each USB connector to the module */
+  paths?: { serial?: number; native?: number };
   chipLabel?: string;
   chipSub?: string;
   flashLabel?: string;
-}> = ({ lift = 0, hi = {}, chipLabel = 'ESP32-S3', chipSub, flashLabel = 'flash' }) => {
+}> = ({ lift = 0, hi = {}, paths = {}, chipLabel = 'ESP32-S3', chipSub, flashLabel = 'flash' }) => {
   const B = BOARD;
   const [mx, my, mw, mh] = B.module;
   const [sx, sy, sw, sh] = B.shield;
@@ -232,28 +236,44 @@ export const DevBoard: React.FC<{
       ))}
       {/* traces */}
       <g stroke={hexA('#3c5a8a', 0.5)} strokeWidth={3} fill="none">
-        <path d="M 92 222 H 150" />
-        <path d="M 92 248 H 150" />
-        <path d="M 220 235 H 420 V 200 H 610" />
+        <path d="M 92 312 H 150" />
+        <path d="M 92 338 H 150" />
+        <path d="M 220 325 H 250 V 250 H 440 V 225 H 610" />
+        <path d="M 92 132 H 240 V 190 H 610" />
+        <path d="M 92 158 H 228 V 205 H 610" />
         <path d="M 340 121 H 470 V 150 H 610" />
         <path d="M 340 349 H 470 V 330 H 610" />
-        <path d="M 260 270 V 380 H 560" />
+        <path d="M 260 360 V 390 H 560" />
       </g>
+      {/* the two USB paths, lit */}
+      {(paths.serial ?? 0) > 0 && (
+        <path d="M 60 325 H 150 M 220 325 H 250 V 250 H 440 V 225 H 640" fill="none" stroke={C.cyan} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round"
+          opacity={paths.serial} style={{ filter: `drop-shadow(0 0 10px ${hexA(C.cyan, 0.9)})` }} />
+      )}
+      {(paths.native ?? 0) > 0 && (
+        <path d="M 60 145 H 234 V 198 H 640" fill="none" stroke={C.amber} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round"
+          opacity={paths.native} style={{ filter: `drop-shadow(0 0 10px ${hexA(C.amber, 0.9)})` }} />
+      )}
       {pinRow(34, 'top')}
       {pinRow(436, 'bot')}
       {ring(B.pinsTop, 'pins', C.pink, 10)}
       {ring(B.pinsBot, 'pins', C.pink, 10)}
-      {/* USB-C */}
-      <rect x={-14} y={196} width={104} height={78} rx={18} fill="url(#cabMetal)" stroke="#6f7686" strokeWidth={2} />
-      <rect x={6} y={218} width={60} height={34} rx={14} fill="#1b1d26" />
-      <rect x={18} y={230} width={36} height={10} rx={5} fill="#5d6272" />
+      {/* two USB-C connectors */}
+      {[B.usb, B.usbNative].map((u, i) => (
+        <g key={i}>
+          <rect x={-14} y={u[1] + 4} width={104} height={78} rx={18} fill="url(#cabMetal)" stroke="#6f7686" strokeWidth={2} />
+          <rect x={6} y={u[1] + 26} width={60} height={34} rx={14} fill="#1b1d26" />
+          <rect x={18} y={u[1] + 38} width={36} height={10} rx={5} fill="#5d6272" />
+        </g>
+      ))}
       {ring(B.usb, 'usb', C.cyan)}
+      {ring(B.usbNative, 'usbNative', C.amber)}
       {/* USB-to-serial chip */}
-      <Qfn cx={185} cy={235} s={62} pins={5} label="USB" sub="serial" fontScale={1.2} />
+      <Qfn cx={185} cy={325} s={62} pins={5} label="USB" sub="serial" fontScale={1.2} />
       {ring(B.uart, 'uart', C.cyan)}
       {/* regulator, LED, passives */}
       <rect x={232} y={398} width={44} height={22} rx={3} fill="#1a1b22" stroke="#33353f" />
-      <rect x={180} y={140} width={22} height={12} rx={3} fill="#ff4b3a" opacity={0.9} style={{ filter: 'drop-shadow(0 0 8px rgba(255,75,58,.8))' }} />
+      <rect x={180} y={232} width={22} height={12} rx={3} fill="#ff4b3a" opacity={0.9} style={{ filter: 'drop-shadow(0 0 8px rgba(255,75,58,.8))' }} />
       {Array.from({ length: 10 }, (_, i) => (
         <rect key={i} x={380 + (i % 5) * 34} y={i < 5 ? 248 : 286} width={18} height={9} rx={2} fill={i % 3 ? '#a77a4d' : '#6b6f7c'} />
       ))}

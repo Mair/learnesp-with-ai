@@ -29,8 +29,20 @@ registers, no SPI modes on screen beyond what the tables print.
 | So an N16R8 module = an **ESP32-S3R8** chip (8 MB PSRAM in its package) + a 16 MB flash chip | Figure 2-1 lists ESP32-S3R8 as the chip in R8 modules; S3 datasheet Table 1-1 ESP32-S3R8 = 8 MB Octal SPI PSRAM |
 | **Development board** = a module plus what you need to use it from a computer: a USB connector, a USB-to-serial chip (this board: a CH343, USB ID 1a86), power regulation, BOOT and RESET buttons, pin headers | `/dev/serial/by-id/usb-1a86_USB_Single_Serial_…`; WROOM-1 datasheet 4.1 (GPIO0 = boot mode, the BOOT button), 3.2 (EN = reset/enable) |
 
-**Open:** the exact name of the course author's board (CH343 suggests a DevKitC-1-style
-third-party N16R8 board). The video draws a generic dev board, labelled as such.
+**The course author's board** (his photo, 27 Nov 2026, `public/chips-and-boards/board.jpg`, a crop of
+`PXL_20261127_054308001.MP.jpg`): a purple third-party ESP32-S3 board with an ESP32-S3-WROOM-1
+whose lid reads "N16R8", and **two USB-C connectors**: one through a CH343 USB-to-serial chip
+(`/dev/serial/by-id/usb-1a86_USB_Single_Serial_…`, the one the course uses), one wired straight to
+the ESP32-S3's own USB pins (bypassing the CH343, the author's words). The drawn board now has both.
+
+| Fact | Source |
+|---|---|
+| Boards wire USB one of two ways: through a USB-to-serial chip, or straight to the chip's own USB | the author (review 27 Nov 2026); his board has both |
+| The ESP32-S3 has USB built in: "Full-speed USB OTG" and a "USB Serial/JTAG controller"; IO19 = USB_D-, IO20 = USB_D+ | S3 datasheet Features "Connectivity interfaces"; WROOM-1 datasheet Table 3-1 |
+| The original ESP32 has no USB (its peripheral list: SDIO, UART, I2C, I2S, TWAI, ETH, RMT, PWM, …, no USB) → its boards always use a USB-to-serial chip | ESP32 datasheet v5.3 functional block diagram |
+| Either connector can flash an S3: download mode "supports … USB-Serial-JTAG Download Boot … UART Download Boot" | WROOM-1 datasheet 4.1, Table 4-3 note 2 |
+| Either one shows the monitor: a new S3 project prints to UART0 and, by default, also to the USB Serial/JTAG port (`ESP_CONSOLE_SECONDARY` default `ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG`) | v6.0.2 `components/esp_stdio/Kconfig:35-38` |
+| The lid of his module shows the memory code "N16R8" (photo) → VO "on mine, so is the memory code" (not claimed for every module) | the photo |
 
 ## The family
 
@@ -66,6 +78,8 @@ scenes ■ = 1 MB (labelled).
 | "RAM: Internal random-access memory, volatile. It's the primary memory of the chip" | part-numbers blog, "Memory options" |
 | "Flash: Internal or external memory, non-volatile. It's the memory where the second stage bootloader, the code, and the data is stored" | blog |
 | "PSRAM: Internal or external memory, volatile … an auxiliary memory to the internal RAM … useful for applications that require graphics or handling resource-intensive tasks" | blog |
+| **PSRAM = pseudo-static RAM**: "dynamic RAM with built-in refresh and address-control circuitry to make it behave similarly to static RAM (SRAM). It combines the high density of DRAM with the ease of use of true SRAM" → VO "made from a cheaper kind of memory that has to keep refreshing itself, but it does that on its own, so to your program, it works just like ordinary RAM" | part-numbers blog ("PSRAM stands for pseudo-static RAM"); en.wikipedia.org/wiki/Dynamic_random-access_memory#Pseudostatic_RAM |
+| "We'll look at RAM, PSRAM and the rest of the memory in much more detail later in the course": the author's instruction (27 Nov 2026), an exception he asked for to the no-promises rule; the course order has module 5 "Debugging and memory" (heap, stack, PSRAM) | AGENTS.md course order |
 | PSRAM is slower than the internal SRAM: SRAM runs at "up to 240 MHz" with the CPU; external RAM goes through a cache over SPI (S3: up to 120 MHz in 8-line mode) → VO "bigger, but slower" (no numbers on screen) | S3 datasheet 4.1.2.1 "512 KB on-chip SRAM … up to 240 MHz"; 4.1.2.2/4.1.2.3 (external RAM via cache); WROOM-1 5.2.1.5 (SPI0/1 max 120 MHz) |
 | ESP32-S3: **512 KB SRAM**, 384 KB ROM, 16 KB SRAM in RTC, on every S3 part | S3 datasheet Features "CPU and Memory"; espressif.com S3 documentation page RAM (KB) = 512 on every row |
 | "ROM and internal RAM are not present in the part number since their size is fixed for the whole series" | blog |

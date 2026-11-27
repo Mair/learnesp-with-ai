@@ -45,8 +45,13 @@ decode 3:53 · where (take) 5:29 · lid 7:10 · esptool (take) 7:21 · project 7
 inside the PDF viewer and the documentation site's shadow-DOM page are measured from their fixed
 layout (re-measure if the take is re-recorded at another size).
 
-## Open
+## v2 (author's review, 27 Nov 2026)
 
-- The course author's board: name and a photo, if the drawn generic board should become a picture
-  of the real one (FACTS "Open").
-- What's printed on a WROOM-1 lid is not sourced yet: y1 says only that the name is printed on it.
+- parts: p2b–p2d after the board tour: boards wire USB through a USB-to-serial chip (the CH343 on
+  his board) or straight to the ESP32 (the S3 has USB built in; the original ESP32 doesn't, so its
+  boards always need the serial chip); some, like his, have both: two USB-C, either one flashes and
+  shows the monitor. The drawn board gets a second USB-C with both paths lit; then his photo with
+  both connectors and the CH343 ringed.
+- memory: m6b PSRAM = pseudo-static RAM (cheaper memory that refreshes itself, on its own; works
+  like ordinary RAM), m6c more on memory later in the course (his instruction).
+- lid: his photo instead of the drawing; the lid's name and its "N16R8" ringed.

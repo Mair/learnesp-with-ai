@@ -28,8 +28,8 @@ export const NUMBER = 5;
 export const VOICE = 'chatterbox:mair';
 
 // ── generated: VO plan (node scripts/vo-plan.ts chips-and-boards) — do not edit by hand ──
-export const VO_AT: Record<string, number> = {"a1":0.8,"a2":10.68,"a3":17.96,"a4":26.58,"p1":1,"p2":10.34,"p3":20.42,"p4":26.7,"p5":34.14,"p6":50.82,"f1":1,"f2":8.16,"f3":17.2,"f4":22.28,"f5":31.28,"f6":42.12,"f7":48.84,"f8":55,"m1":1,"m2":7.36,"m3":12.84,"m4":23.1,"m5":28.06,"m6":37.62,"m7":54.22,"m8":60.56,"m9":72.26,"n1":1,"n2":4.08,"n3":9.64,"n4":17.1,"n5":28.5,"n6":42.7,"n7":48.64,"n8":59.54,"t1":77.52,"t2":80.56,"t3":88.7,"d1":1,"d2":0.4,"d3":0.5,"d4":9.38,"d5":0.4,"d6a":0.4,"d6":0.6,"d7":10.92,"d8":0.8,"d8b":0.6,"d9a":0.4,"d9b":0.4,"d9c":4.78,"y1":1,"y2":7.54,"y3":0.5,"y4":0.4,"y4b":6.04,"y5":0.6,"y6":7.88,"y7":1,"y8":11.5,"z1":1,"z2":14.98};
-export const SCENE_DUR: Record<string, number> = {"want":33.12,"parts":60.18,"family":62.66,"memory":77.44,"decode":96.1,"wHome":8.06,"wSocs":6.98,"wTable":22.1,"wDs":4.86,"wToc":8.34,"wNom":18.4,"wMods":4.98,"wWroom":11.04,"wPdf":3.76,"wTable11":11.66,"lid":10.68,"yTerm":9.72,"yCmd":11.36,"yAns":15.14,"project":15.6,"outro":20.46};
+export const VO_AT: Record<string, number> = {"a1":0.8,"a2":10.68,"a3":17.96,"a4":26.58,"p1":1,"p2":10.34,"p2b":20.42,"p2c":30.08,"p2d":41.62,"p3":53.82,"p4":60.1,"p5":67.54,"p6":84.22,"f1":1,"f2":8.16,"f3":17.2,"f4":22.28,"f5":31.28,"f6":42.12,"f7":48.84,"f8":55,"m1":1,"m2":7.36,"m3":12.84,"m4":23.1,"m5":28.06,"m6":37.62,"m6b":53.82,"m6c":66.48,"m7":72.64,"m8":78.98,"m9":90.68,"n1":1,"n2":4.08,"n3":9.64,"n4":17.1,"n5":28.5,"n6":42.7,"n7":48.64,"n8":59.54,"t1":77.52,"t2":80.56,"t3":88.7,"d1":1,"d2":0.4,"d3":0.5,"d4":9.38,"d5":0.4,"d6a":0.4,"d6":0.6,"d7":10.92,"d8":0.8,"d8b":0.6,"d9a":0.4,"d9b":0.4,"d9c":4.78,"y1":1,"y2":10.58,"y3":0.5,"y4":0.4,"y4b":6.04,"y5":0.6,"y6":7.88,"y7":1,"y8":11.5,"z1":1,"z2":14.98};
+export const SCENE_DUR: Record<string, number> = {"want":33.12,"parts":93.58,"family":62.66,"memory":95.86,"decode":96.1,"wHome":8.06,"wSocs":6.98,"wTable":22.1,"wDs":4.86,"wToc":8.34,"wNom":18.4,"wMods":4.98,"wWroom":11.04,"wPdf":3.76,"wTable11":11.66,"lid":13.72,"yTerm":9.72,"yCmd":11.36,"yAns":15.14,"project":15.6,"outro":20.46};
 export const VO_WORDS: Record<string, [string, number][]> = {
   a1: [["Let's",0],["say",0.42],["you're",0.52],["buying",0.8],["your",1.04],["first",1.32],["ESP32",1.64],["board.",2.82],["The",3.74],["shop's",3.88],["listing",4.2],["says",4.42],["ESP32",5.52],["S3,",6.16],["room",7.1],["1",7.32],["and",7.62],["16",8.04],["R8.",8.52]],
   a2: [["That",0],["long",0.36],["name",0.54],["isn't",0.74],["random.",1.04],["It",1.72],["tells",1.8],["you",2.08],["which",2.24],["chip",2.38],["is",2.6],["on",2.74],["the",2.84],["board,",2.96],["how",3.56],["much",3.68],["memory",3.88],["it",4.2],["has,",4.36],["and",4.92],["what",5.2],["kind",5.34],["of",5.58],["antenna",5.74],["it",6.1],["uses.",6.36]],
@@ -37,6 +37,9 @@ export const VO_WORDS: Record<string, [string, number][]> = {
   a4: [["A",0],["datasheet",0.34],["is",0.88],["the",1.12],["maker's",1.28],["official",1.7],["document",1.98],["for",2.42],["a",2.64],["part,",2.84],["what's",3.4],["inside",3.66],["it",4.04],["and",4.26],["all",4.7],["of",4.94],["its",5.06],["numbers.",5.22]],
   p1: [["First,",0],["three",0.84],["words",1.32],["you'll",1.82],["see",2.24],["everywhere,",2.4],["chip,",3.18],["module",3.84],["and",4.18],["board.",4.82],["Let's",6.14],["start",6.52],["with",6.7],["the",6.9],["board,",7.06],["because",7.5],["that's",7.72],["the",8],["part",8.06],["you",8.26],["plug",8.4],["in.",8.6]],
   p2: [["A",0],["development",0.28],["board",0.62],["has",1.06],["a",1.42],["USB",1.6],["connector,",1.94],["a",2.84],["small",2.96],["chip",3.2],["that",3.46],["turns",3.62],["USB",3.92],["into",4.48],["the",5.04],["serial",5.3],["connection",5.58],["the",6.02],["monitor",6.18],["uses,",6.46],["two",7.42],["buttons",7.6],["and",8.02],["two",8.36],["rows",8.54],["of",8.76],["pins.",8.96]],
+  p2b: [["Boards",0],["wire",0.34],["that",0.76],["USB",1.02],["connector",1.42],["in",1.9],["one",2.38],["of",2.52],["two",2.66],["ways.",2.88],["Some",4.02],["go",4.14],["through",4.36],["a",4.6],["USB",4.8],["to",5.24],["serial",5.6],["chip",5.96],["like",6.32],["the",6.84],["CH343",7.02],["on",7.94],["my",8.64],["board.",8.82]],
+  p2c: [["Others",0],["wire",0.42],["it",0.7],["straight",0.9],["to",1.22],["the",1.42],["ESP32,",1.54],["because",3.02],["chips",3.32],["like",3.62],["the",3.82],["S3",3.94],["have",4.4],["USB",4.66],["built",5.06],["-in.",5.36],["The",6.12],["original",6.42],["ESP32",6.8],["doesn't,",7.96],["so",8.8],["its",8.92],["boards",9.06],["always",9.38],["need",9.8],["the",10.06],["serial",10.26],["chip.",10.6]],
+  p2d: [["And",0],["some",0.3],["boards,",0.58],["like",1.1],["mine,",1.34],["have",1.92],["both.",2.04],["Two",2.92],["USB",3.08],["connectors,",3.5],["one",4.34],["through",4.48],["the",4.68],["serial",4.88],["chip",5.1],["and",5.44],["one",6],["straight",6.3],["to",6.58],["the",6.8],["ESP32.",6.92],["Either",8.96],["one",9.2],["can",9.46],["flash",9.66],["the",10],["board",10.24],["and",10.48],["show",10.7],["the",10.92],["monitor.",11.1]],
   p3: [["The",0],["silver",0.3],["box",0.58],["in",0.94],["the",1.16],["middle",1.26],["is",1.42],["the",1.66],["module.",1.82],["Under",2.74],["its",2.94],["metal",3.08],["lid,",3.42],["there",4.04],["is",4.18],["a",4.3],["small",4.44],["circuit",4.74],["of",5.14],["its",5.36],["own.",5.48]],
   p4: [["It",0],["holds",0.32],["a",0.6],["crystal",0.8],["that",1.1],["keeps",1.3],["time,",1.6],["a",2.52],["flash",2.62],["chip,",2.88],["and",3.64],["the",3.76],["antenna,",3.88],["which",4.54],["is",4.66],["the",4.84],["wavy",5],["line",5.36],["printed",5.68],["at",6.1],["the",6.28],["end.",6.42]],
   p5: [["And",0.04],["the",0.48],["black",0.64],["square",0.82],["in",1.1],["the",1.28],["middle",1.38],["is",1.54],["the",1.74],["chip,",1.9],["the",2.82],["ESP32",2.88],["itself.",3.94],["One",5.22],["chip",5.4],["holds",5.62],["the",5.92],["processor,",6.12],["the",7.04],["memory,",7.16],["the",7.8],["radio,",7.88],["and",8.66],["the",8.8],["peripherals,",8.96],["which",9.84],["are",10.2],["its",10.32],["built",10.48],["-in",10.76],["helpers",10.98],["for",11.36],["things",11.64],["like",11.84],["timers",12.06],["and",12.58],["pins.",12.92],["That's",14.02],["why",14.32],["it's",14.46],["called",14.7],["a",14.88],["system",15.06],["on",15.32],["a",15.5],["chip.",15.68]],
@@ -55,6 +58,8 @@ export const VO_WORDS: Record<string, [string, number][]> = {
   m4: [["But",0],["when",0.28],["the",0.48],["power",0.62],["goes",0.86],["off,",1.12],["the",1.56],["bench",1.58],["is",1.82],["cleared.",2.02],["RAM",3.02],["forgets",3.2],["everything.",3.68]],
   m5: [["The",0],["bookshelf",0.28],["is",0.76],["the",1.04],["flash.",1.16],["That",2.06],["is",2.16],["where",2.28],["your",2.44],["program",2.66],["is",2.96],["stored,",3.18],["and",3.86],["it",3.88],["keeps",4],["everything",4.22],["with",4.68],["the",4.92],["power",5.1],["off.",5.38],["When",6.26],["you",6.38],["flash",6.54],["a",6.78],["board,",6.98],["this",7.7],["is",7.8],["what",7.94],["you",8.1],["write",8.26],["to.",8.48]],
   m6: [["Some",0],["boards",0.36],["also",0.64],["have",1.02],["a",1.54],["big",1.74],["extra",1.98],["table",2.48],["next",2.9],["to",3.26],["the",3.46],["bench.",3.6],["That's",4.36],["the",4.78],["PS",4.88],["RAM,",5.3],["Extra",6],["Working",6.44],["Memory.",6.94],["It",7.92],["holds",8.14],["much",8.42],["more",8.7],["than",8.98],["the",9.14],["RAM,",9.26],["but",9.84],["it's",10.02],["a",10.38],["step",10.38],["away",10.58],["so",10.98],["it's",11.36],["slower.",11.66],["And",12.68],["like",12.8],["the",12.96],["bench,",13.18],["it's",13.82],["cleared",14.1],["when",14.36],["the",14.7],["power",14.86],["goes",15.04],["off.",15.3]],
+  m6b: [["PSRAM",0.1],["stands",0.66],["for",1.12],["pseudo",1.54],["-static",1.9],["RAM.",2.42],["It's",3.24],["made",3.38],["from",3.56],["a",3.9],["cheaper",4.12],["kind",4.36],["of",4.64],["memory",4.82],["that",5.1],["has",5.58],["to",5.74],["keep",5.94],["refreshing",6.1],["itself.",6.52],["But",7.6],["it",7.7],["does",7.82],["that",7.98],["on",8.18],["its",8.36],["own,",8.5],["so",9],["to",9.16],["your",9.32],["program",9.46],["it",9.92],["works",10.38],["just",10.68],["like",10.96],["ordinary",11.3],["RAM.",11.74]],
+  m6c: [["We'll",0],["look",0.28],["at",0.42],["RAM,",0.6],["PSRAM",1.24],["and",1.78],["the",2.04],["rest",2.16],["of",2.32],["the",2.48],["memory",2.58],["in",2.92],["much",3.44],["more",3.68],["detail",3.96],["later",4.26],["in",4.6],["the",4.76],["course.",4.84]],
   m7: [["On",0],["every",0.16],["ESP32",0.44],["-S3,",1.52],["the",2.6],["RAM",2.7],["is",2.92],["the",3.08],["same",3.2],["size,",3.48],["512",4.24],["kilobytes.",5.04]],
   m8: [["The",0],["flash",0.28],["and",0.6],["the",0.94],["PS",1.1],["RAM",1.38],["are",1.66],["what",2.2],["change",2.36],["from",2.84],["one",3.12],["board",3.42],["to",3.74],["the",4.1],["next",4.24],["and",4.58],["they",5.04],["are",5.2],["measured",5.28],["in",5.58],["megabytes.",5.84],["16",7.22],["megabytes",7.64],["of",8.2],["flash",8.34],["holds",8.64],["32",9.02],["times",9.52],["as",9.9],["much",10.1],["as",10.42],["the",10.7],["RAM.",10.86]],
   m9: [["That's",0.02],["why",0.42],["the",0.56],["RAM",0.74],["isn't",0.9],["in",1.28],["the",1.4],["name,",1.52],["but",2.3],["the",2.4],["Flash",2.52],["and",2.84],["the",3.22],["PSRAM",3.32],["are.",3.84]],
@@ -82,7 +87,7 @@ export const VO_WORDS: Record<string, [string, number][]> = {
   d9a: [["Click",0],["its",0.34],["datasheet",0.62],["icon.",1.14],["This",1.86],["one",2.02],["opens",2.18],["as",2.5],["a",2.64],["PDF.",2.76]],
   d9b: [["On",0],["page",0.16],["3",0.46],["is",0.84],["the",1.04],["series",1.2],["comparison",1.5],["with",2.16],["one",2.72],["row",3],["per",3.2],["module.",3.42]],
   d9c: [["And",0],["here's",0.28],["the",0.58],["N16",0.68],["R8,",1.4],["16",2.58],["megabytes",2.98],["of",3.5],["flash",3.66],["and",3.96],["8",4.42],["megabytes",4.66],["of",5.16],["PS",5.32],["RAM.",5.6]],
-  y1: [["So,",0.02],["which",0.52],["one",0.64],["is",0.8],["on",0.96],["your",1.12],["desk?",1.28],["First,",2.28],["look",2.8],["at",2.9],["the",3.08],["module's",3.22],["metal",3.86],["lid.",4.08],["Its",4.8],["name",4.96],["is",5.2],["printed",5.38],["on",5.66],["it.",5.84]],
+  y1: [["So",0],["which",0.2],["one",0.44],["is",0.64],["on",0.76],["your",0.9],["desk?",1.04],["First",2],["look",2.2],["at",2.44],["the",2.58],["module's",2.7],["metal",3.12],["lid,",3.28],["its",3.92],["name",4.08],["is",4.28],["printed",4.46],["on",4.68],["it,",4.88],["and",5.52],["on",5.76],["mine",5.9],["so",6.2],["is",6.62],["the",6.76],["memory",6.9],["code",7.14],["N16R8.",7.58]],
   y2: [["To",0],["be",0.18],["sure",0.34],["of",0.56],["the",0.72],["memory,",0.82],["ask",1.62],["the",1.8],["board",2],["itself.",2.16]],
   y3: [["In",0],["VS",0.22],["Code",0.6],["open",0.94],["an",1.36],["ESP",1.6],["-IDF",2.3],["terminal,",3.1],["click",3.82],["this",4.16],["icon",4.42],["in",4.72],["the",4.92],["status",5.06],["bar,",5.3],["then",6.32],["click",6.66],["Maximize",6.98],["Panel",7.58],["to",7.88],["give",8.24],["it",8.38],["room.",8.54]],
   y4: [["Type",0],["python",0.34],["-m",0.9],["esptool",1.64],["flash",2.62],["-id",3.14],["and",3.86],["press",4.48],["Enter.",4.76]],
@@ -262,6 +267,9 @@ export const VO: VoLine[] = [
   // ── parts ──
   L('p1', 'parts', "First, three words you'll see everywhere: chip, module and board. Let's start with the board, because that's the part you plug in.", undefined, 1.0),
   L('p2', 'parts', 'A development board has a USB connector, a small chip that turns USB into the serial connection the monitor uses, two buttons, and two rows of pins.', undefined, 0.5),
+  L('p2b', 'parts', 'Boards wire that USB connector in one of two ways. Some go through a USB-to-serial chip, like the CH343 on my board.', 'Boards wire that USB connector in one of two ways. Some go through a USB to serial chip, like the C H 3 4 3 on my board.', 0.8),
+  L('p2c', 'parts', "Others wire it straight to the ESP32, because chips like the S3 have USB built in. The original ESP32 doesn't, so its boards always need the serial chip.", "Others wire it straight to the ESP32, because chips like the S3 have USB built in. The original ESP32 doesn't, so its boards always need the serial chip.", 0.6),
+  L('p2d', 'parts', 'And some boards, like mine, have both: two USB connectors, one through the serial chip, and one straight to the ESP32. Either one can flash the board, and show the monitor.', undefined, 0.6),
   L('p3', 'parts', 'The silver box in the middle is the module. Under its metal lid, there is a small circuit of its own.', undefined, 0.8),
   L('p4', 'parts', 'It holds a crystal that keeps time, a flash chip, and the antenna, which is the wavy line printed at the end.', undefined, 0.5),
   L('p5', 'parts', "And the black square in the middle is the chip: the ESP32 itself. One chip holds the processor, the memory, the radio, and the peripherals, which are its built-in helpers for things like timers and pins. That's why it's called a system on a chip.", undefined, 0.8),
@@ -284,6 +292,8 @@ export const VO: VoLine[] = [
   L('m4', 'memory', 'But when the power goes off, the bench is cleared. RAM forgets everything.', undefined, 0.6),
   L('m5', 'memory', 'The bookshelf is the flash. That is where your program is stored, and it keeps everything with the power off. When you flash a board, this is what you write to.', undefined, 0.8),
   L('m6', 'memory', "Some boards also have a big extra table next to the bench. That's the PSRAM: extra working memory. It holds much more than the RAM, but it's a step away, so it's slower. And like the bench, it's cleared when the power goes off.", undefined, 0.8),
+  L('m6b', 'memory', "PSRAM stands for pseudo-static RAM. It's made from a cheaper kind of memory that has to keep refreshing itself, but it does that on its own, so to your program, it works just like ordinary RAM.", "PSRAM stands for pseudo static RAM. It's made from a cheaper kind of memory that has to keep refreshing itself. But it does that on its own, so to your program, it works just like ordinary RAM.", 0.6),
+  L('m6c', 'memory', "We'll look at RAM, PSRAM and the rest of the memory in much more detail later in the course.", undefined, 0.6),
   L('m7', 'memory', 'On every ESP32-S3, the RAM is the same size: 512 kilobytes.', 'On every ESP32 S3, the RAM is the same size: five hundred and twelve kilobytes.', 1.0),
   L('m8', 'memory', 'The flash and the PSRAM are what change from one board to the next, and they are measured in megabytes. Sixteen megabytes of flash holds thirty-two times as much as the RAM.', undefined, 0.6),
   L('m9', 'memory', "That's why the RAM isn't in the name, but the flash and the PSRAM are.", undefined, 0.6),
@@ -317,7 +327,7 @@ export const VO: VoLine[] = [
   L('d9c', 'wTable11', "And here's the N16R8: sixteen megabytes of flash, and eight megabytes of PSRAM.", "And here's the N16 R8: sixteen megabytes of flash, and eight megabytes of PSRAM.", 0.6),
 
   // ── which one is yours ──
-  L('y1', 'lid', "So which one is on your desk? First, look at the module's metal lid. Its name is printed on it.", undefined, 1.0),
+  L('y1', 'lid', "So which one is on your desk? First, look at the module's metal lid. Its name is printed on it, and on mine, so is the memory code: N16R8.", "So which one is on your desk? First, look at the module's metal lid. Its name is printed on it. And on mine, so is the memory code: N16 R8.", 1.0),
   L('y2', 'lid', 'To be sure of the memory, ask the board itself.', undefined, 0.5),
   L('y3', 'yTerm', 'In VS Code, open an ESP-IDF terminal: click this icon in the status bar. Then click Maximize Panel, to give it room.', undefined, 0.5),
   L('y4', 'yCmd', 'Type python dash m esptool flash-id, and press Enter.', 'Type python, dash M, E S P tool, flash dash I D. And press Enter.', 0.4),
@@ -355,6 +365,13 @@ export const EX = {
   uart: W('parts', 'p2', 'small'),
   buttons: W('parts', 'p2', 'buttons'),
   pins: W('parts', 'p2', 'rows'),
+  ways: A('parts', at('p2b')),
+  waySerial: W('parts', 'p2b', 'some'),
+  wayNative: A('parts', at('p2c')),
+  noUsb: W('parts', 'p2c', 'original'),
+  both: A('parts', at('p2d')),
+  bothTwo: W('parts', 'p2d', 'two'),
+  either: W('parts', 'p2d', 'either'),
   module: W('parts', 'p3', 'silver'),
   lid: W('parts', 'p3', 'under'),
   crystal: W('parts', 'p4', 'crystal'),
@@ -391,6 +408,9 @@ export const EX = {
   psram: W('memory', 'm6', 'p'),
   slower: W('memory', 'm6', 'slower'),
   cleared: W('memory', 'm6', 'cleared'),
+  psDef: A('memory', at('m6b')),
+  psRefresh: W('memory', 'm6b', 'cheaper'),
+  later: A('memory', at('m6c')),
   sizes: A('memory', at('m7')),
   kb512: W('memory', 'm7', '512'),
   change: A('memory', at('m8')),
@@ -445,6 +465,7 @@ export const EX = {
   // yours
   lidIn: A('lid', at('y1')),
   lidName: W('lid', 'y1', 'name'),
+  lidCode: W('lid', 'y1', 'memory'),
   ask: A('lid', at('y2')),
   termBtn: W('yTerm', 'y3', 'click'),
   maxBtn: W('yTerm', 'y3', 'maximize'),
@@ -478,7 +499,7 @@ const S = (t: number, kind: Sound['kind'], f?: number, amp?: number): Sound => {
 };
 export const SOUND: Sound[] = [
   ...[EX.chipIcon, EX.memIcon, EX.antIcon, EX.goalRead, EX.goalFind, EX.goalCheck,
-    EX.usb, EX.uart, EX.buttons, EX.pins, EX.crystal, EX.flashChip, EX.antenna,
+    EX.usb, EX.uart, EX.buttons, EX.pins, EX.waySerial, EX.wayNative, EX.bothTwo, EX.crystal, EX.flashChip, EX.antenna,
     EX.esp32, EX.s, EX.c, EX.h, EX.p,
     EX.segFamily, EX.segWroom, EX.segVer, EX.segN, EX.segR, EX.n4, EX.n8r2,
     EX.rFamily, EX.rFlash, EX.rPsram, EX.rSheet].map((t) => S(t, 'tick', 2400, 0.06)),

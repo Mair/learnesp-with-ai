@@ -5,7 +5,7 @@
  * Every animation is a pure function of the absolute time `t`; cues are EX in timeline.ts.
  */
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { RED } from '../../components/Explainer';
 import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
 import { after, clamp01, fadeUp, GREEN, mono, viewWeight } from '../intro/kit';
@@ -248,17 +248,21 @@ const PartsView: React.FC<{ t: number }> = ({ t }) => {
   const lift = after(t, EX.lid, 1.3);
   const until = (a: number, b: number, d = 0.4) => after(t, a, d) * (1 - after(t, b, d));
   const hi = {
-    usb: until(EX.usb, EX.module - 0.4),
-    uart: until(EX.uart, EX.module - 0.4),
-    buttons: until(EX.buttons, EX.module - 0.4),
-    pins: until(EX.pins, EX.module - 0.4),
+    usb: Math.max(until(EX.usb, EX.ways - 0.2), until(EX.waySerial, EX.both - 0.3)),
+    usbNative: until(EX.wayNative, EX.both - 0.3),
+    uart: Math.max(until(EX.uart, EX.ways - 0.2), until(EX.waySerial, EX.both - 0.3)),
+    buttons: until(EX.buttons, EX.ways - 0.2),
+    pins: until(EX.pins, EX.ways - 0.2),
     module: until(EX.module, EX.lid),
     crystal: until(EX.crystal, EX.chip - 0.4),
     flash: until(EX.flashChip, EX.chip - 0.4),
     antenna: until(EX.antenna, EX.chip - 0.4),
     chip: until(EX.chip, EX.nest + 3),
   };
-  const zone1 = until(t0, EX.module - 0.5, 0.3);
+  const zone1 = until(t0, EX.ways - 0.3, 0.3);
+  const zoneWays = until(EX.ways, EX.both - 0.3, 0.3);
+  const photo = until(EX.both - 0.2, EX.module - 0.6, 0.5);
+  const paths = { serial: until(EX.waySerial, EX.both - 0.3), native: until(EX.wayNative, EX.both - 0.3) };
   const zone2 = until(EX.lid + 0.6, EX.chip - 0.5, 0.3);
   const soc = until(EX.soc - 0.2, EX.nest - 0.4);
   const nest = after(t, EX.nest + 0.6, 0.6);
@@ -281,7 +285,7 @@ const PartsView: React.FC<{ t: number }> = ({ t }) => {
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, opacity: after(t, t0 + 0.2, 0.6) }}>
         <Defs />
         <g transform={`translate(${960 - cam.cx * s} ${560 - cam.cy * s}) scale(${s})`}>
-          <DevBoard lift={lift} hi={hi} />
+          <DevBoard lift={lift} hi={hi} paths={paths} />
         </g>
         {soc > 0 && (
           <>
@@ -307,7 +311,41 @@ const PartsView: React.FC<{ t: number }> = ({ t }) => {
         <Leader x={X(185)} y={Y(200)} lx={110} ly={210} p={after(t, EX.uart, 0.5)} color={C.cyan} text="USB-to-serial chip" sub="the link the monitor uses" />
         <Leader x={X(311)} y={Y(92)} lx={760} ly={210} p={after(t, EX.buttons, 0.5)} color={C.amber} text="two buttons" sub="BOOT and RST" />
         <Leader x={X(1100)} y={Y(436)} lx={1810} ly={900} p={after(t, EX.pins, 0.5)} color={C.pink} text="two rows of pins" align="right" />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ opacity: until(EX.module - 0.2, EX.lid + 0.5, 0.3) }}>
         <Leader x={X(845)} y={Y(92)} lx={1810} ly={210} p={after(t, EX.module, 0.5)} color={C.cyan} text="the module" sub="a silver box with a metal lid" align="right" />
+      </AbsoluteFill>
+      {/* two ways to wire the USB */}
+      <AbsoluteFill style={{ opacity: zoneWays }}>
+        <Leader x={X(40)} y={Y(368)} lx={110} ly={900} p={after(t, EX.waySerial, 0.5)} color={C.cyan} text="through a USB-to-serial chip" sub="the CH343 on my board" />
+        <Leader x={X(40)} y={Y(102)} lx={110} ly={210} p={after(t, EX.wayNative, 0.5)} color={C.amber} text="straight to the ESP32" sub="chips like the S3 have USB built in" />
+        <div style={{ position: 'absolute', right: 110, top: 870, ...fadeUp(after(t, EX.noUsb, 0.5)) }}>
+          <Pill color={C.muted} size={26}>the original ESP32 has no USB built in → always the serial chip</Pill>
+        </div>
+      </AbsoluteFill>
+      {/* my board: both */}
+      <AbsoluteFill style={{ opacity: photo, background: hexA(C.bg0, 0.85 * photo) }}>
+        <div style={{ position: 'absolute', left: 285, top: 200, width: 1350, height: 600, borderRadius: 20, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)', transform: `scale(${0.96 + 0.04 * photo})` }}>
+          <Img src={staticFile('chips-and-boards/board.jpg')} style={{ width: 1350, height: 600, display: 'block' }} />
+          <svg width={1350} height={600} style={{ position: 'absolute', inset: 0 }}>
+            {[
+              { b: [8, 92, 200, 182], c: C.amber, at: EX.bothTwo },
+              { b: [4, 328, 200, 180], c: C.cyan, at: EX.bothTwo + 0.6 },
+              { b: [262, 418, 92, 84], c: C.cyan, at: EX.bothTwo + 0.9 },
+            ].map((r, i) => (
+              <rect key={i} x={r.b[0]} y={r.b[1]} width={r.b[2]} height={r.b[3]} rx={16} fill="none" stroke={r.c} strokeWidth={5}
+                opacity={after(t, r.at, 0.4)} style={{ filter: `drop-shadow(0 0 12px ${hexA(r.c, 0.9)})` }} />
+            ))}
+          </svg>
+        </div>
+        <div style={{ position: 'absolute', left: 285, top: 130, ...fadeUp(after(t, EX.both + 0.2, 0.5)) }}>
+          <Pill color={C.ink} size={28}>my board: both</Pill>
+        </div>
+        <div style={{ position: 'absolute', left: 285, top: 830, display: 'flex', gap: 24 }}>
+          <div style={fadeUp(after(t, EX.bothTwo, 0.45))}><Pill color={C.amber} size={28}>top: straight to the ESP32</Pill></div>
+          <div style={fadeUp(after(t, EX.bothTwo + 0.6, 0.45))}><Pill color={C.cyan} size={28}>bottom: through the CH343</Pill></div>
+          <div style={fadeUp(after(t, EX.either, 0.45))}><Pill color={GREEN} size={28}>either one: flash + monitor</Pill></div>
+        </div>
       </AbsoluteFill>
       {/* module callouts */}
       <AbsoluteFill style={{ opacity: zone2 }}>
@@ -489,6 +527,23 @@ const MemoryView: React.FC<{ t: number }> = ({ t }) => {
         </div>
         {lab(EX.shelf, 340, 150, FLASH_C, 'flash', ['your program · kept with the power off'])}
         {lab(EX.psram, 1540, 330, PSRAM_C, 'PSRAM', ['extra working memory · much bigger', 'a step away, so slower'])}
+        {/* what PSRAM stands for */}
+        <div style={{ position: 'absolute', left: 700, top: 96, width: 1120, opacity: after(t, EX.psDef, 0.5) * (1 - after(t, EX.sizes - 0.4, 0.4)), transform: `translateY(${(1 - after(t, EX.psDef, 0.5)) * 16}px)` }}>
+          <Panel color={PSRAM_C} style={{ padding: '20px 34px' }} lit={0.6}>
+            <div style={{ fontFamily: FONT.sans, fontSize: 46, fontWeight: 800, color: C.ink }}>
+              <span style={{ color: PSRAM_C }}>P</span>seudo-<span style={{ color: PSRAM_C }}>S</span>tatic <span style={{ color: PSRAM_C }}>RAM</span>
+            </div>
+            <div style={{ fontFamily: FONT.sans, fontSize: 28, color: C.ink, marginTop: 8, opacity: after(t, EX.psRefresh, 0.5) }}>
+              a cheaper kind of memory that keeps refreshing itself, on its own
+            </div>
+            <div style={{ fontFamily: FONT.sans, fontSize: 28, color: GREEN, marginTop: 4, opacity: after(t, EX.psRefresh + 2.5, 0.5) }}>
+              to your program, it works just like ordinary RAM
+            </div>
+            <div style={{ fontFamily: FONT.sans, fontSize: 24, color: C.muted, marginTop: 10, opacity: after(t, EX.later, 0.5) }}>
+              more on RAM, PSRAM and memory later in the course
+            </div>
+          </Panel>
+        </div>
         <div style={{ position: 'absolute', left: 1280, top: 470, width: 520, textAlign: 'center', ...fadeUp(after(t, EX.cleared, 0.4)) }}>
           <Pill color={RED} size={26}>power off → forgets too</Pill>
         </div>
@@ -748,21 +803,25 @@ const DecodeView: React.FC<{ t: number }> = ({ t }) => {
 
 const LidView: React.FC<{ t: number }> = ({ t }) => {
   const t0 = sceneStart('lid');
+  const ring = (x: number, y: number, w: number, h: number, c: string, at: number) => (
+    <rect x={x} y={y} width={w} height={h} rx={12} fill={hexA(c, 0.12 * after(t, at, 0.4))} stroke={c} strokeWidth={5} opacity={after(t, at, 0.4)} style={{ filter: `drop-shadow(0 0 12px ${hexA(c, 0.9)})` }} />
+  );
   return (
     <AbsoluteFill>
       <Title t={t} at={t0 + 0.2}>Which one is yours?</Title>
-      <div style={{ position: 'absolute', left: 300, top: 220, ...fadeUp(after(t, t0 + 0.4, 0.6), 30), filter: 'drop-shadow(0 30px 60px rgba(0,0,0,.6))' }}>
-        <ModuleTop w={820} nameGlow={after(t, EX.lidName, 0.5)} />
+      <div style={{ position: 'absolute', left: 285, top: 150, width: 1350, height: 600, borderRadius: 20, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)', ...fadeUp(after(t, t0 + 0.3, 0.6), 30) }}>
+        <Img src={staticFile('chips-and-boards/board.jpg')} style={{ width: 1350, height: 600, display: 'block' }} />
+        <svg width={1350} height={600} style={{ position: 'absolute', inset: 0 }}>
+          {ring(1078, 170, 90, 350, C.cyan, EX.lidName)}
+          {ring(824, 218, 52, 124, C.amber, EX.lidCode)}
+        </svg>
       </div>
-      <div style={{ position: 'absolute', left: 1180, top: 330, width: 620, ...fadeUp(after(t, EX.lidName, 0.5)) }}>
-        <Pill color={C.cyan} size={32}>the module’s name</Pill>
-        <div style={{ fontFamily: FONT.sans, fontSize: 32, color: C.muted, marginTop: 18 }}>printed on its metal lid</div>
+      <div style={{ position: 'absolute', top: 790, width: '100%', display: 'flex', justifyContent: 'center', gap: 30 }}>
+        <div style={fadeUp(after(t, EX.lidName, 0.5))}><Pill color={C.cyan} size={30}>ESP32-S3-WROOM-1: the module’s name</Pill></div>
+        <div style={fadeUp(after(t, EX.lidCode, 0.5))}><Pill color={C.amber} size={30}>N16R8: the memory code</Pill></div>
       </div>
-      <div style={{ position: 'absolute', left: 1180, top: 560, width: 620, ...fadeUp(after(t, EX.ask, 0.5)) }}>
-        <Panel color={C.amber} style={{ padding: '24px 30px' }} lit={0.6}>
-          <div style={{ fontFamily: FONT.sans, fontSize: 36, fontWeight: 700, color: C.amber }}>how much memory?</div>
-          <div style={{ fontFamily: FONT.sans, fontSize: 30, color: C.ink, marginTop: 8 }}>ask the board itself</div>
-        </Panel>
+      <div style={{ position: 'absolute', top: 880, width: '100%', textAlign: 'center', ...fadeUp(after(t, EX.ask, 0.5)) }}>
+        <span style={{ fontFamily: FONT.sans, fontSize: 34, color: C.ink }}>to be sure: <b style={{ color: C.amber }}>ask the board itself</b></span>
       </div>
     </AbsoluteFill>
   );
