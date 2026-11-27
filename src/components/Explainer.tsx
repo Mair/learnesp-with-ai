@@ -18,6 +18,7 @@ import { AbsoluteFill } from 'remotion';
 import { C, FONT, hexA } from '../theme/palette';
 import { EASE_OUT } from './anim';
 import { CaptionLine } from './CodeToHardware';
+import { highlightC } from './syntax';
 import { Panel } from './Panel';
 import type { Caption } from './pwm';
 import { Kicker, Scene } from './Type';
@@ -179,7 +180,8 @@ const CallLine: React.FC<{ t: number; code: string; run: number; args: Explainer
   for (const { a, i, c } of located) {
     // several cards may point at one token (a struct's fields → `&timer`): draw it once
     if (c < cur) continue;
-    parts.push(code.slice(cur, c));
+    // STYLE.md "Code on screen": the text between the argument tokens is syntax-coloured
+    parts.push(<React.Fragment key={`s${i}`}>{highlightC(code.slice(cur, c))}</React.Fragment>);
     const p = ease((t - a.at) / 0.35);
     const on = active ? active.includes(i) : p > 0;
     parts.push(
@@ -196,7 +198,7 @@ const CallLine: React.FC<{ t: number; code: string; run: number; args: Explainer
             boxShadow: on && p > 0 ? `0 0 22px ${hexA(a.color, 0.45)}` : 'none',
           }}
         />
-        <span style={{ position: 'relative', color: p > 0 ? '#fff' : undefined }}>{a.token}</span>
+        <span style={{ position: 'relative', color: p > 0 ? '#fff' : undefined }}>{p > 0 ? a.token : highlightC(a.token)}</span>
         <span
           style={{
             position: 'absolute',
@@ -214,7 +216,7 @@ const CallLine: React.FC<{ t: number; code: string; run: number; args: Explainer
     );
     cur = c + a.token.length;
   }
-  parts.push(code.slice(cur));
+  parts.push(<React.Fragment key="tail">{highlightC(code.slice(cur))}</React.Fragment>);
 
   return (
     <>
