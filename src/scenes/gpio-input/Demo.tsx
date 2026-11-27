@@ -4,18 +4,18 @@
  * last read (`demoRead`), so it lags the finger by up to one tick. On "within
  * ten milliseconds" the scope zooms into one real press from the schedule.
  *
+ * v4: the program is syntax-coloured (CodeBlock); "polling" is named on its word.
  * FACTS: pdMS_TO_TICKS(10) = 1 tick; vTaskDelay blocks; Ganssle "50 msec … seemed instantaneous".
  */
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { CaptionLine } from '../../components/CodeToHardware';
-import { CodeLine } from '../../components/CodeLine';
 import { GREEN, mono } from '../../components/Explainer';
 import { Led } from '../../components/Gadgets';
 import { Panel } from '../../components/Panel';
 import { Kicker, Scene } from '../../components/Type';
-import { C, FONT, hexA } from '../../theme/palette';
-import { after, TactSwitch } from './parts';
+import { C, hexA } from '../../theme/palette';
+import { after, CodeBlock, Pill, TactSwitch } from './parts';
 import { DEMO as D, demoRead, downAt, FPS, sceneDur, TICK_MS } from './timeline';
 
 function liveLine(t: number): { idx: number; since: number; lit: Map<number, number> } {
@@ -53,21 +53,27 @@ export const Demo: React.FC = () => {
       </div>
       <div style={{ position: 'absolute', left: 160, top: 100, width: 1600, display: 'grid', gridTemplateColumns: '1fr 470px', gridTemplateRows: '560px 236px', gap: 22 }}>
         <Panel label="main/main.c" accent={C.cyan} right="ESP-IDF">
-          <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 21, lineHeight: 1.34, color: '#cfd6ff' }}>
-            {D.preamble.map((l, i) => (
-              <div key={`p${i}`} style={{ padding: '0 10px', color: C.muted, opacity: 0.7, minHeight: '1.34em' }}>
-                {l}
+          <div style={{ position: 'relative' }}>
+            <CodeBlock
+              lines={[...D.preamble, ...D.lines]}
+              t={t}
+              size={21}
+              lineHeight={1.34}
+              dim={D.preamble.map((_, i) => i)}
+              live={live.idx >= 0 ? live.idx + D.preamble.length : -1}
+              liveSince={live.since}
+            />
+            {t >= D.free && (
+              <span style={{ position: 'absolute', right: 16, top: `${(D.idx.delay + D.preamble.length) * 1.34 * 21}px`, opacity: after(t, D.free), ...mono(18, GREEN) }}>← asleep ~10 ms · processor free</span>
+            )}
+            {t >= D.polling && (
+              <div style={{ position: 'absolute', right: 16, bottom: 0, opacity: after(t, D.polling) }}>
+                <Pill color={C.cyan} size={22}>
+                  polling = reading the pin again and again
+                </Pill>
               </div>
-            ))}
-            {D.lines.map((l, i) => (
-              <div key={i} style={{ minHeight: '1.34em', position: 'relative' }}>
-                <CodeLine text={l} t={t} litAt={live.lit.get(i) ?? null} live={i === live.idx} />
-                {i === D.idx.delay && t >= D.free && (
-                  <span style={{ position: 'absolute', right: 16, top: 0, opacity: after(t, D.free), ...mono(18, GREEN) }}>← blocked ~10 ms · CPU free</span>
-                )}
-              </div>
-            ))}
-          </pre>
+            )}
+          </div>
         </Panel>
         <Panel label="breadboard" accent={C.amber} right={running ? 'real time' : undefined}>
           <div style={{ display: 'grid', justifyItems: 'center', gap: 10 }}>

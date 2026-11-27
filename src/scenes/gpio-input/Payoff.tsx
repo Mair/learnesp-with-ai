@@ -1,9 +1,10 @@
 /**
- * 12 · PAYOFF — "So: make the pin an input, give it a pull, and read its level. That's a GPIO input."
- * + the recap, ending on polling's limit, which the interrupts video picks up.
+ * 11 · PAYOFF — "So: make the pin an input, give it a pull, and read its level. That's a GPIO input."
+ * + the recap, then "Next up: Core skills." (the next module's intro; nothing promised about it).
  */
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { highlightC } from '../../components/syntax';
 import { Scene } from '../../components/Type';
 import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
 import { after } from './parts';
@@ -14,6 +15,7 @@ export const Payoff: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const hit = after(t, P.line, 0.5);
+  const next = after(t, P.next, 0.5);
   const words = [
     { at: P.input, s: 'Make the pin an input,' },
     { at: P.pull, s: 'give it a pull,' },
@@ -39,13 +41,16 @@ export const Payoff: React.FC = () => {
           {P.recap.map((r) => {
             const p = after(t, r.at, 0.5);
             return (
-              <div key={r.k} style={{ display: 'grid', gridTemplateColumns: '640px 56px 620px', alignItems: 'center', fontSize: 29, opacity: p, transform: `translateX(${(1 - p) * -24}px)` }}>
-                <span style={{ fontFamily: FONT.mono, color: C.cyan, textAlign: 'right' }}>{r.k}</span>
+              <div key={r.k} style={{ display: 'grid', gridTemplateColumns: '760px 56px 600px', alignItems: 'center', fontSize: 28, opacity: p, transform: `translateX(${(1 - p) * -24}px)` }}>
+                <span style={{ fontFamily: FONT.mono, textAlign: 'right', whiteSpace: 'pre' }}>{highlightC(r.k)}</span>
                 <span style={{ color: C.muted, textAlign: 'center' }}>→</span>
                 <span style={{ color: C.ink, textShadow: `0 0 18px ${hexA(C.amber, 0.35)}` }}>{r.v}</span>
               </div>
             );
           })}
+        </div>
+        <div style={{ opacity: next, transform: `translateY(${(1 - next) * 14}px)`, fontSize: 36, fontWeight: 600, color: C.ink, marginTop: 10 }}>
+          Next up: <span style={{ color: C.amber }}>Core skills</span>
         </div>
       </AbsoluteFill>
     </Scene>

@@ -93,12 +93,12 @@ const WiringView: React.FC<{ t: number }> = ({ t }) => {
       </g>
       <g opacity={io}>
         <text x={px + 60} y={py - 14} style={mono(22, C.pink, { fontWeight: 700 })}>
-          pin 30 · GPIO 18
+          GPIO 18
         </text>
       </g>
       <g opacity={gnd}>
         <text x={gx + 60} y={gy - 14} style={mono(22, C.ink, { fontWeight: 700 })}>
-          pin 38 · GND
+          GND
         </text>
       </g>
       <g opacity={noR} transform={`translate(${bx - 300} ${by + 190})`}>
@@ -111,9 +111,9 @@ const WiringView: React.FC<{ t: number }> = ({ t }) => {
       </g>
       {/* the internal pull-up, called out on the pin-30 wire */}
       <g opacity={inside}>
-        <rect x={px + 60} y={py + 18} width={230} height={56} rx={10} fill="rgba(10,4,32,.9)" stroke={C.amber} strokeWidth={2} />
-        <text x={px + 175} y={py + 52} textAnchor="middle" style={mono(18, C.amber, { fontWeight: 700 })}>
-          + 45 kΩ pull-up, inside
+        <rect x={px + 60} y={py + 18} width={300} height={56} rx={10} fill="rgba(10,4,32,.9)" stroke={C.amber} strokeWidth={2} />
+        <text x={px + 210} y={py + 52} textAnchor="middle" style={mono(18, C.amber, { fontWeight: 700 })}>
+          + 45 kΩ pull-up, built in
         </text>
       </g>
     </svg>
@@ -169,10 +169,10 @@ const PinsView: React.FC<{ t: number }> = ({ t }) => {
         })}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 40px' }}>
-        {legend(C.amber, 'strapping pins (0 2 5 12 15): read at reset', strap)}
-        {legend(RED, '6–11: wired to the flash', flash)}
-        {legend(GREEN, '18: plain GPIO with an internal pull-up ✓', ok)}
-        {legend(RED, '34–39: input only, no pull resistors', none)}
+        {legend(C.amber, 'strapping pins (0 2 5 12 15): read at start-up', strap)}
+        {legend(RED, '6–11: wired to the flash chip', flash)}
+        {legend(GREEN, '18: plain GPIO with a built-in pull-up ✓', ok)}
+        {legend(RED, '34–39: input only, no pull resistors built in', none)}
       </div>
     </div>
   );

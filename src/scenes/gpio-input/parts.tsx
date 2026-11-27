@@ -1,25 +1,79 @@
 /**
  * GPIO-input parts, reused across scenes:
  *
- *   InputPin   inside the pin, the listening side: the pull-up and pull-down
- *              (switch + 45 kΩ each), the input-enable gate (FUN_IE), the
- *              input buffer, the GPIO_IN bit it lands in, the (off) output
- *              driver — and outside, a push-button to GND or to 3.3 V
- *   pinState   the pad voltage for a given pull + button state
- *   VTrace     the pad voltage over time against the datasheet's bands
- *              (1 above 2.475 V, 0 below 0.825 V, undefined between)
- *   TactSwitch a 6 mm tactile push-button, top view, for the breadboard
+ *   InputPin    inside the pin, the listening side, in plain words: the pull-up and
+ *               pull-down (switch + 45 kΩ each), the "input" switch, the box your code
+ *               reads from, the (off) output — and outside, a push-button to GND or 3.3 V
+ *   pinState    the pad voltage for a given pull + button state
+ *   VTrace      the pad voltage over time against the datasheet's bands
+ *               (1 above 2.475 V, 0 below 0.825 V, undefined between)
+ *   TactSwitch  a 6 mm tactile push-button, top view, for the breadboard
+ *   SpringLever the real-world example for a pull-up: a lever a weak spring holds up,
+ *               a hand pushes down
+ *   CodeBlock   lines of C, syntax-coloured (highlightC), one line lit as the live line
  *
  * Colour meanings (STYLE.md): pin = pink, the wire's voltage = magenta,
- * structure/registers = cyan, the value your code reads = amber.
+ * structure = cyan, the value your code reads = amber.
  */
 import React from 'react';
 import { GREEN, mono, RED } from '../../components/Explainer';
-import { C, hexA } from '../../theme/palette';
+import { highlightC } from '../../components/syntax';
+import { C, FONT, hexA } from '../../theme/palette';
 import { Ground } from '../gpio/parts';
 import { floatV, VDD, VIH, VIL } from './timeline';
 
 export { after, clamp01, inOutLocal, mix, Pill, Verdict, ViewStage, BIG_W, BIG_H, SerialLog } from '../gpio/parts';
+
+// ── CodeBlock ──────────────────────────────────────────────────────────────────────
+
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+
+/**
+ * Lines of C, syntax-coloured (STYLE.md "Code on screen"). `live` is the index of the line
+ * that is running (lit since `liveSince`), `dim` the indices drawn faint, `strong` the tokens
+ * drawn in amber on every line, `red` the indices drawn all red (a wrong line), `struck` the
+ * indices struck through (a line left out).
+ */
+export const CodeBlock: React.FC<{
+  lines: string[];
+  t: number;
+  live?: number;
+  liveSince?: number;
+  dim?: number[];
+  strong?: string[];
+  red?: number[];
+  struck?: number[];
+  size?: number;
+  lineHeight?: number;
+  accent?: string;
+}> = ({ lines, t, live = -1, liveSince = 0, dim = [], strong = [], red = [], struck = [], size = 26, lineHeight = 1.5, accent = C.cyan }) => (
+  <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: size, lineHeight, color: C.ink }}>
+    {lines.map((l, i) => {
+      const isLive = i === live;
+      const sweep = isLive ? clamp((t - liveSince) / 0.3) * 100 : 0;
+      return (
+        <div key={i} style={{ position: 'relative', padding: '0 10px', minHeight: `${lineHeight}em`, whiteSpace: 'pre', opacity: dim.includes(i) ? 0.45 : 1 }}>
+          {isLive && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: `${sweep}%`,
+                background: `linear-gradient(90deg, ${hexA(accent, 0.22)}, transparent)`,
+                borderLeft: `3px solid ${accent}`,
+              }}
+            />
+          )}
+          <span style={{ position: 'relative', textShadow: isLive ? `0 0 18px ${hexA(accent, 0.6)}` : undefined, textDecoration: struck.includes(i) ? 'line-through' : undefined, textDecorationColor: RED, textDecorationThickness: 3 }}>
+            {highlightC(l, red.includes(i) ? { color: RED } : { strong })}
+          </span>
+        </div>
+      );
+    })}
+  </pre>
+);
 
 // ── the pad voltage ───────────────────────────────────────────────────────
 
@@ -94,7 +148,7 @@ const VSwitch: React.FC<{ x: number; y0: number; y1: number; closed: number; col
 };
 
 export const InputPin: React.FC<{
-  /** input enable (FUN_IE) 0..1 */
+  /** the input (listening side) switched on, 0..1 */
   ie: number;
   wpu: number;
   wpd: number;
@@ -117,7 +171,9 @@ export const InputPin: React.FC<{
   width?: number;
   /** highlight one part: 'ie' | 'wpu' | 'wpd' | 'driver' */
   focus?: string | null;
-}> = ({ ie, wpu, wpd, press, to = 'gnd', v, floating = false, reading = null, showUp = 1, showDown = 1, showButton = 1, showDriver = 0, flow = 0, flowOn = 0, pin = 18, width = 1100, focus = null }) => {
+  /** 0..1 — draw the input switch (hidden before the video has introduced it) */
+  showGate?: number;
+}> = ({ ie, wpu, wpd, press, to = 'gnd', v, floating = false, reading = null, showUp = 1, showDown = 1, showButton = 1, showDriver = 0, flow = 0, flowOn = 0, pin = 18, width = 1100, focus = null, showGate = 1 }) => {
   const H = 440;
   const sigCol = floating ? hexA(C.muted, 0.9) : v >= VIH ? C.amber : v <= VIL ? C.cyan : RED;
   const glow = (c: string) => ({ filter: `drop-shadow(0 0 8px ${c})` });
@@ -196,32 +252,36 @@ export const InputPin: React.FC<{
       <line x1={XG0} y1={Y} x2={XPAD} y2={Y} stroke={sigCol} strokeWidth={4} />
       <circle cx={XN} cy={Y} r={6} fill={sigCol} />
 
-      {/* input-enable gate (FUN_IE) */}
-      {(() => {
-        const ang = ((1 - ie) * 30 * Math.PI) / 180;
-        const gx = XG0 - Math.cos(ang) * (XG0 - XG1);
-        const gy = Y - Math.sin(ang) * (XG0 - XG1);
-        return (
-          <g style={ring(focus === 'ie')}>
-            <line x1={XG0} y1={Y} x2={gx} y2={gy} stroke={ieOn ? C.cyan : C.ink} strokeWidth={6} strokeLinecap="round" style={ieOn ? glow(C.cyan) : undefined} />
-            <circle cx={XG0} cy={Y} r={7} fill={C.ink} />
-            <circle cx={XG1} cy={Y} r={7} fill={ieOn ? C.cyan : C.muted} />
-            <text x={XG1 + 10} y={Y - 64} textAnchor="middle" style={mono(17, ieOn ? C.cyan : C.muted, { fontWeight: 700 })}>
-              input enable
-            </text>
-          </g>
-        );
-      })()}
-      {/* buffer → the input register bit */}
+      {/* the input switch: on = the pin's level reaches your code */}
+      {showGate > 0.01 ? (
+        (() => {
+          const ang = ((1 - ie) * 30 * Math.PI) / 180;
+          const gx = XG0 - Math.cos(ang) * (XG0 - XG1);
+          const gy = Y - Math.sin(ang) * (XG0 - XG1);
+          return (
+            <g style={ring(focus === 'ie')} opacity={showGate}>
+              <line x1={XG0} y1={Y} x2={gx} y2={gy} stroke={ieOn ? C.cyan : C.ink} strokeWidth={6} strokeLinecap="round" style={ieOn ? glow(C.cyan) : undefined} />
+              <circle cx={XG0} cy={Y} r={7} fill={C.ink} />
+              <circle cx={XG1} cy={Y} r={7} fill={ieOn ? C.cyan : C.muted} />
+              <text x={XG1 + 10} y={Y - 64} textAnchor="middle" style={mono(17, ieOn ? C.cyan : C.muted, { fontWeight: 700 })}>
+                input: {ieOn ? 'on' : 'off'}
+              </text>
+            </g>
+          );
+        })()
+      ) : (
+        <line x1={XG0} y1={Y} x2={XG1} y2={Y} stroke={sigCol} strokeWidth={4} />
+      )}
+      {/* → the value your code reads */}
       <line x1={XG1} y1={Y} x2={XB + 50} y2={Y} stroke={ieOn ? sigCol : hexA(C.muted, 0.5)} strokeWidth={4} />
       <path d={`M ${XB + 50} ${Y - 26} L ${XB} ${Y} L ${XB + 50} ${Y + 26} Z`} fill={hexA(C.cyan, ieOn ? 0.25 : 0.06)} stroke={ieOn ? C.cyan : C.muted} strokeWidth={3} />
       <line x1={XB} y1={Y} x2={250} y2={Y} stroke={ieOn ? C.cyan : hexA(C.muted, 0.5)} strokeWidth={4} />
       <g>
-        <rect x={60} y={Y - 56} width={190} height={112} rx={14} fill="rgba(10,4,32,.85)" stroke={reading === null ? hexA(C.muted, 0.4) : C.amber} strokeWidth={2} />
-        <text x={155} y={Y - 30} textAnchor="middle" style={mono(15, C.muted, { letterSpacing: '.08em' })}>
-          GPIO_IN · bit {pin}
+        <rect x={40} y={Y - 56} width={210} height={112} rx={14} fill="rgba(10,4,32,.85)" stroke={reading === null ? hexA(C.muted, 0.4) : C.amber} strokeWidth={2} />
+        <text x={145} y={Y - 30} textAnchor="middle" style={mono(15, C.muted, { letterSpacing: '.08em' })}>
+          your code reads
         </text>
-        <text x={155} y={Y + 34} textAnchor="middle" style={mono(56, reading === null ? hexA(C.muted, 0.5) : C.amber, { fontWeight: 800 })}>
+        <text x={145} y={Y + 34} textAnchor="middle" style={mono(56, reading === null ? hexA(C.muted, 0.5) : C.amber, { fontWeight: 800 })}>
           {reading === null ? '·' : reading}
         </text>
       </g>
@@ -231,7 +291,7 @@ export const InputPin: React.FC<{
         <g opacity={showDriver} style={ring(focus === 'driver')}>
           <rect x={150} y={318} width={210} height={62} rx={12} fill="rgba(10,4,32,.6)" stroke={hexA(C.muted, 0.6)} strokeDasharray="6 6" />
           <text x={255} y={345} textAnchor="middle" style={mono(17, C.muted)}>
-            output driver
+            output (driving)
           </text>
           <text x={255} y={368} textAnchor="middle" style={mono(17, RED, { fontWeight: 700 })}>
             off
@@ -405,3 +465,70 @@ export const TactSwitch: React.FC<{ x: number; y: number; press: number; size?: 
   );
 };
 
+
+// ── SpringLever ───────────────────────────────────────────────────────────
+
+/**
+ * The real-world example for a pull-up (SCRIPT.md "Define every word, with a picture"):
+ * a lever on a pivot, held UP by a weak spring under its free end; a hand pushes it DOWN
+ * and easily beats the spring; let go and the spring lifts it back. `press` 0..1 is how far
+ * the hand has pushed it (eased by the caller). `showSpring` fades the spring in on its word.
+ * Labels map the parts onto the pin when `mapping` > 0: spring = pull-up, hand = the button.
+ */
+export const SpringLever: React.FC<{ press: number; showSpring?: number; mapping?: number; width?: number }> = ({ press, showSpring = 1, mapping = 0, width = 520 }) => {
+  const W = 520;
+  const H = 400;
+  const px = 80; // pivot
+  const py = 200;
+  const L = 330; // lever length
+  const up = -16;
+  const down = 18;
+  const ang = ((up + (down - up) * press) * Math.PI) / 180;
+  const ex = px + Math.cos(ang) * L;
+  const ey = py + Math.sin(ang) * L;
+  const base = 330; // the spring's foot
+  const spring = (() => {
+    const n = 8;
+    const h = (base - ey) / n;
+    let d = `M ${ex} ${ey}`;
+    for (let i = 0; i < n; i++) d += ` L ${ex + (i % 2 ? 18 : -18)} ${ey + h * (i + 0.5)}`;
+    return `${d} L ${ex} ${base}`;
+  })();
+  const isDown = press > 0.5;
+  // the fingertip hovers above the lever's end, and touches it when pushed
+  const handY = ey - 50 + 42 * press;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width={width} height={(width * H) / W} style={{ display: 'block', overflow: 'visible' }}>
+      {/* ground line + spring foot */}
+      <line x1={30} y1={base} x2={W - 30} y2={base} stroke={hexA(C.muted, 0.5)} strokeWidth={3} />
+      <g opacity={showSpring}>
+        <path d={spring} fill="none" stroke={isDown ? hexA(C.amber, 0.7) : C.amber} strokeWidth={4} strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 6px ${C.amber})` }} />
+        <text x={ex + 34} y={(ey + base) / 2 + 6} style={mono(19, C.amber, { fontWeight: 700 })}>
+          weak spring
+        </text>
+      </g>
+      {/* pivot + lever */}
+      <rect x={px - 16} y={py} width={32} height={base - py} rx={6} fill={hexA(C.muted, 0.35)} />
+      <line x1={px} y1={py} x2={ex} y2={ey} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
+      <circle cx={px} cy={py} r={11} fill={C.cyan} />
+      <circle cx={ex} cy={ey} r={8} fill={C.ink} />
+      {/* the hand: a finger pressing from above */}
+      <g opacity={0.35 + 0.65 * press}>
+        <rect x={ex - 22} y={handY - 70} width={44} height={74} rx={20} fill={hexA(C.cyan, 0.9)} />
+        <text x={ex} y={handY - 84} textAnchor="middle" style={mono(19, C.cyan, { fontWeight: 700 })}>
+          your hand
+        </text>
+      </g>
+      {/* state */}
+      <text x={px + 10} y={py - 120} style={mono(24, isDown ? C.cyan : C.amber, { fontWeight: 800 })}>
+        {isDown ? 'pushed DOWN' : 'rests UP'}
+      </text>
+      {/* mapping onto the pin */}
+      <g opacity={mapping}>
+        <text x={30} y={H - 22} style={{ fontFamily: FONT.sans, fontSize: 22, fill: C.ink }}>
+          spring = <tspan style={mono(22, C.amber, { fontWeight: 700 })}>the pull-up</tspan> · hand = <tspan style={mono(22, C.cyan, { fontWeight: 700 })}>the button</tspan>
+        </text>
+      </g>
+    </svg>
+  );
+};
