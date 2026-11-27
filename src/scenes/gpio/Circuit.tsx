@@ -52,8 +52,17 @@ const flowAt = (t: number, from: number) => Math.max(0, t - from) * 110;
 
 const WiringView: React.FC<{ t: number }> = ({ t }) => {
   const c = S.wiring;
+  // each word, defined on the picture the moment it's said (SCRIPT.md "Define every word")
+  const defs = [
+    { p: after(t, c.loop), col: C.ink, text: 'circuit = the complete loop' },
+    { p: after(t, c.module), col: C.ink, text: 'module = holds the chip' },
+    { p: after(t, c.groundDef), col: C.muted, text: 'ground = the 0 V point' },
+    { p: after(t, c.resistorDef), col: C.cyan, text: 'resistor = holds back the flow · ohms (Ω) = how much' },
+    { p: after(t, c.voltsDef), col: C.magenta, text: 'volts (V) = how hard it pushes' },
+    { p: after(t, c.current), col: C.amber, text: 'current = the flow' },
+  ];
   return (
-    <div style={{ position: 'absolute', inset: 0, top: 20 }}>
+    <div style={{ position: 'absolute', inset: 0, top: 26 }}>
       <Wiring
         parts={[after(t, S.views.wiring, 0.6), after(t, A[1].at, 0.8), after(t, A[2].at), after(t, A[3].at, 0.8)]}
         pinHot={after(t, A[0].at)}
@@ -62,6 +71,15 @@ const WiringView: React.FC<{ t: number }> = ({ t }) => {
         flowOn={after(t, c.current, 0.5)}
         led={after(t, c.current, 0.8)}
       />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 418, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+        {defs.map((d) => (
+          <div key={d.text} style={{ opacity: d.p, transform: `translateY(${(1 - d.p) * 10}px)` }}>
+            <Pill color={d.col} size={18}>
+              {d.text}
+            </Pill>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
@@ -78,6 +96,11 @@ const OhmView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', inset: 0, top: 30 }}>
         <Schematic t={t} parts={[draw, draw, draw, draw]} high={1} flow={flowAt(t, S.wiring.current)} flowOn={after(t, o.same)} led={after(t, o.same)} dropLed={after(t, o.drops)} dropR={e1} />
       </div>
+      <div style={{ position: 'absolute', left: 20, top: 30, opacity: after(t, o.symbols) }}>
+        <Pill color={C.cyan} size={20}>
+          schematic = the circuit drawn with symbols
+        </Pill>
+      </div>
       <div style={{ position: 'absolute', left: 20, top: 372, display: 'grid', gap: 10, ...mono(30, C.ink) }}>
         <div style={{ ...row, opacity: e1 }}>
           <span style={{ color: C.muted, width: 230 }}>across R:</span>
@@ -90,6 +113,7 @@ const OhmView: React.FC<{ t: number }> = ({ t }) => {
           <span>
             1.3 V ÷ {R1} Ω {e3 > 0 && <b style={{ color: C.amber, opacity: e3, fontSize: 40 }}>≈ {ledMa(R1).toFixed(1)} mA</b>}
           </span>
+          <span style={{ opacity: after(t, o.maDef), ...mono(22, C.muted) }}>mA = milliamps, the unit of current</span>
         </div>
       </div>
     </div>
@@ -117,7 +141,7 @@ const PinMapView: React.FC<{ t: number }> = ({ t }) => {
   const legend = [
     { p: io, c: RED, text: '34–39 · input only' },
     { p: fl, c: RED, text: '6–11 · wired to flash' },
-    { p: ua, c: C.muted, text: '1 & 3 · TX / RX (uploads)' },
+    { p: ua, c: C.muted, text: '1 & 3 · serial line (flash + log)' },
     { p: rest, c: GREEN, text: 'the rest · fine for an LED' },
   ];
   return (
@@ -125,7 +149,7 @@ const PinMapView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ display: 'flex', gap: 18, justifyContent: 'center', height: 50, paddingTop: 10 }}>
         {legend.map((l) => (
           <div key={l.text} style={{ opacity: l.p }}>
-            <Pill color={l.c} size={21}>
+            <Pill color={l.c} size={20}>
               {l.text}
             </Pill>
           </div>
@@ -182,9 +206,9 @@ const StrapView: React.FC<{ t: number }> = ({ t }) => {
   const s = S.strap;
   const pins = after(t, s.strap);
   const steps = [
-    { p: after(t, s.reset), text: 'reset', c: C.muted },
-    { p: after(t, s.reset + 0.6), text: 'chip reads GPIO 2', c: C.pink },
-    { p: after(t, s.ground), text: 'reads 0 — LED to ground keeps it low', c: C.amber },
+    { p: after(t, s.reset), text: 'reset (start-up)', c: C.muted },
+    { p: after(t, s.reset + 0.6), text: 'chip reads GPIO 2 · how to boot?', c: C.pink },
+    { p: after(t, s.ground), text: 'reads 0 — the LED to ground keeps it low', c: C.amber },
   ];
   const safe = after(t, s.safe);
   const boards = after(t, s.boards);

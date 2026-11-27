@@ -3,17 +3,18 @@
  *
  *   level    1 → 3.3 V, LED on · 0 → 0 V, LED off
  *   bands    the datasheet's guarantee: HIGH ≥ 2.64 V, LOW ≤ 0.33 V — two levels, nothing between
- *   value    uint32_t level; gpio_ll_set_level: if (level) → any non-zero is HIGH
- *   cpu      one store, returns ESP_OK; the pin holds its level with no CPU
+ *   value    the level is a whole number (uint32_t in driver/gpio.h): 0 → LOW, anything else → HIGH
+ *   cpu      sets the pin, returns ESP_OK at once; the pin holds its level with no CPU
  *
- * FACTS: gpio.c gpio_set_level, gpio_ll.h gpio_ll_set_level, datasheet Table 5-3.
+ * FACTS: gpio.c gpio_set_level, gpio_ll.h gpio_ll_set_level (researched, not shown), datasheet Table 5-3.
  */
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Explainer, GREEN, mono, VIEW_H as H, VIEW_W as W } from '../../components/Explainer';
 import { Led } from '../../components/Gadgets';
 import { C, FONT, hexA } from '../../theme/palette';
-import { after, inOutLocal, Verdict } from './parts';
+import { highlightC } from '../../components/syntax';
+import { after, CodeBlock, inOutLocal, Verdict } from './parts';
 import { FPS, sceneDur, VDD, VOH_MIN, VOL_MAX, WRITE as S } from './timeline';
 
 const ARG_COLOR = [C.pink, C.amber];
@@ -55,13 +56,14 @@ const LevelView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ display: 'grid', gap: 26 }}>
         <div
           style={{
-            ...mono(44, '#fff'),
+            ...mono(44, C.ink),
             padding: '8px 18px',
+            whiteSpace: 'pre',
             borderLeft: `4px solid ${C.cyan}`,
             background: `linear-gradient(90deg, ${hexA(C.cyan, 0.16)}, transparent)`,
           }}
         >
-          gpio_set_level(LED, <b style={{ color: hi ? C.amber : C.muted }}>{hi ? '1' : '0'}</b>);
+          {highlightC(`gpio_set_level(LED, ${hi ? '1' : '0'});`, { strong: [hi ? '1' : '0'] })}
         </div>
         <div style={{ opacity: after(t, l.volts), ...mono(30, C.amber) }}>1 → pin at 3.3 V → current flows</div>
         <div style={{ opacity: after(t, l.low), ...mono(30, C.muted) }}>0 → pin at 0 V → no current</div>
@@ -103,6 +105,7 @@ const BandsView: React.FC<{ t: number }> = ({ t }) => {
   const loOut = after(t, b.lowAt);
   const loN = after(t, b.vol);
   const only = after(t, b.only);
+  const digital = after(t, b.digital);
   return (
     <svg width={W} height={H} style={{ display: 'block' }}>
       {/* axis */}
@@ -141,39 +144,43 @@ const BandsView: React.FC<{ t: number }> = ({ t }) => {
           <line x1="0" y1="0" x2="0" y2="14" stroke={hexA(C.muted, 0.25)} strokeWidth="4" />
         </pattern>
       </defs>
-      <text x={W / 2} y={H - 60} textAnchor="middle" opacity={only} style={{ fontFamily: FONT.sans, fontSize: 30, fontWeight: 600, fill: C.ink }}>
+      <text x={W / 2} y={H - 80} textAnchor="middle" opacity={only} style={{ fontFamily: FONT.sans, fontSize: 30, fontWeight: 600, fill: C.ink }}>
         a digital output gives you two levels — nothing in between
+      </text>
+      <text x={W / 2} y={H - 36} textAnchor="middle" opacity={digital} style={{ fontFamily: FONT.sans, fontSize: 26, fill: C.amber }}>
+        that's what digital means: two levels, nothing in between
       </text>
     </svg>
   );
 };
 
+const PROTO = ['esp_err_t gpio_set_level(gpio_num_t gpio_num,', '                         uint32_t level);'];
+
 const ValueView: React.FC<{ t: number }> = ({ t }) => {
   const v = S.value;
   const whole = after(t, v.whole);
+  const zero = after(t, v.zero);
   const any = after(t, v.any);
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 50, alignItems: 'center', padding: '0 40px' }}>
       <div style={{ display: 'grid', gap: 14, opacity: whole }}>
-        <div style={{ ...mono(22, '#cfd6ff'), whiteSpace: 'pre', lineHeight: 1.6 }}>
-          {'esp_err_t gpio_set_level(gpio_num_t gpio_num,\n                         '}
-          <b style={{ color: C.amber, background: hexA(C.amber, 0.15), padding: '0 4px', borderRadius: 4 }}>uint32_t level</b>);
+        <CodeBlock lines={PROTO} t={t} strong={['uint32_t level']} size={22} lineHeight={1.6} />
+        <div style={{ ...mono(18, C.muted) }}>driver/gpio.h — the level is a whole number, not just 0 or 1</div>
+        <div style={{ ...mono(18, C.muted) }}>
+          <span style={{ color: '#c792ea' }}>esp_err_t</span> = the kind of result it returns: ESP_OK, or an error
         </div>
-        <div style={{ ...mono(18, C.muted) }}>driver/gpio.h — a whole number, not just 0 or 1</div>
       </div>
-      <div style={{ display: 'grid', gap: 18, opacity: any, transform: `translateY(${(1 - any) * 16}px)` }}>
-        <div style={mono(38, '#fff')}>
-          gpio_set_level(LED, <b style={{ color: C.amber }}>7</b>);
+      <div style={{ display: 'grid', gap: 18, transform: `translateY(${(1 - zero) * 16}px)` }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '430px 1fr', gap: 12, alignItems: 'center', opacity: zero }}>
+          <CodeBlock lines={['gpio_set_level(LED, 0);']} t={t} strong={['0']} size={26} lineHeight={1.4} />
+          <span style={mono(26, C.muted, { fontWeight: 700 })}>→ LOW</span>
         </div>
-        <div style={{ borderRadius: 14, border: '1px solid rgba(255,255,255,.14)', padding: '14px 18px', background: 'rgba(10,4,32,.6)', ...mono(24, '#cfd6ff'), lineHeight: 1.6 }}>
-          <div>
-            <span style={{ color: C.cyan, background: hexA(C.cyan, 0.15), padding: '0 4px', borderRadius: 4 }}>if (level)</span> → out_w1ts <span style={{ color: C.muted }}>// set</span>
-          </div>
-          <div>else → out_w1tc <span style={{ color: C.muted }}>// clear</span></div>
-          <div style={mono(16, C.muted)}>esp_hal_gpio/esp32/include/hal/gpio_ll.h</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '430px 1fr', gap: 12, alignItems: 'center', opacity: any }}>
+          <CodeBlock lines={['gpio_set_level(LED, 7);']} t={t} strong={['7']} size={26} lineHeight={1.4} />
+          <span style={mono(26, C.amber, { fontWeight: 700 })}>→ HIGH</span>
         </div>
         <Verdict ok p={any} size={26}>
-          7 isn't 0 → high
+          0 is low · any other number is high
         </Verdict>
       </div>
     </div>
@@ -202,7 +209,7 @@ const CpuView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <svg width={W} height={H} style={{ display: 'block' }}>
       <text x={20} y={yCpu + 8} style={mono(22, C.cyan)}>
-        CPU · your code
+        processor · your code
       </text>
       <text x={20} y={yPin - 20} style={mono(22, C.pink)}>
         pin · GPIO 2
@@ -245,7 +252,7 @@ const CpuView: React.FC<{ t: number }> = ({ t }) => {
       </g>
       <g opacity={hold}>
         <text x={(xW + x1) / 2} y={yPin - 62} textAnchor="middle" style={mono(24, C.ink)}>
-          held HIGH by the hardware — no CPU needed
+          held HIGH by the pin itself — the processor is free
         </text>
       </g>
       <text x={x1} y={H - 30} textAnchor="end" style={mono(18, C.muted)}>

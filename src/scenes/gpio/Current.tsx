@@ -1,8 +1,9 @@
 /**
- * 8 · SECOND KNOB — current.
+ * 9 · SECOND KNOB — current.
  *
  *   knob     code decides on/off; the resistor decides how much: 220 Ω ≈ 5.9 mA → 1 kΩ ≈ 1.3 mA, dimmer
- *   budget   a pin is a signal: ~20 mA default drive, ~40 mA max; a motor needs far more → transistor
+ *   budget   a pin sends a signal, it isn't a power supply: ~20 mA default drive, ~40 mA max;
+ *            a motor needs far more → a transistor (a small electronic switch) switches it
  *
  * FACTS: datasheet drive strength (~5/10/20/40 mA, default 2) + Table 5-3; Ohm's law
  * with a typical 2.0 V red LED (UNVERIFIED for the kit).
@@ -77,7 +78,7 @@ const KnobView: React.FC<{ t: number }> = ({ t }) => {
           <div style={mono(44, C.amber, { fontWeight: 700, fontVariantNumeric: 'tabular-nums' })}>≈ {ma.toFixed(1)} mA</div>
         </div>
         <div style={{ ...mono(24, C.ink), opacity: after(t, k.r1k) }}>
-          1.3 V ÷ 1000 Ω = 1.3 mA <span style={{ color: C.muted, opacity: dim }}>→ the LED is dimmer</span>
+          1 kΩ = 1000 Ω · 1.3 V ÷ 1000 Ω = 1.3 mA <span style={{ color: C.muted, opacity: dim }}>→ the LED is dimmer</span>
         </div>
       </div>
     </div>
@@ -101,7 +102,7 @@ const BudgetView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <div style={{ textAlign: 'center', fontFamily: FONT.sans, fontSize: 36, fontWeight: 700, color: C.ink, opacity: sig, height: 60 }}>
-        a pin is a <span style={{ color: C.magenta }}>signal</span>, not a power supply
+        a pin sends a <span style={{ color: C.magenta }}>signal</span> (on or off) — it isn't a power supply
       </div>
       <svg width={W} height={330} style={{ display: 'block' }}>
         {/* axis */}
@@ -124,7 +125,7 @@ const BudgetView: React.FC<{ t: number }> = ({ t }) => {
         </text>
         <g opacity={motor}>
           <text x={x0 - 20} y={190} textAnchor="end" style={mono(24, C.ink)}>
-            motor · relay · strip
+            motor · LED strip
           </text>
           <rect x={x0} y={166} width={(x1 + 80 - x0) * Math.max(0.15, far)} height={36} rx={6} fill={hexA(RED, 0.45)} stroke={RED} />
           <text x={x1 - 10} y={150} textAnchor="end" opacity={far} style={mono(24, RED, { fontWeight: 700 })}>
@@ -151,12 +152,15 @@ const BudgetView: React.FC<{ t: number }> = ({ t }) => {
           GPIO 2
         </Pill>
         <span style={mono(30, C.muted)}>→ switches →</span>
-        <Pill color={C.cyan} size={28} solid>
-          transistor
-        </Pill>
+        <div style={{ display: 'grid', justifyItems: 'center', gap: 4 }}>
+          <Pill color={C.cyan} size={28} solid>
+            transistor
+          </Pill>
+          <span style={mono(17, C.cyan)}>a small electronic switch for big currents</span>
+        </div>
         <span style={{ ...mono(30, load > 0.5 ? C.amber : C.muted) }}>→ switches →</span>
         <Pill color={load > 0.5 ? C.amber : C.muted} size={28}>
-          the load · motor
+          the motor
         </Pill>
         <span style={{ opacity: load, ...mono(34, GREEN, { fontWeight: 800 }) }}>✓</span>
       </div>

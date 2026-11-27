@@ -6,6 +6,8 @@
  *   Schematic   GPIO 2 → resistor → LED → GND, drawn part by part, with
  *               current dots and voltage-drop labels
  *   SerialLog   a serial-monitor panel whose lines type out
+ *   CodeBlock   a program panel body: every line syntax-coloured (highlightC), one
+ *               line lit as the live line with the house sweep bar
  *   Pill        a status pill (listening / driving / ✓ / ✗)
  *   ViewStage   Kicker + one big panel of crossfading views + caption,
  *               for scenes that aren't about one call
@@ -19,6 +21,7 @@ import { CaptionLine } from '../../components/CodeToHardware';
 import { ease, GREEN, mono, RED } from '../../components/Explainer';
 import { Panel } from '../../components/Panel';
 import type { Caption } from '../../components/pwm';
+import { highlightC } from '../../components/syntax';
 import { Kicker, Scene } from '../../components/Type';
 import { C, FONT, hexA } from '../../theme/palette';
 
@@ -62,6 +65,53 @@ export const Pill: React.FC<{ children: React.ReactNode; color: string; solid?: 
   </span>
 );
 
+// ── CodeBlock ──────────────────────────────────────────────────────────────
+
+/**
+ * Lines of C, syntax-coloured (STYLE.md "Code on screen"). `live` is the index of the line
+ * that is running (lit since `liveSince`), `dim` the indices drawn faint (context lines),
+ * `strong` the tokens drawn in amber on every line, `red` the indices drawn all red (a wrong line).
+ */
+export const CodeBlock: React.FC<{
+  lines: string[];
+  t: number;
+  live?: number;
+  liveSince?: number;
+  dim?: number[];
+  strong?: string[];
+  red?: number[];
+  size?: number;
+  lineHeight?: number;
+  accent?: string;
+}> = ({ lines, t, live = -1, liveSince = 0, dim = [], strong = [], red = [], size = 28, lineHeight = 1.5, accent = C.cyan }) => (
+  <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: size, lineHeight, color: C.ink }}>
+    {lines.map((l, i) => {
+      const isLive = i === live;
+      const sweep = isLive ? clamp01((t - liveSince) / 0.3) * 100 : 0;
+      return (
+        <div key={i} style={{ position: 'relative', padding: '0 10px', minHeight: `${lineHeight}em`, whiteSpace: 'pre', opacity: dim.includes(i) ? 0.45 : 1 }}>
+          {isLive && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: `${sweep}%`,
+                background: `linear-gradient(90deg, ${hexA(accent, 0.22)}, transparent)`,
+                borderLeft: `3px solid ${accent}`,
+              }}
+            />
+          )}
+          <span style={{ position: 'relative', textShadow: isLive ? `0 0 18px ${hexA(accent, 0.6)}` : undefined }}>
+            {highlightC(l, red.includes(i) ? { color: RED } : { strong })}
+          </span>
+        </div>
+      );
+    })}
+  </pre>
+);
+
 // ── PinDriver ──────────────────────────────────────────────────────────────
 
 /**
@@ -69,12 +119,12 @@ export const Pill: React.FC<{ children: React.ReactNode; color: string; solid?: 
  *
  *   3.3 V ──o
  *            \  ← level switch (amber when HIGH)
- *   GND ────o  o──[ output enable ]──■ pad ── wire →
+ *   GND ────o  o──[ output on/off ]──■ pad ── wire →
  *                                    │
- *                              input ◁┘  (always listening)
+ *                              input ◁┘  (listening)
  *
- * `enable` 0..1 closes the output-enable gate; `level` 0..1 swings the
- * switch from GND to 3.3 V. `wire` draws an LED to ground beyond the pad.
+ * `enable` 0..1 closes the output gate ("output: on"); `level` 0..1 swings the
+ * switch from GND to 3.3 V. `showLed` draws an LED to ground beyond the pad.
  */
 export const PinDriver: React.FC<{
   enable: number;
@@ -147,7 +197,7 @@ export const PinDriver: React.FC<{
         <circle cx={xG0} cy={yMid} r={7} fill={C.ink} />
         <circle cx={xG1} cy={yMid} r={7} fill={driving ? C.cyan : C.muted} />
         <text x={(xG0 + xG1) / 2} y={yMid - 52} textAnchor="middle" style={mono(17, driving ? C.cyan : C.muted)}>
-          output enable
+          {driving ? 'output: on' : 'output: off'}
         </text>
       </g>
 
@@ -161,7 +211,7 @@ export const PinDriver: React.FC<{
           <path d={`M ${xPad - 40} ${yMid + 90} L ${xPad - 130} ${yMid + 90}`} stroke={C.cyan} strokeWidth={3} />
           <path d={`M ${xPad - 130} ${yMid + 70} L ${xPad - 170} ${yMid + 90} L ${xPad - 130} ${yMid + 110} Z`} fill={hexA(C.cyan, 0.2)} stroke={C.cyan} strokeWidth={3} />
           <text x={xPad - 180} y={yMid + 97} textAnchor="end" style={mono(17, C.cyan)}>
-            input
+            input · listens
           </text>
         </g>
       )}

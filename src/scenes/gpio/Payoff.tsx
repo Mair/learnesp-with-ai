@@ -1,11 +1,13 @@
 /**
  * 10 · PAYOFF — "So: make the pin an output, then set its level. That's GPIO." + the recap,
- * ending on the limitation that the PWM video picks up.
+ * then "Next up: GPIO input, where your code reads a button."
  */
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Scene } from '../../components/Type';
-import { C, FONT, GRAD_TEXT, hexA } from '../../theme/palette';
+import { C, GRAD_TEXT, hexA } from '../../theme/palette';
+import { highlightC } from '../../components/syntax';
+import { FONT } from '../../theme/palette';
 import { after } from './parts';
 import { FPS, PAYOFF as P, sceneDur } from './timeline';
 
@@ -16,6 +18,7 @@ export const Payoff: React.FC = () => {
   const o = after(t, P.output, 0.4);
   const l = after(t, P.level, 0.4);
   const hit = after(t, P.line, 0.5);
+  const next = after(t, P.next, 0.5);
 
   return (
     <Scene durationInFrames={Math.round(sceneDur('payoff') * FPS)}>
@@ -35,19 +38,22 @@ export const Payoff: React.FC = () => {
                 key={r.k}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '640px 56px 560px',
+                  gridTemplateColumns: '780px 56px 600px',
                   alignItems: 'center',
-                  fontSize: 30,
+                  fontSize: 28,
                   opacity: p,
                   transform: `translateX(${(1 - p) * -24}px)`,
                 }}
               >
-                <span style={{ fontFamily: FONT.mono, color: C.cyan, textAlign: 'right' }}>{r.k}</span>
+                <span style={{ fontFamily: FONT.mono, textAlign: 'right', whiteSpace: 'pre' }}>{highlightC(r.k)}</span>
                 <span style={{ color: C.muted, textAlign: 'center' }}>→</span>
                 <span style={{ color: C.ink, textShadow: `0 0 18px ${hexA(C.amber, 0.35)}` }}>{r.v}</span>
               </div>
             );
           })}
+        </div>
+        <div style={{ opacity: next, transform: `translateY(${(1 - next) * 14}px)`, fontSize: 36, fontWeight: 600, color: C.ink, marginTop: 10 }}>
+          Next up: <span style={{ color: C.amber }}>GPIO input</span> — your code reads a button
         </div>
       </AbsoluteFill>
     </Scene>
