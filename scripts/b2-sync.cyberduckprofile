@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Cyberduck CLI profile for scripts/sync-b2.sh: stock Backblaze B2, except files
+  up to 4 GB are uploaded in one piece (default: split above 200 MB). B2 keeps a
+  SHA-1 only for one-piece uploads, and duck needs that checksum to see a file is
+  unchanged; split uploads were re-sent on every sync. (B2's one-piece limit is 5 GB.)
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <key>Protocol</key>
+        <string>b2</string>
+        <key>Vendor</key>
+        <string>learnesp32-b2-sync</string>
+        <key>Description</key>
+        <string>Backblaze B2 (learnesp32 sync)</string>
+        <key>Default Hostname</key>
+        <string>api.backblazeb2.com</string>
+        <key>Hostname Configurable</key>
+        <false/>
+        <key>Default Port</key>
+        <string>443</string>
+        <key>Port Configurable</key>
+        <false/>
+        <key>Properties</key>
+        <array>
+            <string>b2.upload.largeobject.threshold=4000000000</string>
+        </array>
+    </dict>
+</plist>
