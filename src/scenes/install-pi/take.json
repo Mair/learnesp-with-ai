@@ -1,0 +1,1099 @@
+{
+  "fps": 30,
+  "size": [
+    3840,
+    2160
+  ],
+  "duration": 378.7,
+  "parts": [
+    {
+      "file": "public/install-pi/take-a.mp4",
+      "start": 0,
+      "duration": 258.133333
+    },
+    {
+      "file": "public/install-pi/take-b-cut.mp4",
+      "start": 258.133,
+      "duration": 56.033333
+    },
+    {
+      "file": "public/install-pi/take-c.mp4",
+      "start": 314.167,
+      "duration": 64.533333
+    }
+  ],
+  "promptA": "What does this project do? Answer in one sentence.",
+  "promptB": "Update main.c so it also prints the chip's unique serial number, the type of chip it is, and its capabilities. Don't build it, I'll build and flash it myself.",
+  "board": "/dev/ttyACM0",
+  "mainc": "#include <stdio.h>\n#include <inttypes.h>\n#include \"esp_chip_info.h\"\n#include \"esp_mac.h\"\n#include \"esp_flash.h\"\n\nstatic const char *chip_model_name(esp_chip_model_t model)\n{\n    switch (model) {\n    case CHIP_ESP32:    return \"ESP32\";\n    case CHIP_ESP32S2:  return \"ESP32-S2\";\n    case CHIP_ESP32S3:  return \"ESP32-S3\";\n    case CHIP_ESP32C3:  return \"ESP32-C3\";\n    case CHIP_ESP32C2:  return \"ESP32-C2\";\n    case CHIP_ESP32C6:  return \"ESP32-C6\";\n    case CHIP_ESP32H2:  return \"ESP32-H2\";\n    case CHIP_ESP32P4:  return \"ESP32-P4\";\n    case CHIP_ESP32C61: return \"ESP32-C61\";\n    case CHIP_ESP32C5:  return \"ESP32-C5\";\n    default:            return \"Unknown\";\n    }\n}\n\nvoid app_main(void)\n{\n    printf(\"Hello world!\\n\");\n\n    /* Unique serial number: factory-burned base MAC address in eFuse */\n    uint8_t mac[6];\n    if (esp_efuse_mac_get_default(mac) == ESP_OK) {\n        printf(\"Serial (base MAC): %02X:%02X:%02X:%02X:%02X:%02X\\n\",\n               mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);\n    } else {\n        printf(\"Serial (base MAC): unavailable\\n\");\n    }\n\n    /* Chip type */\n    esp_chip_info_t info;\n    esp_chip_info(&info);\n    printf(\"Chip: %s, revision v%d.%d, %d CPU core(s)\\n\",\n           chip_model_name(info.model),\n           info.revision / 100, info.revision % 100, info.cores);\n\n    /* Capabilities */\n    printf(\"Features:%s%s%s%s%s%s\\n\",\n           (info.features & CHIP_FEATURE_WIFI_BGN)   ? \" WiFi(2.4GHz)\" : \"\",\n           (info.features & CHIP_FEATURE_BT)         ? \" BT-Classic\"   : \"\",\n           (info.features & CHIP_FEATURE_BLE)        ? \" BLE\"          : \"\",\n           (info.features & CHIP_FEATURE_IEEE802154) ? \" 802.15.4\"     : \"\",\n           (info.features & CHIP_FEATURE_EMB_FLASH)  ? \" Embedded-Flash\" : \"\",\n           (info.features & CHIP_FEATURE_EMB_PSRAM)  ? \" Embedded-PSRAM\" : \"\");\n\n    uint32_t flash_size;\n    if (esp_flash_get_size(NULL, &flash_size) == ESP_OK) {\n        printf(\"Flash: %\" PRIu32 \" MB %s\\n\", flash_size / (1024 * 1024),\n               (info.features & CHIP_FEATURE_EMB_FLASH) ? \"(embedded)\" : \"(external)\");\n    } else {\n        printf(\"Flash: size unavailable\\n\");\n    }\n}\n",
+  "events": [
+    {
+      "t": 1.046,
+      "id": "begin",
+      "box": [
+        86,
+        63,
+        360,
+        2039
+      ]
+    },
+    {
+      "t": 3.046,
+      "id": "web1-start"
+    },
+    {
+      "t": 8.204,
+      "id": "site",
+      "box": [
+        300,
+        88,
+        132,
+        76
+      ]
+    },
+    {
+      "t": 8.237,
+      "id": "site-hero",
+      "box": [
+        1319,
+        1106,
+        1172,
+        251
+      ]
+    },
+    {
+      "t": 8.269,
+      "id": "site-menu",
+      "box": [
+        1383,
+        332,
+        1044,
+        67
+      ]
+    },
+    {
+      "t": 8.287,
+      "id": "site-packages-link",
+      "box": [
+        2071,
+        336,
+        189,
+        59
+      ]
+    },
+    {
+      "t": 14.295,
+      "id": "site-why-scroll"
+    },
+    {
+      "t": 18.755,
+      "id": "site-why",
+      "box": [
+        2237,
+        341,
+        1352,
+        1027
+      ]
+    },
+    {
+      "t": 23.763,
+      "id": "site-providers-scroll"
+    },
+    {
+      "t": 27.786,
+      "id": "site-providers",
+      "box": [
+        2237,
+        535,
+        1352,
+        749
+      ]
+    },
+    {
+      "t": 33.794,
+      "id": "site-prims-scroll"
+    },
+    {
+      "t": 37.723,
+      "id": "site-prims",
+      "box": [
+        2237,
+        700,
+        1352,
+        1444
+      ]
+    },
+    {
+      "t": 43.724,
+      "id": "site-top"
+    },
+    {
+      "t": 48.46,
+      "id": "install-box",
+      "box": [
+        1057,
+        888,
+        1696,
+        327
+      ]
+    },
+    {
+      "t": 48.469,
+      "id": "curl-line",
+      "box": [
+        1113,
+        1048,
+        1335,
+        92
+      ]
+    },
+    {
+      "t": 48.483,
+      "id": "curl-tab",
+      "box": [
+        1067,
+        898,
+        192,
+        109
+      ]
+    },
+    {
+      "t": 48.491,
+      "id": "ps-tab",
+      "box": [
+        1235,
+        898,
+        307,
+        109
+      ]
+    },
+    {
+      "t": 50.993,
+      "id": "ps-click"
+    },
+    {
+      "t": 52.035,
+      "id": "ps-shown",
+      "box": [
+        1113,
+        1048,
+        1335,
+        92
+      ]
+    },
+    {
+      "t": 54.535,
+      "id": "curl-click"
+    },
+    {
+      "t": 55.586,
+      "id": "curl-shown",
+      "box": [
+        1113,
+        1048,
+        1335,
+        92
+      ]
+    },
+    {
+      "t": 60.593,
+      "id": "back-vsc"
+    },
+    {
+      "t": 61.594,
+      "id": "term-key"
+    },
+    {
+      "t": 63.134,
+      "id": "term-open",
+      "box": [
+        453,
+        1817,
+        3379,
+        286
+      ]
+    },
+    {
+      "t": 63.148,
+      "id": "max-btn",
+      "box": [
+        3727,
+        1816,
+        61,
+        61
+      ]
+    },
+    {
+      "t": 64.349,
+      "id": "max-click"
+    },
+    {
+      "t": 65.593,
+      "id": "maxed",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ]
+    },
+    {
+      "t": 67.119,
+      "id": "cmd-typing"
+    },
+    {
+      "t": 71.454,
+      "id": "cmd-typed",
+      "box": [
+        479,
+        125,
+        908,
+        60
+      ]
+    },
+    {
+      "t": 72.654,
+      "id": "cmd-enter"
+    },
+    {
+      "t": 76.646,
+      "id": "logo",
+      "box": [
+        511,
+        242,
+        860,
+        371
+      ]
+    },
+    {
+      "t": 77.658,
+      "id": "node-ask",
+      "box": [
+        479,
+        631,
+        1473,
+        60
+      ],
+      "text": "Pi needs Node.js 22.19.0 or newer and npm. Install them now with standalone Node.js? [Y/n]"
+    },
+    {
+      "t": 79.159,
+      "id": "node-y"
+    },
+    {
+      "t": 83.922,
+      "id": "node-done",
+      "box": [
+        511,
+        670,
+        570,
+        60
+      ]
+    },
+    {
+      "t": 85.019,
+      "id": "action",
+      "box": [
+        479,
+        748,
+        844,
+        333
+      ],
+      "text": "Pi will install to /home/learner/.pi/agent/bin/pi"
+    },
+    {
+      "t": 86.521,
+      "id": "action-y"
+    },
+    {
+      "t": 92.351,
+      "id": "installed",
+      "box": [
+        479,
+        1255,
+        505,
+        60
+      ]
+    },
+    {
+      "t": 93.416,
+      "id": "path-ask",
+      "box": [
+        479,
+        1372,
+        1312,
+        99
+      ],
+      "text": "Add /home/learner/.pi/agent/bin to your PATH in /home/learner/.bashrc now? [Y/n]"
+    },
+    {
+      "t": 94.917,
+      "id": "path-y"
+    },
+    {
+      "t": 96.484,
+      "id": "start-ask",
+      "box": [
+        479,
+        1723,
+        328,
+        60
+      ]
+    },
+    {
+      "t": 97.985,
+      "id": "start-n"
+    },
+    {
+      "t": 99.892,
+      "id": "exit-typing"
+    },
+    {
+      "t": 100.854,
+      "id": "exit-enter"
+    },
+    {
+      "t": 102.648,
+      "id": "term2-key"
+    },
+    {
+      "t": 103.866,
+      "id": "term2",
+      "box": [
+        453,
+        63,
+        3378,
+        2039
+      ]
+    },
+    {
+      "t": 104.867,
+      "id": "web2-start"
+    },
+    {
+      "t": 108.626,
+      "id": "site2",
+      "box": [
+        300,
+        88,
+        132,
+        76
+      ]
+    },
+    {
+      "t": 111.72,
+      "id": "pkg-link",
+      "box": [
+        2071,
+        336,
+        189,
+        59
+      ]
+    },
+    {
+      "t": 113.721,
+      "id": "pkg-click"
+    },
+    {
+      "t": 118.198,
+      "id": "pkgs",
+      "box": [
+        468,
+        566,
+        1632,
+        189
+      ]
+    },
+    {
+      "t": 122.137,
+      "id": "pkgs-all",
+      "box": [
+        511,
+        691,
+        2542,
+        255
+      ]
+    },
+    {
+      "t": 122.156,
+      "id": "pkgs-count",
+      "box": [
+        3078,
+        702,
+        213,
+        62
+      ],
+      "text": "1-50 / 5676"
+    },
+    {
+      "t": 125.17,
+      "id": "filter-click",
+      "box": [
+        523,
+        822,
+        1297,
+        112
+      ]
+    },
+    {
+      "t": 125.69,
+      "id": "filter-typing"
+    },
+    {
+      "t": 128.056,
+      "id": "filter-enter"
+    },
+    {
+      "t": 134.427,
+      "id": "results",
+      "box": [
+        899,
+        960,
+        1002,
+        599
+      ]
+    },
+    {
+      "t": 134.433,
+      "id": "result-name",
+      "box": [
+        937,
+        998,
+        927,
+        74
+      ]
+    },
+    {
+      "t": 134.446,
+      "id": "result-other",
+      "box": [
+        2324,
+        998,
+        927,
+        74
+      ]
+    },
+    {
+      "t": 138.448,
+      "id": "result-click"
+    },
+    {
+      "t": 141.667,
+      "id": "pkg-page",
+      "box": [
+        468,
+        566,
+        1632,
+        189
+      ]
+    },
+    {
+      "t": 141.68,
+      "id": "pkg-cmd",
+      "box": [
+        540,
+        1380,
+        808,
+        87
+      ]
+    },
+    {
+      "t": 149.726,
+      "id": "back-vsc2"
+    },
+    {
+      "t": 150.736,
+      "id": "ext-typing"
+    },
+    {
+      "t": 155.364,
+      "id": "ext-typed",
+      "box": [
+        479,
+        125,
+        925,
+        60
+      ]
+    },
+    {
+      "t": 156.566,
+      "id": "ext-enter"
+    },
+    {
+      "t": 158.466,
+      "id": "ext-done",
+      "box": [
+        479,
+        281,
+        683,
+        60
+      ]
+    },
+    {
+      "t": 160.468,
+      "id": "pi-typing"
+    },
+    {
+      "t": 161.336,
+      "id": "pi-enter"
+    },
+    {
+      "t": 165.189,
+      "id": "pi-up",
+      "box": [
+        453,
+        63,
+        3378,
+        2039
+      ]
+    },
+    {
+      "t": 165.274,
+      "id": "pi-ext",
+      "box": [
+        479,
+        398,
+        554,
+        99
+      ]
+    },
+    {
+      "t": 165.286,
+      "id": "pi-nomodels",
+      "box": [
+        496,
+        748,
+        1473,
+        60
+      ]
+    },
+    {
+      "t": 165.367,
+      "id": "pi-footer",
+      "box": [
+        479,
+        1957,
+        3327,
+        99
+      ]
+    },
+    {
+      "t": 167.368,
+      "id": "login-typing"
+    },
+    {
+      "t": 168.757,
+      "id": "login-enter"
+    },
+    {
+      "t": 169.995,
+      "id": "auth-method",
+      "box": [
+        496,
+        1606,
+        489,
+        177
+      ]
+    },
+    {
+      "t": 171.498,
+      "id": "auth-method-enter"
+    },
+    {
+      "t": 172.869,
+      "id": "providers",
+      "box": [
+        479,
+        1372,
+        587,
+        528
+      ]
+    },
+    {
+      "t": 174.371,
+      "id": "provider-typing"
+    },
+    {
+      "t": 176.328,
+      "id": "provider-typed",
+      "box": [
+        479,
+        1684,
+        506,
+        216
+      ]
+    },
+    {
+      "t": 177.328,
+      "id": "provider-enter"
+    },
+    {
+      "t": 178.578,
+      "id": "browser-method",
+      "box": [
+        496,
+        1645,
+        505,
+        177
+      ]
+    },
+    {
+      "t": 180.079,
+      "id": "browser-method-enter"
+    },
+    {
+      "t": 180.463,
+      "id": "login-url",
+      "box": [
+        479,
+        1450,
+        3312,
+        489
+      ]
+    },
+    {
+      "t": 187.6,
+      "id": "auth-email",
+      "box": [
+        1651,
+        2000,
+        538,
+        88
+      ]
+    },
+    {
+      "t": 187.612,
+      "id": "auth-page",
+      "box": [
+        1312,
+        337,
+        1216,
+        1476
+      ]
+    },
+    {
+      "t": 187.619,
+      "id": "auth-btn",
+      "box": [
+        1394,
+        1523,
+        1052,
+        112
+      ]
+    },
+    {
+      "t": 196.351,
+      "id": "auth-click"
+    },
+    {
+      "t": 216.417,
+      "id": "auth-ok",
+      "box": [
+        0,
+        174,
+        3840,
+        1986
+      ],
+      "text": "Authentication successful\n\nSigned in to Anthropic. You may now close this page."
+    },
+    {
+      "t": 223.575,
+      "id": "logged-in",
+      "box": [
+        453,
+        63,
+        3378,
+        2039
+      ]
+    },
+    {
+      "t": 225.576,
+      "id": "model-typing"
+    },
+    {
+      "t": 226.942,
+      "id": "model-enter"
+    },
+    {
+      "t": 228.454,
+      "id": "models",
+      "box": [
+        453,
+        63,
+        3378,
+        2039
+      ]
+    },
+    {
+      "t": 229.955,
+      "id": "model-search"
+    },
+    {
+      "t": 232.03,
+      "id": "model-row",
+      "box": [
+        479,
+        1996,
+        3327,
+        60
+      ]
+    },
+    {
+      "t": 233.531,
+      "id": "model-pick"
+    },
+    {
+      "t": 236.576,
+      "id": "model-set",
+      "box": [
+        479,
+        1996,
+        3327,
+        60
+      ]
+    },
+    {
+      "t": 238.578,
+      "id": "prompt-typing"
+    },
+    {
+      "t": 243.345,
+      "id": "prompt-typed",
+      "box": [
+        479,
+        1879,
+        828,
+        60
+      ]
+    },
+    {
+      "t": 244.545,
+      "id": "prompt-enter"
+    },
+    {
+      "t": 253.189,
+      "id": "answer",
+      "box": [
+        453,
+        63,
+        3378,
+        2039
+      ]
+    },
+    {
+      "t": 257.194,
+      "id": "end"
+    },
+    {
+      "t": 259.195,
+      "id": "code-begin",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ],
+      "text": " ▀▀█  v1.6.1                                                                                                                                                                                                  \n █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                                                                                         \n Press ctrl+o to show full startup help and loaded resources.                                                                                                                                                 \n Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                                                                                        \n[Extensions]                                                                                                                                                                                                  \n  @gotgenes/pi-anthropic-auth:src                                                                                                                                                                             \n What does this project do? Answer in one sentence.                                                                                                                                                           \n $ ls -R | head -30; cat main/*.c 2>/dev/null | head -60 (timeout 10s)                                                                                                                                        \n ... (31 earlier lines, ctrl+o to expand)                                                                                                                                                                     \n void app_main(void)                                                                                                                                                                                          \n {                                                                                                                                                                                                            \n     printf(\"Hello world!\\n\");                                                                                                                                                                                \n }                                                                                                                                                                                                            \n Took 0.0s                                                                                                                                                                                                    \n It's a minimal ESP-IDF app for the ESP32: app_main in main/ prints \"Hello world!\" to the serial console once and then does nothing else.                                                                     \n Warning: Anthropic subscription auth is active. Third-party harness usage draws from extra usage and is billed per token, not your Claude plan limits. Manage extra usage at                                 \n https://claude.ai/settings/usage. Disable this warning in /settings.                                                                                                                                         \n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n~/esp32/hello_world\n↑6 ↓153 R1.9k W2.2k CH84.2% $0.015 (sub) 0.2%/1.0M (auto)                                                                                                                                claude-opus-5-5 • low"
+    },
+    {
+      "t": 261.195,
+      "id": "code-typing"
+    },
+    {
+      "t": 273.652,
+      "id": "code-typed",
+      "box": [
+        479,
+        1879,
+        2569,
+        60
+      ]
+    },
+    {
+      "t": 274.853,
+      "id": "code-enter"
+    },
+    {
+      "t": 311.082,
+      "id": "code-done",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ],
+      "text": "  * @brief Fill an esp_chip_info_t structure with information about the chip                                                                                                                                  \n  * @param[out] out_info structure to be filled                                                                                                                                                               \n  */                                                                                                                                                                                                          \n Took 0.0s                                                                                                                                                                                                    \n write main/main.c                                                                                                                                                                                            \n #include <stdio.h>                                                                                                                                                                                           \n #include <inttypes.h>                                                                                                                                                                                        \n #include \"esp_chip_info.h\"                                                                                                                                                                                   \n #include \"esp_mac.h\"                                                                                                                                                                                         \n #include \"esp_flash.h\"                                                                                                                                                                                       \n static const char *chip_model_name(esp_chip_model_t model)                                                                                                                                                   \n {                                                                                                                                                                                                            \n     switch (model) {                                                                                                                                                                                         \n     case CHIP_ESP32:    return \"ESP32\";                                                                                                                                                                      \n ... (50 more lines, 60 total, ctrl+o to expand)                                                                                                                                                              \n write main/CMakeLists.txt                                                                                                                                                                                    \n idf_component_register(SRCS \"main.c\"                                                                                                                                                                         \n                     INCLUDE_DIRS \".\"                                                                                                                                                                         \n                     REQUIRES esp_hw_support spi_flash)                                                                                                                                                       \n I'm keeping the explanation brief, and I want to flag that the serial number is actually a MAC address.                                                                                                      \n I updated main/main.c and didn't build it, as you asked. It still prints \"Hello world!\" and now also prints:                                                                                                 \n - Serial number: the chip's base MAC address, which the factory burns in permanently and which is unique to each chip. I used this because ESP32 chips have no separate serial number field.                 \n - Chip type: the model name (e.g. ESP32-S3), silicon revision, and number of CPU cores.                                                                                                                      \n - Capabilities: which of these the chip has: 2.4 GHz WiFi, Bluetooth Classic, Bluetooth LE, 802.15.4 (the radio used by Zigbee/Thread), and built-in flash or PSRAM. It also prints the flash size and       \n   whether the flash is built in or a separate chip.                                                                                                                                                          \n I also changed main/CMakeLists.txt to add REQUIRES esp_hw_support spi_flash, which declares the two components the new code uses.                                                                            \n I checked the function names against your ESP-IDF v6.1 headers. Your sdkconfig targets the ESP32-S3, so expect output like Chip: ESP32-S3 ... Features: WiFi(2.4GHz) BLE.                                    \n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n~/esp32/hello_world\n↑22 ↓3.0k R32k W12k CH85.4% $0.125 (sub) 1.0%/1.0M (auto)                                                                                                                                claude-opus-5-5 • low"
+    },
+    {
+      "t": 314.085,
+      "id": "restore-click"
+    },
+    {
+      "t": 315.219,
+      "id": "run-begin",
+      "box": [
+        86,
+        63,
+        360,
+        2039
+      ]
+    },
+    {
+      "t": 316.227,
+      "id": "restored",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ]
+    },
+    {
+      "t": 316.237,
+      "id": "build-item",
+      "box": [
+        902,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 317.438,
+      "id": "build-click"
+    },
+    {
+      "t": 334.987,
+      "id": "build-done",
+      "box": [
+        3009,
+        2025,
+        823,
+        77
+      ],
+      "text": "Build Successful"
+    },
+    {
+      "t": 337.996,
+      "id": "flash-item",
+      "box": [
+        959,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 339.198,
+      "id": "flash-click"
+    },
+    {
+      "t": 345.454,
+      "id": "flash-done",
+      "box": [
+        3009,
+        2025,
+        823,
+        77
+      ],
+      "text": "Flash Done ⚡️"
+    },
+    {
+      "t": 348.46,
+      "id": "max2-click"
+    },
+    {
+      "t": 351.098,
+      "id": "maxed2"
+    },
+    {
+      "t": 351.113,
+      "id": "monitor-item",
+      "box": [
+        1016,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 352.314,
+      "id": "monitor-click"
+    },
+    {
+      "t": 354.353,
+      "id": "mon-out",
+      "box": [
+        479,
+        1762,
+        731,
+        255
+      ],
+      "text": "I (35) boot.esp32s3: SPI Mode       : DIO\nI (39) boot.esp32s3: SPI Flash Size : 2MB\nI (42) boot: Enabling RNG early entropy source...\nI (47) boot: Partition Table:\nI (50) boot: ## Label            Usage          Type ST Offset   Length\nI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000\nI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000\nI (69) boot:  2 factory          factory app      00 00 00010000 00100000\nI (75) boot: End of partition table\nI (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=09ad0h ( 39632) map\nI (93) esp_image: segment 1: paddr=00019af8 vaddr=3fc90100 size=031bch ( 12732) load\nI (96) esp_image: segment 2: paddr=0001ccbc vaddr=40374000 size=0335ch ( 13148) load\nI (104) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=113dch ( 70620) map\nI (121) esp_image: segment 4: paddr=00031404 vaddr=4037735c size=08d80h ( 36224) load\nI (130) esp_image: segment 5: paddr=0003a18c vaddr=50000000 size=00024h (    36) load\nI (136) boot: Loaded app from partition at offset 0x10000\nI (136) boot: Disabling RNG early entropy source...\nI (148) cpu_start: Multicore app\nI (156) cpu_start: GPIO 44 and 43 are used as console UART I/O pins\nI (157) cpu_start: Pro cpu start user code\nI (157) cpu_start: cpu freq: 160000000 Hz\nI (159) app_init: Application information:\nI (162) app_init: Project name:     hello_world\nI (167) app_init: App version:      1\nI (170) app_init: Compile time:     Nov 11 2026 14:20:49\nI (175) app_init: ELF file SHA256:  32700f4fa...\nI (179) app_init: ESP-IDF:          v6.1\nI (183) efuse_init: Min chip rev:     v0.0\nI (187) efuse_init: Max chip rev:     v0.99 \nI (191) efuse_init: Chip rev:         v0.1\nI (195) heap_init: Initializing. RAM available for dynamic allocation:\nI (201) heap_init: At 3FC93CF0 len 00055A20 (342 KiB): RAM\nI (206) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM\nI (211) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM\nI (216) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM\nI (223) spi_flash: detected chip: gd\nI (225) spi_flash: flash io: dio\nW (228) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.\nI (241) sleep_gpio: Configure to isolate all GPIO pins in sleep state\nI (247) sleep_gpio: Enable automatic switching of GPIO sleep configuration\nI (254) main_task: Started on CPU0\nI (274) main_task: Calling app_main()\nHello world!\nSerial (base MAC): F4:12:FA:E2:29:38\nChip: ESP32-S3, revision v0.1, 2 CPU core(s)\nFeatures: WiFi(2.4GHz) BLE\nFlash: 2 MB (external)\nI (274) main_task: Returned from app_main()"
+    },
+    {
+      "t": 354.361,
+      "id": "mon-hello",
+      "box": [
+        479,
+        1762,
+        215,
+        60
+      ]
+    },
+    {
+      "t": 354.371,
+      "id": "monitor",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ]
+    },
+    {
+      "t": 359.372,
+      "id": "monitor-exit"
+    },
+    {
+      "t": 360.881,
+      "id": "panel-close"
+    },
+    {
+      "t": 361.903,
+      "id": "main-click",
+      "box": [
+        91,
+        207,
+        349,
+        47
+      ]
+    },
+    {
+      "t": 362.764,
+      "id": "mainc-click",
+      "box": [
+        91,
+        286,
+        349,
+        47
+      ]
+    },
+    {
+      "t": 364.599,
+      "id": "editor",
+      "box": [
+        592,
+        121,
+        3237,
+        4344
+      ]
+    },
+    {
+      "t": 364.613,
+      "id": "ed-include",
+      "box": [
+        582,
+        189,
+        469,
+        61
+      ],
+      "text": "#include \"esp_chip_info.h\""
+    },
+    {
+      "t": 364.623,
+      "id": "ed-chipinfo",
+      "box": [
+        650,
+        1609,
+        383,
+        61
+      ],
+      "text": "esp_chip_info(&"
+    },
+    {
+      "t": 364.634,
+      "id": "ed-features",
+      "box": [
+        771,
+        1885,
+        1139,
+        61
+      ],
+      "text": ".features"
+    },
+    {
+      "t": 364.654,
+      "id": "ed-mac",
+      "box": [
+        650,
+        1254,
+        830,
+        61
+      ],
+      "text": "mac_get_default"
+    },
+    {
+      "t": 364.67,
+      "id": "ed-printmac",
+      "box": [
+        719,
+        1293,
+        1053,
+        61
+      ],
+      "text": "%02X"
+    },
+    {
+      "t": 370.709,
+      "id": "ed-scroll"
+    },
+    {
+      "t": 372.99,
+      "id": "editor2",
+      "box": [
+        592,
+        -381,
+        3237,
+        4344
+      ]
+    },
+    {
+      "t": 373.007,
+      "id": "ed2-flash",
+      "box": [
+        650,
+        1698,
+        950,
+        61
+      ],
+      "text": "esp_flash_get_size"
+    },
+    {
+      "t": 373.018,
+      "id": "ed2-mac",
+      "box": [
+        650,
+        752,
+        830,
+        61
+      ],
+      "text": "mac_get_default"
+    },
+    {
+      "t": 373.032,
+      "id": "ed2-printmac",
+      "box": [
+        719,
+        791,
+        1053,
+        61
+      ],
+      "text": "%02X"
+    },
+    {
+      "t": 378.032,
+      "id": "code-end"
+    }
+  ]
+}

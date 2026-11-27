@@ -10,6 +10,8 @@
   xwin.py :99 nudge  "<title part>"   → resize by 2 px and back: forces a full
                                          repaint (Electron leaves regions exposed
                                          by another window unpainted otherwise)
+  xwin.py :99 warp   X Y              → move the pointer (e.g. off a window after a
+                                         person clicked through VNC)
 
 Xvfb has no window manager, so nothing honours maximize/fullscreen/raise
 requests from apps; we configure the windows ourselves. When several windows
@@ -62,6 +64,9 @@ def find(part):
 cmd = sys.argv[2]
 if cmd == 'list':
     print(json.dumps([i for _, i in windows()]))
+elif cmd == 'warp':
+    screen.root.warp_pointer(int(sys.argv[3]), int(sys.argv[4]))
+    d.sync()
 else:
     win, info = find(sys.argv[3])
     if cmd == 'fill':

@@ -3,7 +3,7 @@
 // with a debugging port and driven from the host over CDP, like VS Code. It
 // shares the Xvfb screen with VS Code, so ffmpeg records both in one take.
 import { execFileSync, spawn } from 'node:child_process';
-import { readdirSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, type Browser, type Locator, type Page } from 'playwright-core';
 import type { Box } from './recorder.ts';
@@ -33,12 +33,25 @@ export async function startBrowser(opts: {
   /** Screen size in px; the window fills it at 2× scale. */
   size: [number, number];
   profile: string;
+  /** Keep the profile from the last run (e.g. a site you're signed in to) instead of starting empty. */
+  keepProfile?: boolean;
   port?: number;
 }): Promise<Web> {
   const port = opts.port ?? 9335;
   const scale = 2;
-  rmSync(opts.profile, { recursive: true, force: true });
+  if (!opts.keepProfile) rmSync(opts.profile, { recursive: true, force: true });
+  // A kept profile from a browser that was killed (a failed take) shows "Restore pages? Chromium
+  // didn't shut down correctly" on every page: mark the last exit clean (and hide the bubble).
+  if (opts.keepProfile) {
+    const pref = join(opts.profile, 'Default', 'Preferences');
+    try {
+      const p = JSON.parse(readFileSync(pref, 'utf8'));
+      p.profile = { ...p.profile, exit_type: 'Normal', exited_cleanly: true };
+      writeFileSync(pref, JSON.stringify(p));
+    } catch {}
+  }
   const args = [
+    '--hide-crash-restore-bubble',
     '--ozone-platform=x11',
     '--disable-infobars', // no "Chrome for Testing" banner
     `--remote-debugging-port=${port}`,

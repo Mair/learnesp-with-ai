@@ -78,6 +78,17 @@ export type StageOptions = {
   /** /usr/bin programs to hide from PATH (e.g. ['eim']). */
   hideBins?: string[];
   /**
+   * Programs replaced on the sandbox PATH by a script (name → script path), e.g.
+   * `{ 'xdg-open': 'capture/lib/xdg-open-log.sh' }` so a URL an app opens lands in
+   * the take's own browser instead of the real desktop. Needs a sandboxed home.
+   */
+  fakeBins?: Record<string, string>;
+  /**
+   * With `home`: open this folder of the home as it is (e.g. 'esp32/hello_world'),
+   * no copy; `workspace` is then ignored.
+   */
+  openInHome?: string;
+  /**
    * Serial ports the take may show (e.g. ['/dev/ttyACM2']); every other /dev/ttyACM*,
    * ttyUSB*, ttyS* is left out of `udevadm info -e`, which the extension's port picker
    * reads (lib/udevadm-filter.py stands in for udevadm on PATH). Needs a sandboxed home.
@@ -133,10 +144,16 @@ c.commit()`, db, JSON.stringify(rows)]);
   // A workspace path that doesn't exist opens as a new, empty folder.
   const wsName = basename(resolve(opts.workspace));
   const inHome = !!(opts.home && opts.workspaceInHome);
-  const workspace = inHome ? join(resolve(opts.home!), wsName) : join(run, 'workspace', wsName);
-  if (inHome) rmSync(workspace, { recursive: true, force: true });
-  if (existsSync(resolve(opts.workspace))) cpSync(resolve(opts.workspace), workspace, { recursive: true });
-  else mkdirSync(workspace, { recursive: true });
+  const workspace = opts.home && opts.openInHome
+    ? join(resolve(opts.home), opts.openInHome)
+    : inHome ? join(resolve(opts.home!), wsName) : join(run, 'workspace', wsName);
+  if (opts.home && opts.openInHome) {
+    if (!existsSync(workspace)) throw new Error(`no folder ${workspace}`);
+  } else {
+    if (inHome) rmSync(workspace, { recursive: true, force: true });
+    if (existsSync(resolve(opts.workspace))) cpSync(resolve(opts.workspace), workspace, { recursive: true });
+    else mkdirSync(workspace, { recursive: true });
+  }
   for (const e of opts.extensions ?? EXTENSIONS) {
     const src = join(homedir(), '.vscode/extensions', e);
     if (!existsSync(src)) throw new Error(`missing extension ${src}`);
@@ -152,8 +169,10 @@ c.commit()`, db, JSON.stringify(rows)]);
   delete env.WAYLAND_DISPLAY;
   delete env.VSCODE_IPC_HOOK_CLI; // don't hand the folder to the user's running VS Code
   delete env.ELECTRON_RUN_AS_NODE;
-  const hide = [...(opts.hideBins ?? []), ...(opts.serialPorts ? ['udevadm'] : [])];
+  const fakes = Object.entries(opts.fakeBins ?? {});
+  const hide = [...(opts.hideBins ?? []), ...(opts.serialPorts ? ['udevadm'] : []), ...fakes.map(([n]) => n)];
   if (hide.length) env.PATH = pathWithout(join(run, 'bin'), hide, env.PATH ?? '');
+  for (const [name, script] of fakes) symlinkSync(resolve(script), join(run, 'bin', name));
   if (opts.serialPorts) {
     symlinkSync(join(root, 'lib/udevadm-filter.py'), join(run, 'bin', 'udevadm'));
     env.TAKE_SERIAL_PORTS = opts.serialPorts.join(' ');
@@ -171,7 +190,7 @@ c.commit()`, db, JSON.stringify(rows)]);
     '--no-sandbox',
     '--new-window',
     ...(opts.args ?? []),
-    inHome ? join(LEARNER_HOME, wsName) : workspace,
+    opts.home && opts.openInHome ? join(LEARNER_HOME, opts.openInHome) : inHome ? join(LEARNER_HOME, wsName) : workspace,
   ];
   let cmd = CODE;
   let args = codeArgs;

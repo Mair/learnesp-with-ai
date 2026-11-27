@@ -18,3 +18,12 @@ voices/*/*.wav
 
 # prototype VO tracks: rebuilt by scripts/proto-vo.ts
 public/proto-visual/vo-*.wav
+
+# install-pi take: browser profile logged into claude.ai, dry-run home (credentials: never commit)
+capture/.browser-claude/
+capture/.pitest/
+capture/.devhome-pi/
+capture/.devhome-pi-code/
+capture/.devhome-pi-run/
+# install-pi part takes (joined into take.mp4): rebuilt by the takes
+public/install-pi/take-*.mp4

@@ -1,0 +1,132 @@
+{
+  "fps": 30,
+  "size": [
+    3840,
+    2160
+  ],
+  "duration": 153.113,
+  "prompt": "Update main.c so it also prints the chip's unique serial number, the type of chip it is, and its capabilities. Don't build it, I'll build and flash it myself.",
+  "board": "/dev/ttyACM0",
+  "mainc": "#include <stdio.h>\n#include <inttypes.h>\n#include \"esp_chip_info.h\"\n#include \"esp_mac.h\"\n#include \"esp_flash.h\"\n\nstatic const char *chip_model_name(esp_chip_model_t model)\n{\n    switch (model) {\n    case CHIP_ESP32:    return \"ESP32\";\n    case CHIP_ESP32S2:  return \"ESP32-S2\";\n    case CHIP_ESP32S3:  return \"ESP32-S3\";\n    case CHIP_ESP32C3:  return \"ESP32-C3\";\n    case CHIP_ESP32C2:  return \"ESP32-C2\";\n    case CHIP_ESP32C6:  return \"ESP32-C6\";\n    case CHIP_ESP32H2:  return \"ESP32-H2\";\n    case CHIP_ESP32P4:  return \"ESP32-P4\";\n    case CHIP_ESP32C61: return \"ESP32-C61\";\n    case CHIP_ESP32C5:  return \"ESP32-C5\";\n    default:            return \"Unknown\";\n    }\n}\n\nvoid app_main(void)\n{\n    printf(\"Hello world!\\n\");\n\n    /* Unique serial number: factory-burned base MAC address in eFuse */\n    uint8_t mac[6];\n    if (esp_efuse_mac_get_default(mac) == ESP_OK) {\n        printf(\"Serial (base MAC): %02X:%02X:%02X:%02X:%02X:%02X\\n\",\n               mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);\n    } else {\n        printf(\"Serial (base MAC): unavailable\\n\");\n    }\n\n    /* Chip type */\n    esp_chip_info_t info;\n    esp_chip_info(&info);\n    printf(\"Chip: %s, revision v%d.%d, %d CPU core(s)\\n\",\n           chip_model_name(info.model),\n           info.revision / 100, info.revision % 100, info.cores);\n\n    /* Capabilities */\n    printf(\"Features:%s%s%s%s%s%s\\n\",\n           (info.features & CHIP_FEATURE_WIFI_BGN)   ? \" WiFi(2.4GHz)\" : \"\",\n           (info.features & CHIP_FEATURE_BT)         ? \" BT-Classic\"   : \"\",\n           (info.features & CHIP_FEATURE_BLE)        ? \" BLE\"          : \"\",\n           (info.features & CHIP_FEATURE_IEEE802154) ? \" 802.15.4\"     : \"\",\n           (info.features & CHIP_FEATURE_EMB_FLASH)  ? \" Embedded-Flash\" : \"\",\n           (info.features & CHIP_FEATURE_EMB_PSRAM)  ? \" Embedded-PSRAM\" : \"\");\n\n    uint32_t flash_size;\n    if (esp_flash_get_size(NULL, &flash_size) == ESP_OK) {\n        printf(\"Flash: %\" PRIu32 \" MB %s\\n\", flash_size / (1024 * 1024),\n               (info.features & CHIP_FEATURE_EMB_FLASH) ? \"(embedded)\" : \"(external)\");\n    } else {\n        printf(\"Flash: size unavailable\\n\");\n    }\n}\n",
+  "events": [
+    {
+      "t": 1.062,
+      "id": "code-begin",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ],
+      "text": " ▀▀█  v1.6.1                                                                                                                                                                                                  \n █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more                                                                                                                         \n Press ctrl+o to show full startup help and loaded resources.                                                                                                                                                 \n Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.                                                                                                                        \n[Extensions]                                                                                                                                                                                                  \n  @gotgenes/pi-anthropic-auth:src                                                                                                                                                                             \n What does this project do? Answer in one sentence.                                                                                                                                                           \n $ ls -R | head -30; cat main/*.c 2>/dev/null | head -60 (timeout 10s)                                                                                                                                        \n ... (31 earlier lines, ctrl+o to expand)                                                                                                                                                                     \n void app_main(void)                                                                                                                                                                                          \n {                                                                                                                                                                                                            \n     printf(\"Hello world!\\n\");                                                                                                                                                                                \n }                                                                                                                                                                                                            \n Took 0.0s                                                                                                                                                                                                    \n It's a minimal ESP-IDF app for the ESP32: app_main in main/ prints \"Hello world!\" to the serial console once and then does nothing else.                                                                     \n Warning: Anthropic subscription auth is active. Third-party harness usage draws from extra usage and is billed per token, not your Claude plan limits. Manage extra usage at                                 \n https://claude.ai/settings/usage. Disable this warning in /settings.                                                                                                                                         \n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n~/esp32/hello_world\n↑6 ↓153 R1.9k W2.2k CH84.2% $0.015 (sub) 0.2%/1.0M (auto)                                                                                                                                claude-opus-5-5 • low"
+    },
+    {
+      "t": 3.062,
+      "id": "code-typing"
+    },
+    {
+      "t": 15.519,
+      "id": "code-typed",
+      "box": [
+        479,
+        1879,
+        2569,
+        60
+      ]
+    },
+    {
+      "t": 16.72,
+      "id": "code-enter"
+    },
+    {
+      "t": 52.949,
+      "id": "code-done",
+      "box": [
+        453,
+        63,
+        3379,
+        2039
+      ],
+      "text": "  * @brief Fill an esp_chip_info_t structure with information about the chip                                                                                                                                  \n  * @param[out] out_info structure to be filled                                                                                                                                                               \n  */                                                                                                                                                                                                          \n Took 0.0s                                                                                                                                                                                                    \n write main/main.c                                                                                                                                                                                            \n #include <stdio.h>                                                                                                                                                                                           \n #include <inttypes.h>                                                                                                                                                                                        \n #include \"esp_chip_info.h\"                                                                                                                                                                                   \n #include \"esp_mac.h\"                                                                                                                                                                                         \n #include \"esp_flash.h\"                                                                                                                                                                                       \n static const char *chip_model_name(esp_chip_model_t model)                                                                                                                                                   \n {                                                                                                                                                                                                            \n     switch (model) {                                                                                                                                                                                         \n     case CHIP_ESP32:    return \"ESP32\";                                                                                                                                                                      \n ... (50 more lines, 60 total, ctrl+o to expand)                                                                                                                                                              \n write main/CMakeLists.txt                                                                                                                                                                                    \n idf_component_register(SRCS \"main.c\"                                                                                                                                                                         \n                     INCLUDE_DIRS \".\"                                                                                                                                                                         \n                     REQUIRES esp_hw_support spi_flash)                                                                                                                                                       \n I'm keeping the explanation brief, and I want to flag that the serial number is actually a MAC address.                                                                                                      \n I updated main/main.c and didn't build it, as you asked. It still prints \"Hello world!\" and now also prints:                                                                                                 \n - Serial number: the chip's base MAC address, which the factory burns in permanently and which is unique to each chip. I used this because ESP32 chips have no separate serial number field.                 \n - Chip type: the model name (e.g. ESP32-S3), silicon revision, and number of CPU cores.                                                                                                                      \n - Capabilities: which of these the chip has: 2.4 GHz WiFi, Bluetooth Classic, Bluetooth LE, 802.15.4 (the radio used by Zigbee/Thread), and built-in flash or PSRAM. It also prints the flash size and       \n   whether the flash is built in or a separate chip.                                                                                                                                                          \n I also changed main/CMakeLists.txt to add REQUIRES esp_hw_support spi_flash, which declares the two components the new code uses.                                                                            \n I checked the function names against your ESP-IDF v6.1 headers. Your sdkconfig targets the ESP32-S3, so expect output like Chip: ESP32-S3 ... Features: WiFi(2.4GHz) BLE.                                    \n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n~/esp32/hello_world\n↑22 ↓3.0k R32k W12k CH85.4% $0.125 (sub) 1.0%/1.0M (auto)                                                                                                                                claude-opus-5-5 • low"
+    },
+    {
+      "t": 55.952,
+      "id": "restore-click"
+    },
+    {
+      "t": 58.612,
+      "id": "restored",
+      "box": [
+        453,
+        1817,
+        3378,
+        285
+      ]
+    },
+    {
+      "t": 58.62,
+      "id": "build-item",
+      "box": [
+        902,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 59.82,
+      "id": "build-click"
+    },
+    {
+      "t": 78.368,
+      "id": "build-done",
+      "box": [
+        3009,
+        2025,
+        823,
+        77
+      ],
+      "text": "Build Successful"
+    },
+    {
+      "t": 110.381,
+      "id": "flash-item",
+      "box": [
+        959,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 111.581,
+      "id": "flash-click"
+    },
+    {
+      "t": 117.865,
+      "id": "flash-done",
+      "box": [
+        3009,
+        2025,
+        823,
+        77
+      ],
+      "text": "Flash Done ⚡️"
+    },
+    {
+      "t": 149.88,
+      "id": "monitor-item",
+      "box": [
+        1016,
+        2102,
+        79,
+        65
+      ]
+    },
+    {
+      "t": 151.08,
+      "id": "monitor-click"
+    }
+  ],
+  "failed": "no rows Hello world! … /Returned from app_main/"
+}

@@ -128,8 +128,11 @@ approved, new look, your voice). Update it whenever a video's status changes.
 0. intro
 1. `install-esp-idf`: VS Code, the ESP-IDF extension, ESP-IDF (via EIM)
 2. `first-project`: create an empty project that prints Hello World (recorded on an ESP32-S3; the VO says to choose the chip on your own board)
-3. working with an AI agent
-4. chips and boards
+3. `ai-agents`: working with an AI agent, the theory (what an agent does, the model behind it,
+   Anthropic's models, other options, which agent: the model companies' own vs Pi)
+4. `install-pi`: installing Pi (pi.dev, install, the package catalog, the Claude extension, sign
+   in, a first question, dictation, Pi changing the code on a real board)
+5. chips and boards
 
 **1. Basic GPIO**
 0. `basic-gpio-intro`: what GPIO is, what this module builds

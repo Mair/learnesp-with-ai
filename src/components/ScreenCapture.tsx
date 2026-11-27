@@ -18,6 +18,8 @@ export type Rect = { x: number; y: number; w: number }; // h = w * 9/16
 /** Camera keyframe: from `at` the camera moves to frame `box` (null = whole screen). */
 export type Shot = { at: number; box: Box | null; pad?: number; maxZoom?: number; move?: number };
 export type Spot = { from: number; to: number; box: Box };
+/** A patch of the screen hidden (blurred over) while `from ≤ t < to`, e.g. a personal email. */
+export type Mask = { from: number; to: number; box: Box };
 export type Callout = { from: number; to: number; box: Box; text: string; side?: 'above' | 'below' | 'right' | 'left' };
 /** A command or note to read/copy, centered over the dimmed screen. */
 export type Card = { from: number; to: number; title: string; lines: string[]; mono?: boolean; note?: string };
@@ -82,9 +84,10 @@ export const ScreenCapture: React.FC<{
   callouts?: Callout[];
   cards?: Card[];
   chapters?: Chapter[];
+  masks?: Mask[];
   /** Output seconds → take seconds (holds, speed-ups, cuts). Default: 1:1. */
   remap?: (t: number) => number;
-}> = ({ src, size, shots, spots = [], callouts = [], cards = [], chapters = [], remap }) => {
+}> = ({ src, size, shots, spots = [], callouts = [], cards = [], chapters = [], masks = [], remap }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -122,6 +125,23 @@ export const ScreenCapture: React.FC<{
             <OffthreadVideo src={staticFile(src)} trimBefore={takeFrame} muted style={{ width: size[0], height: size[1] }} />
           </Freeze>
         </div>
+        {masks.map((m, i) =>
+          t >= m.from && t < m.to ? (
+            <div
+              key={`mask${i}`}
+              style={{
+                position: 'absolute',
+                left: m.box[0],
+                top: m.box[1],
+                width: m.box[2],
+                height: m.box[3],
+                borderRadius: 12,
+                backdropFilter: 'blur(26px)',
+                background: 'rgba(235,235,235,0.55)',
+              }}
+            />
+          ) : null,
+        )}
         {spots.map((sp, i) => {
           const o = fade(t, sp.from, sp.to);
           if (o <= 0) return null;

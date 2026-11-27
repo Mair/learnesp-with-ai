@@ -24,6 +24,8 @@ import { AdvancedGPIOIntro, ADVANCED_INTRO_FRAMES } from './scenes/AdvancedGPIOI
 import { VSCodeSpike, SPIKE_FRAMES } from './scenes/vscode-spike/VSCodeSpike';
 import { InstallESPIDF, INSTALL_FRAMES } from './scenes/install-esp-idf/InstallESPIDF';
 import { FirstProject, FIRST_FRAMES } from './scenes/first-project/FirstProject';
+import { AIAgents, AI_AGENTS_FRAMES } from './scenes/ai-agents/AIAgents';
+import { InstallPi, INSTALL_PI_FRAMES } from './scenes/install-pi/InstallPi';
 
 const W = 1920;
 const H = 1080;
@@ -328,6 +330,33 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={FIRST_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Setup: AI agents, the theory (models, Anthropic's line-up, which agent) */}
+    <Composition
+      id="AIAgents"
+      component={() => (
+        // `screen`: the backdrop stays behind the graphics (its scrim would dim them otherwise)
+        <Stage screen>
+          <AIAgents />
+        </Stage>
+      )}
+      durationInFrames={AI_AGENTS_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Setup: installing the Pi agent (recorded takes, capture/takes/install-pi.ts + install-pi-code.ts) */}
+    <Composition
+      id="InstallPi"
+      component={() => (
+        <Stage screen>
+          <InstallPi />
+        </Stage>
+      )}
+      durationInFrames={INSTALL_PI_FRAMES}
       fps={FPS}
       width={W}
       height={H}
