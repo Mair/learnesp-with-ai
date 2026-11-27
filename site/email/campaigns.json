@@ -1,0 +1,21 @@
+{
+  "template": {
+    "name": "Learn ESP32 with AI",
+    "file": "listmonk-template.html"
+  },
+  "campaigns": {
+    "survey": {
+      "file": "campaign-survey.html",
+      "name": "Survey launch: Learn ESP32 with AI",
+      "subject": "A new course: Learn ESP32 with AI",
+      "lists": [
+        4
+      ],
+      "tags": [
+        "learn-esp32-with-ai",
+        "survey"
+      ],
+      "altbody": "PROGRAM THE ESP32 WITH AI\n\nI made learnesp32.com (https://learnesp32.com), and now I'm building a new course: Learn ESP32 with AI.\n\nIt's for hobbyists and professionals alike. You'll use AI to program the ESP32, and learn to check the code it writes.\n\n01 · WATCH THE TRAILER (2 minutes, captions on)\nhttps://survey.learnesp32.com/\n\n02 · HAVE YOUR SAY: WHAT SHOULD IT COVER?\nYour answers decide what comes first. It takes 2 minutes, no sign-up.\nhttps://survey.learnesp32.com/#survey\n\nThanks for helping shape it,\nMair\n\nP.S. Know someone who'd want this? Forward this email, or send them survey.learnesp32.com.\n\nUnsubscribe: {{ UnsubscribeURL }}"
+    }
+  }
+}

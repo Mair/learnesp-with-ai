@@ -4,13 +4,16 @@ One program, [PocketBase](https://pocketbase.io), serves the pages and stores th
 
 | Path | What |
 |---|---|
-| `pb_public/index.html` | the homepage (`css/home.css`, `js/home.js`, on top of the house style `css/house.css`) |
-| `pb_public/survey/` | the course survey (prototype A is `survey/index.html`; B, C and the gallery `prototypes.html` are kept) |
-| `pb_public/assets/` | trailer copies (`video/`), stills, clips and drawings from the videos |
+| `pb_public/index.html` | the site: one page (hero and trailer, why, how, about, then the survey: about you, topics, anything missing, how you learn, over to you, send). On top of the house style `css/house.css`: `css/home.css` + `js/home.js` for the page, `css/survey.css` + `js/survey-form.js` for the survey, `js/survey.js` for the survey's data and sending |
+| `survey-prototypes/` | the old survey prototypes B and C and their gallery, not served (they expect the old `/survey/` layout) |
+| `pb_public/assets/` | the trailer and its poster (`video/`), stills, clips and drawings from the videos |
 | `pb_migrations/` | the database tables, in code: `subscribers` (the waitlist) and `survey_responses` |
 | `pb_hooks/forms.pb.js` | honeypot, email clean-up, quiet duplicates for the public forms |
-| `tools/shoot.mjs` | Playwright screenshots of the survey pages |
+| `pb_hooks/redirects.pb.js` | the old survey addresses (`/survey/…`) go to `/#survey` |
+| `pb_hooks/cache.pb.js` | pages, CSS and JS sent with `Cache-Control: no-cache`, so a deploy shows at once (bump the `?v=` on the CSS/JS links too) |
+| `tools/shoot.mjs` | Playwright screenshots of the old survey pages (expects the old layout) |
 | `SURVEY.md` | notes on the survey prototypes |
+| `email/` | Listmonk campaign template and campaigns in the house style (`email/README.md`); their images are in `pb_public/assets/email/` |
 | `setup.sh` | downloads PocketBase (not in git) |
 
 ## Run it
@@ -31,7 +34,7 @@ one. Read them in the dashboard (`/_/` → Collections), where each table export
 
 | Table | Fields |
 |---|---|
-| `subscribers` | `email` (unique, lower-cased), `source` (`home`, …), `created` |
+| `subscribers` | `email` (unique, lower-cased), `source` (`survey`: the survey's "Email me when the course opens" tick; `home`: the old homepage form), `created` |
 | `survey_responses` | `answers` (the whole answer object), `variant`, `email` (optional), `created` |
 
 Spam: a hidden `website` field (honeypot), a rate limit of 5 sign-ups / survey answers per minute
@@ -45,10 +48,18 @@ sign-up, new or repeat, so it never reveals who's on the list.
 - behind a proxy, set the trusted proxy headers so rate limits see real visitor IPs
 - back up `pb_data/` (the dashboard has scheduled backups)
 
-## After a new trailer render
+## The trailer
+
+The player shows `assets/video/course-trailer.jpg` and our play button; the
+click swaps in the browser's own player with `assets/video/course-trailer.mp4` (`trailer()` in
+`survey/js/survey.js`). That file is a 1080p copy of the 4K render. The trailer is also on YouTube
+(<https://youtu.be/XrOtaiz0EoQ>) for the channel and for sharing; the site doesn't embed it, because
+YouTube's player adds its own captions, a "More videos" button and the video's title.
+
+After a new trailer render (`--scale=2` for 4K):
 
 ```bash
-ffmpeg -i ../out/promo/course-trailer.mp4 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p \
-  -c:a aac -b:a 128k -movflags +faststart pb_public/assets/video/course-trailer.mp4
+ffmpeg -i ../out/promo/course-trailer-4k.mp4 -vf "scale=1920:1080:flags=lanczos" \
+  -c:v libx264 -preset slow -tune animation -crf 18 -pix_fmt yuv420p \
+  -c:a aac -b:a 160k -movflags +faststart pb_public/assets/video/course-trailer.mp4
 ```
-(same for `course-trailer-short`).

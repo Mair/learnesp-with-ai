@@ -286,7 +286,8 @@ export const PLAN = {
 
 // ── 7. come build ──────────────────────────────────────────────────────────
 
-export const CTA = { line: at('c1'), title: at('c1') + 0.2, name: at('c1') + 1.2 };
+/** `link`: when the survey address shows under the name (never in the full trailer); `url`: the address */
+export const CTA = { line: at('c1'), title: at('c1') + 0.2, name: at('c1') + 1.2, link: 1e6, url: '' };
 
 // ── sound (scripts/intro-audio.ts) ─────────────────────────────────────────
 

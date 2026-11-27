@@ -7,11 +7,12 @@
 <meta name="description" content="Build ESP32 projects with an AI agent, and learn enough about the ESP32 to check what it builds. A new course by Mair Swartz, creator of Learn ESP32.">
 <meta property="og:title" content="Learn ESP32 with AI">
 <meta property="og:description" content="Build ESP32 projects with an AI agent, and learn enough to check what it builds. A new course by Mair Swartz.">
-<meta property="og:image" content="/assets/video/course-trailer-short.jpg">
+<meta property="og:image" content="/assets/video/course-trailer.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/css/house.css">
-<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/house.css?v=5">
+<link rel="stylesheet" href="/css/home.css?v=5">
+<link rel="stylesheet" href="/css/survey.css?v=5">
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
@@ -20,9 +21,8 @@
   <nav aria-label="Sections">
     <a href="#why">Why</a>
     <a href="#how">How</a>
-    <a href="#plan">The plan</a>
     <a href="#about">About</a>
-    <a class="btn primary" href="#join">Join the waitlist</a>
+    <a class="btn primary" href="#survey">Take the survey</a>
   </nav>
 </header>
 
@@ -36,7 +36,7 @@
       <h1 class="rise d2">Learn ESP32 <span class="grad">with AI</span></h1>
       <p class="lede rise d3">Build real ESP32 projects with an <em>AI agent</em>, a program that writes code from what you ask in plain words. And learn enough about the ESP32 to tell it what you’re aiming for, and check what it builds.</p>
       <div class="cta rise d4">
-        <a class="btn primary" href="#join">Join the waitlist <span aria-hidden="true">→</span></a>
+        <a class="btn primary" href="#survey">Take the 2-minute survey <span aria-hidden="true">↓</span></a>
         <button class="btn" type="button" id="watch"><span aria-hidden="true">▶</span> Watch the trailer</button>
       </div>
       <div class="facts rise d5" aria-label="At a glance">
@@ -45,11 +45,10 @@
     </div>
     <div class="rise d3">
       <div class="player" id="player" style="--px: 62%; --py: 55%">
-        <video id="trailer" src="/assets/video/course-trailer-short.mp4" poster="/assets/video/course-trailer-short.jpg" preload="metadata" playsinline aria-label="Course trailer, 1 minute, captions included"></video>
+        <img class="poster" src="/assets/video/course-trailer.jpg" alt="Course trailer, 2 minutes 23 seconds, captions included">
         <button class="play" type="button" aria-label="Play the trailer"><span aria-hidden="true">▶</span></button>
-        <span class="len" aria-hidden="true">1:00 · captions on</span>
+        <span class="len" aria-hidden="true">2:23 · captions on</span>
       </div>
-      <div class="player-note">Prefer the long version? <a href="/survey/">Watch the full trailer (2:23)</a></div>
     </div>
   </section>
 
@@ -102,22 +101,9 @@
     </div>
   </section>
 
-  <!-- 03 · the plan so far -->
-  <section class="wrap sec reveal" id="plan">
-    <div class="pin"><i>IO3</i>The plan so far</div>
-    <div class="plan-head">
-      <div>
-        <h2>Thirteen modules, from your first LED to battery power</h2>
-        <p class="lede">This is the plan as it stands. It can change, and you can help shape it.</p>
-      </div>
-      <a class="btn" href="/survey/">Take the 2-minute survey <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="mods" id="mods"></div>
-  </section>
-
-  <!-- 04 · about -->
+  <!-- 03 · about -->
   <section class="wrap sec reveal" id="about">
-    <div class="pin"><i>IO4</i>Who’s teaching</div>
+    <div class="pin"><i>IO3</i>Who’s teaching</div>
     <div class="about" style="margin-top: 22px">
       <div class="avatar" aria-hidden="true">MS</div>
       <div>
@@ -129,22 +115,134 @@
     </div>
   </section>
 
-  <!-- 05 · waitlist -->
-  <section class="wrap sec reveal" id="join">
-    <div class="join" id="joinBox">
-      <div class="pin" style="justify-content:center"><i>IO5</i>Be first in</div>
-      <h2>Join the waitlist</h2>
-      <p class="lede">Leave your email and you’ll hear when Learn ESP32 with AI opens.</p>
-      <form id="joinForm" novalidate>
-        <label class="sr-only" for="email">Email address</label>
-        <input class="field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-        <!-- honeypot: hidden from people, filled in by bots; the server drops anything that sets it -->
-        <input class="honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn primary" type="submit">Join</button>
-      </form>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-      <div class="done" role="status"><div class="tick">✓</div><p>You’re on the list.</p></div>
-      <p class="small">Only news about this course. Or <a href="/survey/">tell us what you want to learn</a>.</p>
+  <!-- 04 · the survey -->
+  <section class="wrap sec" id="survey">
+    <div class="pin"><i>IO4</i>Your say</div>
+    <h2>What should the course cover?</h2>
+    <p class="lede">This is the plan as it stands. It can change, and your answers decide what comes first. About 2 minutes, six short steps, no sign-up.</p>
+    <form class="form" id="form" novalidate>
+      <!-- honeypot: hidden from people, filled in by bots; the server drops anything that sets it -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <nav class="rail" aria-label="Sections">
+        <a href="#about-you" data-sec="about-you"><span class="step">01</span>About you</a>
+        <a href="#topics" data-sec="topics"><span class="step">02</span>Topics</a>
+        <a href="#missing" data-sec="missing"><span class="step">03</span>Anything missing</a>
+        <a href="#format" data-sec="format"><span class="step">04</span>How you learn</a>
+        <a href="#your-say" data-sec="your-say"><span class="step">05</span>Over to you</a>
+        <a href="#send" data-sec="send"><span class="step">06</span>Send</a>
+        <div class="total" id="railTotal"><b>0</b> of 6 done</div>
+      </nav>
+
+      <div>
+        <section class="q reveal" id="about-you">
+          <div class="panel pink">
+            <div class="label"><span>01 · About you</span><span class="right">so we pitch it right</span></div>
+            <h2>Who's watching?</h2>
+            <p class="qsub">No wrong answers. This tells us how much to explain.</p>
+
+            <div class="ask">How much embedded programming have you done?</div>
+            <div class="exp" id="exp"></div>
+
+            <div class="ask">Which boards do you have? <small>pick any</small></div>
+            <div class="chips" id="boards"></div>
+
+            <div class="ask">What do you want to build? <small>optional</small></div>
+            <div class="editor">
+              <div class="bar"><i></i><i></i><i></i><span>main/my_idea.c</span><em>C</em></div>
+              <div class="body">
+                <div class="gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5</div>
+                <textarea class="field" name="build" rows="5" placeholder="// a plant waterer that messages my phone when the soil is dry…"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="q reveal" id="topics">
+          <div class="panel">
+            <div class="label"><span>02 · Topics</span><span class="right">the main question</span></div>
+            <h2>What should it cover?</h2>
+            <p class="qsub">Here's the topic list as it stands. Rate each one, then star the <b style="color:var(--amber)">one</b> you want most. Hover a card with a ▶ to see a clip.</p>
+            <div class="legend">
+              <span style="--c: var(--muted)">skip: not for me</span>
+              <span style="--c: var(--cyan)">nice: I'd watch it</span>
+              <span style="--c: var(--amber)">must: I need this</span>
+            </div>
+            <div class="mods" id="mods"></div>
+            <div class="tally" id="tally" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="q reveal" id="missing">
+          <div class="panel magenta">
+            <div class="label"><span>03 · Anything missing?</span><span class="right">optional</span></div>
+            <h2>What's not on the list?</h2>
+            <p class="qsub">Pick any that you'd want, or write your own.</p>
+            <div class="chips" id="extras"></div>
+            <div class="ask">Something else? <small>optional</small></div>
+            <textarea class="field" name="extraText" rows="3" placeholder="e.g. driving a stepper motor, reading a GPS…"></textarea>
+          </div>
+        </section>
+
+        <section class="q reveal" id="format">
+          <div class="panel amber">
+            <div class="label"><span>04 · How you learn</span><span class="right">format</span></div>
+            <h2>How do you like it?</h2>
+            <div class="ask">How long should one video be?</div>
+            <div class="lens" id="lens"></div>
+            <div class="ask">How useful is each kind of video to you? <small>tap the LEDs</small></div>
+            <div class="fmts" id="fmts"></div>
+          </div>
+        </section>
+
+        <section class="q reveal" id="your-say">
+          <div class="panel">
+            <div class="label"><span>05 · Over to you</span><span class="right">optional</span></div>
+            <h2>Anything you'd like to say or ask?</h2>
+            <p class="qsub">A question about the course, something you disagree with, an idea: it comes straight to Mair.</p>
+            <textarea class="field" name="message" id="message" rows="5" placeholder="// ask me anything about the course…"></textarea>
+            <label class="optin"><input type="checkbox" id="wantsReply" name="wantsReply"> I'd like an answer — please write back</label>
+            <p class="hint" id="replyHint">Then we'll need your email in the next step: that's the only way to reach you.</p>
+          </div>
+        </section>
+
+        <section class="q reveal" id="send">
+          <div class="panel green">
+            <div class="label"><span>06 · Send</span><span class="right">last step</span></div>
+            <h2>That's everything.</h2>
+            <p class="qsub" id="emailAsk">Add your email if you're happy for us to ask a follow-up question, or to hear when the course opens. Without it, your answers are anonymous.</p>
+            <div class="row2">
+              <input class="field" type="email" name="email" id="email" placeholder="you@example.com (optional)" autocomplete="email">
+              <input class="field" type="text" name="name" placeholder="first name (optional)" autocomplete="given-name">
+            </div>
+            <label class="optin"><input type="checkbox" id="optin"> Email me when the course opens</label>
+            <div class="send">
+              <button class="btn primary" type="submit">Send my answers <span aria-hidden="true">→</span></button>
+              <small id="sendNote">Your answers go straight to Mair. Nothing else is collected.</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    </form>
+
+    <div class="thanks" role="status" aria-live="polite">
+      <div class="led" aria-hidden="true">
+        <svg viewBox="0 0 120 150">
+          <defs><radialGradient id="g"><stop offset="0" stop-color="#ffb02e" stop-opacity=".7"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs>
+          <circle class="glow" cx="60" cy="52" r="70" fill="url(#g)"/>
+          <rect x="44" y="96" width="5" height="54" fill="#c9a24a"/><rect x="71" y="96" width="5" height="44" fill="#c9a24a"/>
+          <rect x="34" y="88" width="52" height="10" rx="2" class="lens"/>
+          <path d="M38 90 V48 a22 22 0 0 1 44 0 V90 Z" class="lens"/>
+          <path d="M48 52 a12 12 0 0 1 10 -14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="pin-tag">YOUR ANSWERS → <b>ON</b></div>
+      <p class="pre">Thanks for telling us.</p>
+      <h2>That's <span class="grad">a survey.</span></h2>
+      <div class="recap" id="recap"></div>
+      <div class="acts">
+        <button class="btn primary" type="button" id="share">Copy the link for a friend</button>
+      </div>
+      <p class="note" id="shareNote"></p>
     </div>
   </section>
 </main>
@@ -152,11 +250,12 @@
 <footer>
   <div class="wrap">
     <span>Learn ESP32 with AI · © 2026 Mair Swartz</span>
-    <span><a href="https://learnesp32.com" rel="noopener">The original Learn ESP32</a> · <a href="/survey/">Course survey</a></span>
+    <span><a href="https://learnesp32.com" rel="noopener">The original Learn ESP32</a> · <a href="#survey">Course survey</a></span>
   </div>
 </footer>
 
-<script src="/survey/js/survey.js"></script>
-<script src="/js/home.js"></script>
+<script src="/js/survey.js?v=5"></script>
+<script src="/js/survey-form.js?v=5"></script>
+<script src="/js/home.js?v=5"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* The homepage (site/pb_public/index.html). Builds on house.css: same palette, type and colour
    meanings as the videos. The page is wired like a board: a signal trace runs down the left
-   edge, and each section is a pin (IO1…IO5) that lights up as you reach it. */
+   edge, and each section is a pin (IO1…IO4) that lights up as you reach it. */
 
 .wrap { width: min(1220px, 100% - 2 * clamp(18px, 4vw, 56px)); margin-inline: auto; }
 
@@ -44,7 +44,7 @@ section.on .pin i { border-color: var(--amber); color: var(--amber); box-shadow:
 /* the trailer player (same as the survey's) */
 .player { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #07031a;
   border: 1px solid var(--line); box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 70px rgba(157, 78, 221, .22); }
-.player video { width: 100%; height: 100%; object-fit: cover; }
+.player .poster, .player video { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .player .play { position: absolute; inset: 0; border: 0; cursor: pointer; background: linear-gradient(to top, rgba(7, 3, 26, .55), transparent 45%); transition: opacity .3s; }
 /* where the button sits on the poster (per player: --px / --py) */
 .player .play span { position: absolute; left: var(--px, 50%); top: var(--py, 79%); transform: translate(-50%, -50%); width: clamp(48px, 6.5vw, 84px); aspect-ratio: 1; border-radius: 50%;
@@ -54,9 +54,6 @@ section.on .pin i { border-color: var(--amber); color: var(--amber); box-shadow:
 .player .play:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
 .player .len { position: absolute; right: 12px; top: 10px; font: 500 11px var(--mono); letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; background: rgba(7, 3, 26, .7); pointer-events: none; }
 .player.started .play, .player.started .len { opacity: 0; pointer-events: none; }
-.player-note { margin-top: 12px; font: 12px var(--mono); color: var(--muted); text-align: right; }
-.player-note a { color: var(--muted); }
-.player-note a:hover { color: var(--cyan); }
 
 /* ---------- sections ---------- */
 .sec { padding: clamp(70px, 12vh, 140px) 0; scroll-margin-top: 70px; }
@@ -98,23 +95,7 @@ section.on .pin i { border-color: var(--amber); color: var(--amber); box-shadow:
 .code-row span { font: 13px var(--mono); color: var(--ink); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
 .code-row span b { color: var(--cyan); font-weight: 500; }
 
-/* 03 · the plan so far */
-.plan-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: 34px; }
-.plan-head .lede { margin: 0; }
-.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-@media (min-width: 1100px) { .mods { grid-template-columns: repeat(7, 1fr); } .mod span { font-size: 12.5px; } }
-.mod { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: rgba(10, 4, 32, .6); transition: transform .25s var(--ease), border-color .25s; }
-.mod:hover { transform: translateY(-3px); border-color: rgba(0, 229, 255, .4); }
-.mod img { aspect-ratio: 2 / 1; width: 100%; object-fit: cover; object-position: 50% 0; }
-.mod .t { padding: 10px 12px 13px; }
-.mod .n { font: 700 11px var(--mono); color: var(--amber); letter-spacing: .1em; }
-.mod b { display: block; font-size: 16px; margin: 3px 0 4px; line-height: 1.2; }
-.mod span { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
-.mod.you { display: grid; place-items: center; text-align: center; border: 2px dashed rgba(255, 176, 46, .8); background: rgba(255, 176, 46, .05); text-decoration: none; color: var(--ink); min-height: 180px; }
-.mod.you:hover { border-color: var(--amber); box-shadow: 0 0 30px rgba(255, 176, 46, .25); }
-.mod.you .plus { font-size: 44px; line-height: 1; color: var(--amber); font-weight: 300; }
-
-/* 04 · about */
+/* 03 · about */
 .about { display: grid; grid-template-columns: auto 1fr; gap: clamp(26px, 4vw, 56px); align-items: center; padding: clamp(28px, 4vw, 48px); border-radius: 24px;
   background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .avatar { width: clamp(110px, 13vw, 160px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 800 clamp(36px, 4.4vw, 54px) var(--sans); color: #12041f;
@@ -122,24 +103,6 @@ section.on .pin i { border-color: var(--amber); color: var(--amber); box-shadow:
 .about h2 { margin: 6px 0 12px; }
 .about blockquote { margin: 18px 0 0; padding-left: 18px; border-left: 3px solid var(--magenta); color: var(--ink); font-size: clamp(17px, 1.5vw, 20px); }
 .about blockquote cite { display: block; margin-top: 8px; font: 12px var(--mono); font-style: normal; color: var(--muted); }
-
-/* 05 · waitlist */
-.join { position: relative; text-align: center; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 60px); border-radius: 28px; overflow: hidden;
-  background: radial-gradient(80% 120% at 50% 0%, rgba(255, 43, 209, .18), transparent 60%), var(--glass); border: 1px solid rgba(255, 43, 209, .35); box-shadow: var(--shadow), 0 0 80px rgba(255, 43, 209, .15); }
-.join h2 { margin: 16px auto 14px; }
-.join .lede { margin: 0 auto 30px; }
-.join form { display: flex; gap: 12px; max-width: 560px; margin: 0 auto; }
-.join .field { flex: 1; font-size: 16px; padding: 16px 18px; }
-.join form .btn { justify-content: center; }
-.join .status { min-height: 1.6em; margin-top: 16px; font: 13px var(--mono); color: var(--muted); }
-.join .status.err { color: var(--red); }
-.join .done { display: none; }
-.join.ok form, .join.ok .status { display: none; }
-.join.ok .done { display: block; animation: rise .6s var(--ease) both; }
-.join .done .tick { font-size: 64px; line-height: 1; color: var(--green); text-shadow: 0 0 40px rgba(125, 255, 176, .6); }
-.join .done p { margin: 12px 0 0; font-size: 20px; }
-.join .small { margin-top: 18px; font-size: 13px; color: var(--muted); }
-.honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 footer { border-top: 1px solid rgba(255, 255, 255, .06); padding: 34px 0 60px; font: 13px var(--mono); color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; }
@@ -156,6 +119,5 @@ footer a:hover { color: var(--cyan); }
   .trace { display: none; }
   .about { grid-template-columns: 1fr; text-align: center; justify-items: center; }
   .about blockquote { text-align: left; }
-  .join form { flex-direction: column; }
   .player .len { font-size: 10px; }
 }

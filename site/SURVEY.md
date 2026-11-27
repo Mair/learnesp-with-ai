@@ -37,7 +37,9 @@ QA screenshots: `node site/tools/shoot.mjs` (`ONLY=a,b,c,thanks,prototypes`; `ON
 2. ~~Choose a backend~~: **PocketBase** (`README.md`). Every page POSTs
    `{ answers, variant, email, website }` to `/api/collections/survey_responses/records`, where
    `answers` = `{ experience, boards[], build, ratings{id: skip|nice|must} | points{id: n}, topPick,
-   extras[], extraText, length, formats{id: 1–5}, email, variant, submittedAt }` and `website` is
+   extras[], extraText, length, formats{id: 1–5}, message, wantsReply, email, name, variant,
+   submittedAt }` (`wantsReply` is the "please write back" tick in step 05; when it's on, the
+   email field is required before the form will send) and `website` is
    the honeypot. Opened from disk (`file://`), answers stay in the browser's `localStorage`.
 3. Host it with the rest of the site.
 

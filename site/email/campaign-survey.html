@@ -1,0 +1,92 @@
+<!-- Campaign body: "A new course: Learn ESP32 with AI" (survey launch).
+     Paste into Listmonk → Campaigns → (campaign) → Content, format "HTML", template
+     "Learn ESP32 with AI". Goes inside the template's card.
+     Shape: the hype in two sentences, then two steps: 01 watch the trailer, 02 take the survey. -->
+
+<!-- preheader: the inbox preview text (hidden in the email itself) -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#07031a; opacity:0;">
+  A new course is on its way. Watch the 2-minute trailer, then help decide what it covers first.
+  &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp; &#847; &zwnj; &nbsp;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+  <!-- kicker + headline -->
+  <tr>
+    <td class="px" style="padding:36px 36px 0;">
+      <div style="font:500 12px/18px 'JetBrains Mono','Fira Code',Consolas,monospace; letter-spacing:.32em; text-transform:uppercase; color:#00e5ff;">A new course is coming</div>
+      <h1 class="h1" style="margin:14px 0 0; font:900 46px/48px Inter,'Segoe UI',Helvetica,Arial,sans-serif; letter-spacing:-.03em; color:#eef2ff;">
+        Program the ESP32<br><span style="color:#ff2bd1;">with</span> <span style="color:#ffb02e;">AI.</span>
+      </h1>
+    </td>
+  </tr>
+
+  <!-- the hype: two short sentences -->
+  <tr>
+    <td class="px" style="padding:22px 36px 0; font:400 19px/30px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#c9c2ea;">
+      <p style="margin:0 0 14px;">I made <a href="{{ TrackLink "https://learnesp32.com" }}" style="color:#00e5ff;">learnesp32.com</a>, and now I'm building a new course: <b style="color:#eef2ff;">Learn ESP32 with AI</b>.</p>
+      <p style="margin:0;">It's for hobbyists and professionals alike. You'll use AI to program the ESP32, and learn to check the code it writes.</p>
+    </td>
+  </tr>
+
+  <!-- step 01: the trailer -->
+  <tr>
+    <td class="px" style="padding:34px 36px 0;">
+      <div style="font:700 12px/18px 'JetBrains Mono',Consolas,monospace; letter-spacing:.2em; text-transform:uppercase; color:#00e5ff;">01 · Watch the trailer</div>
+      <div style="margin:6px 0 14px; font:400 16px/24px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#a89fd0;">2 minutes, captions on.</div>
+      <a href="{{ TrackLink "https://survey.learnesp32.com/" }}" style="display:block; text-decoration:none;">
+        <img src="https://survey.learnesp32.com/assets/email/trailer.jpg" width="528" alt="▶ Watch the trailer: Learn ESP32 with AI (2:23, captions on)" style="display:block; width:100%; max-width:528px; height:auto; border:1px solid #2a2150; border-radius:16px; background:#0d0527; color:#eef2ff; font:600 16px Inter,Helvetica,Arial,sans-serif;">
+      </a>
+    </td>
+  </tr>
+
+  <!-- step 02: the survey, a panel with an amber accent (amber = your choice) -->
+  <tr>
+    <td class="px" style="padding:34px 36px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0b0424" style="background:#0b0424; border:1px solid #3a2a5e; border-radius:16px;">
+        <tr><td height="3" bgcolor="#ffb02e" style="height:3px; line-height:3px; font-size:0; background:#ffb02e; background-image:linear-gradient(90deg, #ffb02e, #0b0424); border-radius:16px 16px 0 0;">&nbsp;</td></tr>
+        <tr>
+          <td class="panel-pad" style="padding:24px 28px 28px;">
+            <div style="font:700 12px/18px 'JetBrains Mono',Consolas,monospace; letter-spacing:.2em; text-transform:uppercase; color:#ffb02e;">02 · Have your say</div>
+            <h2 style="margin:10px 0 10px; font:800 30px/34px Inter,'Segoe UI',Helvetica,Arial,sans-serif; letter-spacing:-.02em; color:#eef2ff;">What should it cover?</h2>
+            <p style="margin:0 0 24px; font:400 17px/27px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#c9c2ea;"><b style="color:#ffb02e;">Your answers decide what comes first.</b> It takes 2 minutes, no sign-up.</p>
+
+            <!-- button: gradient where supported, magenta elsewhere; VML for Outlook -->
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn">
+              <tr>
+                <td align="center" bgcolor="#ff2bd1" style="border-radius:999px; background:#ff2bd1; background-image:linear-gradient(100deg, #00e5ff, #ff2bd1 60%, #ffb02e);">
+                  <!--[if mso]>
+                  <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{{ TrackLink "https://survey.learnesp32.com/#survey" }}" style="height:52px; v-text-anchor:middle; width:240px;" arcsize="50%" stroke="f" fillcolor="#ff2bd1"><center style="color:#12041f; font-family:Arial,sans-serif; font-size:16px; font-weight:bold;">Take the survey &#8594;</center></v:roundrect>
+                  <![endif]-->
+                  <!--[if !mso]><!-->
+                  <a href="{{ TrackLink "https://survey.learnesp32.com/#survey" }}" style="display:inline-block; padding:17px 32px; white-space:nowrap; font:800 17px/18px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#12041f; text-decoration:none; border-radius:999px;">Take the survey &rarr;</a>
+                  <!--<![endif]-->
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- sign-off -->
+  <tr>
+    <td class="px" style="padding:32px 36px 34px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td valign="middle" style="padding-right:16px;">
+            <img src="https://survey.learnesp32.com/assets/email/avatar.png" width="64" height="64" alt="MS" style="display:block; width:64px; height:64px; border-radius:50%;">
+          </td>
+          <td valign="middle" style="font:400 16px/24px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#c9c2ea;">
+            Thanks for helping shape it,<br>
+            <b style="color:#eef2ff;">Mair</b><br>
+            <span style="font:500 11px/18px 'JetBrains Mono',Consolas,monospace; letter-spacing:.2em; text-transform:uppercase; color:#ffb02e;">Creator of Learn ESP32</span>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:22px 0 0; padding-top:18px; border-top:1px solid #2a2150; font:400 15px/23px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#a89fd0;"><b style="color:#eef2ff;">P.S.</b> Know someone who'd want this? Forward this email, or send them <a href="{{ TrackLink "https://survey.learnesp32.com/" }}" style="color:#00e5ff;">survey.learnesp32.com</a>.</p>
+    </td>
+  </tr>
+
+</table>

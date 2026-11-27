@@ -20,60 +20,61 @@ export const FPS = 30;
 export const SECTION = '0-setup';
 /** Position in its module (intro = 0); prefixes the files in out/<section>/. */
 export const NUMBER = 2;
-export const VOICE = 'en-US-AndrewMultilingualNeural';
+export const VOICE = 'chatterbox:mair';
 
 // ── generated: VO plan (node scripts/vo-plan.ts first-project) — do not edit by hand ──
-export const VO_AT: Record<string, number> = {"i1":0.8,"i2":9.08,"i3":14.78,"n0a":0.8,"n0b":4.72,"n2a":0.3,"n2b":5.78,"n2c":0.3,"n2d":0.3,"n1a":0.6,"n1b":5.18,"n1c":0.3,"n3a":0.3,"n3b":0.3,"n4":0.3,"n5a":0.3,"n5b":4.64,"n6":0.3,"t1":0.5,"t2":0.4,"t3":0.4,"t4":6.62,"k1a":0.8,"k1b":3.04,"k2":0.4,"k3":0.4,"g1a":0.8,"g1b":6.48,"g2":0.3,"g3a":0.3,"g3b":2.98,"g4":0.3,"b1a":0.8,"b1b":3.06,"b2":0.3,"b3":0.3,"r1a":0.8,"r1b":6.22,"r2":0.3,"r3":0.3,"r4a":0.3,"r4b":2.72,"r5":0.3,"r6":0.3,"r7":0.3,"r8":0.5,"r9":0.3,"z1":0.6};
-export const SCENE_DUR: Record<string, number> = {"intro":21.2,"way1":8.66,"act2":7.52,"act3":3.4,"adv":6.82,"new1":8,"new2":5.5,"askname":2.74,"name":3.44,"folder":7.64,"created":6.08,"win2":3.6,"tour1":10.72,"tour2":4.62,"tour3":15.16,"code1":5.74,"code2":7.98,"code3":3.08,"chip1":8.92,"chip2":12.24,"chip3":10.08,"chip5":7.6,"build1":6.2,"build2":11.6,"build3":7.6,"port1":10.74,"port2":11.7,"flash1":3.5,"flash2":7.6,"flash4":5.5,"mon1":4.52,"mon2":7.98,"mon3":8.02,"mon4":4.82,"outro":16.8};
+export const VO_AT: Record<string, number> = {"i1":0.8,"i2":8.66,"i3":15.42,"n0a":0.8,"n0b":4.92,"n2a":0.3,"n2b":4.62,"n2c":0.3,"n2d":0.3,"n1a":0.6,"n1b":8,"n1c":0.3,"n3a":0.3,"n3b":0.3,"n4":0.3,"n5a":0.3,"n5b":4.8,"n6":0.3,"t1":0.5,"t2":0.4,"t3":0.4,"t3b":6.42,"t4":14.62,"k1a":0.8,"k1b":3.52,"k2":0.4,"k3":0.4,"g1a":0.8,"g1b":5.74,"g2":0.3,"g3a":0.3,"g3b":2.9,"g4":0.3,"b1a":0.8,"b1b":6.18,"b2":0.3,"b3":0.3,"r1a":0.8,"r1b":6.08,"r2":0.3,"r3":0.3,"r4a":0.3,"r4b":3.06,"r5":0.3,"r6":0.3,"r7":0.3,"r8":0.5,"r9":0.3,"z1":0.6};
+export const SCENE_DUR: Record<string, number> = {"intro":21.36,"way1":8.26,"act2":6.78,"act3":3.3,"adv":7.44,"new1":10.78,"new2":5.6,"askname":3.12,"name":3.88,"folder":7.84,"created":7.18,"win2":3.92,"tour1":8.98,"tour2":5.62,"tour3":22.98,"code1":6.36,"code2":8.68,"code3":3.2,"chip1":10.94,"chip2":12.64,"chip3":10.1,"chip5":6.32,"build1":9.14,"build2":10.34,"build3":7.2,"port1":13.66,"port2":12.96,"flash1":7.5,"flash2":7.44,"flash4":4.92,"mon1":6.12,"mon2":6.6,"mon3":7.34,"mon4":4.32,"outro":12.02};
 export const VO_WORDS: Record<string, [string, number][]> = {
-  i1: [["In",0],["the",0.22],["last",0.3],["video,",0.5],["you",1.36],["installed",1.54],["ESP",2.02],["-IDF.",2.72],["Now",4.6],["it's",4.7],["time",4.86],["for",5.02],["your",5.18],["first",5.28],["program,",5.54],["One",6.54],["That",6.64],["Prints",6.78],["Hello",7.22],["World.",7.38]],
-  i2: [["You'll",0],["create",0.28],["the",0.46],["project,",0.6],["write",1.36],["one",1.44],["line",1.64],["of",1.84],["code,",1.96],["pick",2.6],["your",2.78],["chip,",2.94],["build",3.52],["it,",3.72],["and",4.24],["then",4.34],["run",4.44],["it",4.6],["on",4.7],["the",4.8],["board.",4.9]],
-  i3: [["We'll",0],["start",0.3],["in",0.56],["VS",0.86],["Code",1.26],["in",1.64],["the",2.14],["empty",2.3],["ESP32",2.62],["folder",4.2],["from",4.6],["last",4.88],["time.",5.12]],
-  n0a: [["Step",0],["1",0.38],["is",0.64],["to",0.76],["create",0.92],["the",1.16],["project,",1.34],["and",2.22],["there",2.28],["are",2.4],["two",2.52],["ways",2.72],["to",2.98],["start.",3.22]],
-  n0b: [["The",0],["first",0.24],["is",0.5],["the",0.9],["Espressif",1.04],["icon",1.68],["on",1.94],["the",2.3],["left.",2.42],["Click",3.28],["it.",3.38]],
-  n2a: [["The",0],["folder",0.24],["is",0.52],["still",0.76],["empty,",1.04],["so",2.2],["VS",2.26],["Code",2.6],["asks",3.02],["whether",3.58],["it",3.88],["should",4.04],["turn",4.22],["the",4.44],["extension",4.54],["on.",4.86]],
-  n2b: [["Click",0],["Activate",0.32],["anyway.",0.84]],
-  n2c: [["The",0],["extension",0.24],["starts",0.6],["up",1.06],["and",1.44],["lists",1.94],["its",2.22],["commands.",2.4]],
-  n2d: [["Under",0],["Advanced,",0.32],["there's",1.14],["the",1.26],["New",1.38],["Project",1.6],["Wizard.",1.98],["It",2.84],["starts",2.92],["a",3.14],["project",3.36],["from",3.74],["one",4.04],["of",4.18],["Espressif's",4.28],["templates",4.9],["or",5.18],["examples.",5.6]],
-  n1a: [["For",0],["an",0.28],["empty",0.38],["project",0.62],["like",1],["this",1.18],["one,",1.4],["use",2.2],["the",2.42],["second",2.58],["way,",2.84],["the",3.62],["command",3.66],["palette.",3.98]],
-  n1b: [["Press",0],["Ctrl",0.32],["Shift",0.66],["P",1.06],["to",1.48],["open",1.9],["it.",2.18]],
-  n1c: [["Then",0],["run",0.36],["the",0.62],["command",0.78],["ESPIDF",1.2],["create",3.16],["new",3.7],["empty",4.1],["project",4.36]],
-  n3a: [["Next,",0],["it",0.76],["asks",0.84],["for",1],["a",1.18],["name",1.3],["for",1.44],["your",1.66],["project.",1.78]],
-  n3b: [["Type",0],["hello",0.32],["underscore",0.62],["world",1],["and",1.46],["press",2.04],["enter.",2.32]],
-  n4: [["Then",0],["it",0.22],["asks",0.3],["where",0.52],["to",0.7],["put",0.8],["the",0.9],["project.",1.04],["It",1.98],["starts",2.04],["in",2.28],["your",2.48],["ESP32",2.62],["folder,",4.06],["which",4.8],["is",5],["what",5.1],["you",5.2],["want,",5.28],["so",6],["click",6.3],["OK.",6.62]],
-  n5a: [["The",0],["extension",0.24],["creates",0.56],["the",1.04],["project",1.22],["and",1.66],["asks",2.34],["whether",2.8],["you",3.08],["want",3.22],["to",3.32],["open",3.4],["it.",3.56]],
-  n5b: [["Click",0],["Open",0.26],["Hello",0.46],["World.",0.72]],
-  n6: [["The",0],["project",0.24],["opens",0.56],["in",0.9],["a",1.18],["new",1.34],["VS",1.58],["Code",2.08],["window.",2.38]],
-  t1: [["Every",0],["ESP",0.42],["-IDF",0.92],["project",2.2],["has",2.58],["the",3.04],["same",3.22],["shape.",3.44],["The",4.38],["CMake",4.42],["list",4.76],["file",5.06],["at",5.4],["the",5.58],["top",5.68],["tells",5.9],["ESP",6.28],["-IDF",7.04],["that",8.1],["this",8.28],["folder",8.42],["is",8.86],["a",9.36],["project.",9.46]],
-  t2: [["Your",0],["code",0.22],["goes",0.44],["in",0.7],["the",0.84],["main",0.92],["folder,",1.04],["so",1.82],["open",2.08],["it",2.38],["and",2.6],["click",2.88],["main",3.02],[".c.",3.18]],
-  t3: [["For",0],["now,",0.28],["the",0.98],["whole",1.18],["program",1.34],["is",1.76],["one",2.08],["include",2.42],["line",2.82],["and",3.26],["an",3.88],["empty",4],["function",4.26],["called",4.66],["AppMain.",4.98]],
-  t4: [["App",0],["main",0.34],["is",0.58],["where",0.92],["your",1.06],["program",1.2],["starts.",1.44],["When",2.54],["the",2.6],["chip",2.72],["boots,",2.9],["ESP",3.8],["-IDF",4.04],["sets",5.42],["everything",5.64],["up",6.04],["and",6.36],["then",6.84],["it",6.92],["calls",7.02],["App",7.26],["main.",7.52]],
-  k1a: [["Step",0],["2",0.36],["is",0.68],["your",1.02],["one",1.18],["line",1.38],["of",1.58],["code.",1.72]],
-  k1b: [["Inside",0],["App",0.48],["Main,",0.7],["type",1.4],["this",1.64],["printf.",1.84]],
-  k2: [["Print",0],["F",0.38],["sends",0.7],["text",1.14],["down",1.46],["the",1.84],["USB",2.02],["cable",2.4],["to",2.76],["your",2.94],["computer",3.06],["and",3.44],["the",4.1],["backslash",4.24],["N",4.92],["at",5.24],["the",5.44],["end",5.58],["finishes",5.96],["the",6.48],["line.",6.72]],
-  k3: [["Press",0],["Ctrl",0.34],["S",0.72],["to",1.12],["save",1.42],["the",1.68],["file.",1.84]],
-  g1a: [["Step",0],["three",0.38],["is",0.8],["to",1.2],["tell",1.36],["ESP",1.62],["-IDF",2.34],["which",3.86],["chip",4.14],["is",4.54],["on",4.96],["your",5.1],["board.",5.18]],
-  g1b: [["Click",0],["the",0.28],["chip",0.42],["icon",0.6],["in",1.02],["the",1.32],["status",1.42],["bar.",1.66]],
-  g2: [["Choose",0],["the",0.34],["chip",0.52],["on",0.68],["your",0.84],["board.",0.96],["The",1.64],["one",1.72],["I",1.84],["have",2.04],["here",2.26],["is",2.6],["an",2.88],["ESP32S3,",3.04],["so",5.38],["I",5.66],["choose",5.98],["ESP32S3.",6.3],["If",8.9],["your",9],["board",9.12],["has",9.34],["a",9.54],["different",9.64],["chip,",9.86],["choose",10.68],["that",10.76],["one",11],["instead.",11.12]],
-  g3a: [["Next,",0],["it",0.78],["asks",0.86],["how",1.06],["you",1.24],["would",1.32],["debug",1.4],["the",1.68],["board.",1.88]],
-  g3b: [["Choose",0],["the",0.32],["first",0.5],["entry,",0.82],["ESP32",1.92],["-S3",2.94],["chip",3.94],["via",4.36],["built",4.96],["-in",5.28],["USB",5.5],["JTAG.",5.96]],
-  g4: [["A",0],["few",0.22],["seconds",0.36],["later,",0.64],["it",1.54],["says",1.56],["target",1.92],["ESP32S3",2.78],["set",5],["successfully.",5.64]],
-  b1a: [["Step",0],["four",0.34],["is",0.7],["to",1.08],["build",1.24],["the",1.44],["program.",1.6]],
-  b1b: [["Click",0],["the",0.28],["wrench",0.46],["icon,",0.74],["which",1.76],["is",1.92],["build",2.08],["project.",2.26]],
-  b2: [["The",0],["first",0.24],["build",0.52],["takes",0.86],["a",1.12],["while,",1.32],["about",1.98],["a",2.12],["minute",2.26],["on",2.5],["this",2.7],["computer,",2.84],["because",3.56],["it",3.82],["compiles",3.96],["ESP",4.52],["-IDF",5.24],["along",6.64],["with",7.08],["your",7.34],["one",7.44],["line.",7.62],["After",8.4],["that,",8.58],["it",9.26],["only",9.42],["rebuilds",9.68],["what",10.4],["you",10.48],["change.",10.6]],
-  b3: [["When",0],["it",0.22],["finishes,",0.3],["it",1.32],["says",1.34],["Build",1.66],["Successful,",2.24],["and",3.56],["the",3.76],["output",3.88],["shows",4.16],["how",4.54],["big",4.96],["the",5.44],["program",5.64],["is.",5.88]],
-  r1a: [["Step",0],["five",0.36],["is",0.72],["to",1.18],["run",1.34],["it",1.52],["on",1.6],["your",1.68],["board.",1.8],["Plug",2.66],["the",2.68],["board",2.84],["into",3.04],["your",3.22],["computer",3.36],["with",3.76],["a",4.26],["USB",4.38],["cable.",4.68]],
-  r1b: [["Then",0],["click",0.24],["the",0.4],["plug",0.56],["icon",0.72],["in",1.1],["the",1.3],["status",1.38],["bar,",1.62],["which",2.44],["picks",2.56],["the",2.8],["serial",3.02],["port",3.36],["to",3.62],["use.",3.82]],
-  r2: [["Choose",0],["your",0.34],["board's",0.5],["port.",0.8],["On",1.56],["Linux,",1.64],["it's",2.14],["called",2.24],["slash",2.42],["dev",2.84],["slash",3.3],["ttysomething.",3.94],["On",5.58],["Windows,",5.74],["it's",6.6],["a",6.82],["com",6.88],["port,",7.1],["and",7.78],["on",7.84],["a",8.02],["Mac,",8.12],["it",8.78],["starts",8.9],["with",9.16],["slash",9.36],["dev",9.78],["slash",10.1],["cu.",10.52]],
-  r3: [["Now",0],["click",0.28],["the",0.48],["lightning",0.66],["icon,",0.92],["which",1.92],["is",2],["flash",2.14],["device.",2.4]],
-  r4a: [["The",0],["first",0.22],["time,",0.4],["it",1.1],["asks",1.28],["how",1.46],["you",1.62],["want",1.7],["to",1.8],["flash.",1.88]],
-  r4b: [["Choose",0],["UART,",0.34],["which",1.8],["flashes",2.06],["over",2.66],["the",3.02],["same",3.2],["USB",3.54],["cable.",4.04]],
-  r5: [["A",0],["few",0.22],["seconds",0.34],["later,",0.64],["it",1.46],["says",1.54],["flash",1.82],["done.",2.24],["Your",3.1],["program",3.2],["is",3.58],["now",3.92],["on",4.18],["the",4.34],["board.",4.38]],
-  r6: [["To",0],["see",0.2],["what",0.36],["the",0.48],["board",0.58],["prints,",0.86],["click",1.66],["the",1.8],["monitor",1.96],["icon,",2.26],["the",3.28],["little",3.36],["screen.",3.5]],
-  r7: [["The",0],["board",0.24],["restarts,",0.46],["ESP,",1.56],["IDF",2.56],["starts",3.14],["up,",3.38],["and",4.2],["then",4.24],["App",4.34],["main",4.6],["runs",4.84],["and",5.16],["prints.",5.78],["Hello",6.76],["world.",7.04]],
-  r8: [["Right",0],["after",0.28],["that,",0.54],["app",1.46],["main",1.48],["returns,",1.68],["and",2.66],["the",2.74],["log",2.84],["says",3.08],["so.",3.38],["That's",4.24],["fine.",4.46],["Your",5.24],["program",5.34],["has",5.64],["done",5.84],["its",6],["one",6.14],["job.",6.38]],
-  r9: [["to",0],["stop",0.22],["the",0.44],["monitor,",0.6],["press",1.44],["control",1.56],["at",2],["the",2.6],["right",2.72],["square",2.9],["bracket.",3.2]],
-  z1: [["That's",0],["your",0.32],["first",0.44],["ESP",0.74],["-IDF",1.38],["program.",2.52],["One",3.52],["line",3.72],["of",3.9],["code,",4.02],["built,",4.62],["flashed,",5.34],["and",6.3],["running",6.36],["on",6.58],["a",6.7],["Rayall",6.78],["board.",7.06],["Next",7.88],["up",7.98],["is",8.18],["basic",8.42],["GPIO,",8.9],["where",10.14],["the",10.26],["board",10.38],["starts",10.64],["switching",10.96],["in",11.44],["LED",11.74],["and",12.1],["reading",12.66],["a",12.9],["button.",13.06]],
+  i1: [["In",0],["the",0.24],["last",0.38],["video",0.64],["you",1.04],["installed",1.4],["ESP",1.84],["-IDF.",2.48],["Now",3.66],["it's",3.92],["time",4.18],["for",4.38],["your",4.54],["first",4.68],["program,",4.96],["one",5.94],["that",6],["prints",6.18],["Hello",6.44],["World!",6.96]],
+  i2: [["You'll",0],["create",0.32],["the",0.58],["project,",0.76],["write",1.6],["one",1.72],["line",2],["of",2.18],["code,",2.36],["pick",3.1],["your",3.24],["chip,",3.42],["build",4.22],["it,",4.4],["and",4.92],["then",5.06],["run",5.2],["it",5.46],["on",5.66],["the",5.8],["board.",5.92]],
+  i3: [["We'll",0],["start",0.38],["in",0.7],["VS",0.96],["Code,",1.24],["in",1.92],["the",2.04],["empty",2.2],["ESP32",2.56],["folder",3.6],["from",4.02],["last",4.3],["time.",4.54]],
+  n0a: [["Step",0],["1",0.28],["is",0.6],["to",0.88],["create",1.04],["the",1.28],["project,",1.48],["and",2.12],["there",2.36],["are",2.48],["two",2.68],["ways",2.88],["to",3.2],["start.",3.42]],
+  n0b: [["The",0],["first",0.14],["is",0.34],["the",0.54],["Espressif",0.74],["icon",1.3],["on",1.64],["the",1.8],["left.",1.92],["Click",2.64],["it.",2.76]],
+  n2a: [["The",0],["folder",0.22],["is",0.5],["still",0.68],["empty,",0.8],["so",1.34],["VSCode",1.4],["asks",1.96],["whether",2.38],["it",2.62],["should",2.8],["turn",2.96],["the",3.2],["extension",3.36],["on.",3.76]],
+  n2b: [["Click",0],["Activate",0.26],["anyway.",0.94]],
+  n2c: [["The",0],["extension",0.22],["starts",0.6],["up",1.04],["and",1.34],["lists",1.74],["its",2.02],["commands.",2.2]],
+  n2d: [["Under",0],["Advanced,",0.36],["there's",1.24],["the",1.42],["new",1.52],["project",1.68],["wizard.",2.02],["It",2.92],["starts",3.02],["a",3.44],["project",3.62],["from",3.94],["one",4.28],["of",4.44],["Espressif's",4.54],["templates",5.26],["or",5.66],["examples.",6.04]],
+  n1a: [["For",0],["an",0.22],["empty",0.34],["project",0.56],["like",0.96],["this",1.16],["one",1.44],["use",1.7],["the",2.18],["second",2.38],["way,",2.68],["the",3.48],["command",3.56],["palette,",3.86],["a",4.62],["search",4.76],["box",5],["for",5.26],["every",5.52],["command",5.78],["in",6.2],["VS",6.46],["Code.",6.74]],
+  n1b: [["Press",0],["Ctrl",0.28],["-Shift",0.74],["-P",1.12],["to",1.54],["open",1.94],["it.",2.24]],
+  n1c: [["Then",0],["run",0.16],["the",0.32],["command",0.48],["ESPIDF",0.88],["CREATE",3.22],["NEW",3.84],["EMPTY",3.98],["PROJECT",4.46]],
+  n3a: [["Next,",0],["it",0.92],["asks",1.02],["for",1.28],["a",1.5],["name",1.64],["for",1.86],["your",2.06],["project.",2.16]],
+  n3b: [["Type",0],["hello",0.22],["underscore",0.58],["world",1.14],["and",1.6],["then",2.06],["press",2.16],["the",2.38],["enter",2.58],["key.",2.78]],
+  n4: [["Then",0],["it",0.24],["asks",0.5],["where",0.86],["to",1.2],["put",1.38],["the",1.52],["project.",1.68],["It",2.3],["starts",2.54],["in",2.88],["your",3.06],["ESP32",3.22],["folder,",4.22],["which",4.78],["is",5.12],["what",5.26],["you",5.42],["want,",5.6],["so",6.28],["click",6.42],["OK.",6.66]],
+  n5a: [["The",0],["extension",0.22],["creates",0.6],["the",1.16],["project",1.42],["and",1.82],["asks",2.36],["whether",2.72],["you",2.96],["want",3.14],["to",3.32],["open",3.5],["it.",3.72]],
+  n5b: [["Click",0],["Open",0.34],["Hello",1.04],["World.",1.5]],
+  n6: [["The",0],["project",0.16],["opens",0.52],["in",1.12],["a",1.56],["new",1.8],["VS",2.1],["Code",2.4],["window.",2.66]],
+  t1: [["Every",0],["ESP",0.4],["-IDF",0.9],["project",1.52],["has",1.82],["the",2.1],["same",2.28],["shape.",2.5],["The",3.34],["CMakeLists",3.48],["file",4.1],["at",4.38],["the",4.56],["top",4.7],["tells",4.92],["ESP",5.42],["-IDF",5.94],["that",6.74],["this",6.9],["folder",7.08],["is",7.42],["a",7.6],["project.",7.8]],
+  t2: [["Your",0],["code",0.18],["goes",0.5],["in",0.82],["the",1.06],["main",1.22],["folder,",1.42],["so",2.2],["open",2.26],["it",2.58],["and",2.78],["click",3.18],["main",3.5],[".c.",3.94]],
+  t3: [["For",0],["now,",0.2],["the",1.1],["whole",1.32],["program",1.54],["is",1.94],["one",2.16],["include",2.34],["line",2.8],["and",3.22],["an",3.66],["empty",3.8],["function",4.08],["called",4.52],["appmain.",4.88]],
+  t3b: [["A",0],["function",0.28],["is",0.58],["a",0.84],["named",1.02],["block",1.28],["of",1.6],["code.",1.86],["The",2.64],["include",2.82],["line",3.18],["brings",3.54],["in",3.96],["ready",4.18],["-made",4.44],["code,",4.76],["like",5.38],["printf,",5.46],["which",6.4],["you'll",6.58],["use",6.82],["in",7.08],["a",7.26],["moment.",7.36]],
+  t4: [["AppMain",0],["is",0.52],["where",0.82],["your",1.02],["program",1.2],["starts.",1.56],["When",2.66],["the",2.76],["chip",2.9],["powers",3.06],["up,",3.38],["ESP",4.02],["-IDF",4.58],["sets",5.2],["everything",5.48],["up",5.86],["and",6.14],["then",6.54],["it",6.64],["calls",6.76],["AppMain.",7.06]],
+  k1a: [["Step",0],["2",0.28],["is",0.6],["your",1.26],["one",1.4],["line",1.7],["of",1.94],["code.",2.12]],
+  k1b: [["Inside",0],["AppMain,",0.48],["type",1.28],["this",1.38],["print",1.58],["IF.",1.86]],
+  k2: [["Print",0],["f",0.3],["sends",0.86],["text",1.44],["down",1.94],["the",2.48],["USB",2.64],["cable",2.98],["to",3.38],["your",3.62],["computer",3.78],["and",4.16],["the",4.8],["backslash",4.94],["n",5.4],["at",5.72],["the",6.04],["end",6.2],["finishes",6.46],["the",7.18],["line.",7.4]],
+  k3: [["Press",0],["Ctrl",0.28],["-S",0.74],["to",1.18],["save",1.54],["the",1.82],["file.",2]],
+  g1a: [["Step",0],["3",0.28],["is",0.64],["to",1.28],["tell",1.44],["ESP",1.7],["-IDF",2.34],["which",3.16],["chip",3.48],["is",3.8],["on",4.06],["your",4.18],["board.",4.34]],
+  g1b: [["Click",0],["the",0.28],["chip",0.48],["icon",0.7],["in",1.16],["the",1.4],["status",1.58],["bar.",1.84],["That",2.58],["is",2.8],["the",2.94],["strip",3.12],["along",3.4],["the",3.74],["bottom",4],["of",4.22],["the",4.42],["window.",4.52]],
+  g2: [["Choose",0],["the",0.4],["chip",0.6],["on",0.76],["your",0.96],["board.",1.1],["The",1.94],["one",2.02],["I",2.16],["have",2.32],["here",2.5],["is",2.82],["an",3.04],["ESP32",3.18],["-S3,",4.62],["so",5.94],["I",6],["choose",6.14],["ESP32",6.5],["-S3.",8],["If",9.08],["your",9.28],["board",9.44],["has",9.64],["a",9.78],["different",9.96],["chip,",10.22],["choose",10.82],["that",11.04],["one",11.28],["instead.",11.44]],
+  g3a: [["Next,",0],["it",0.84],["shows",0.92],["a",1.14],["second",1.4],["list.",1.66]],
+  g3b: [["For",0],["now,",0.2],["choose",0.86],["the",1.02],["first",1.16],["entry,",1.4],["ESP32",1.98],["-S3",3.16],["chip",3.8],["via",4.12],["built",4.7],["-in",4.96],["USBJ",5.2],["tag.",6.34]],
+  g4: [["A",0],["few",0.24],["seconds",0.38],["later",0.66],["it",1],["says",1.16],["target",1.46],["ESP32",2.12],["-S3,",3.34],["set",4.46],["successfully.",4.7]],
+  b1a: [["Step",0],["four",0.26],["is",0.6],["to",0.84],["build",1.02],["the",1.28],["program",1.52],["which",1.92],["turns",2.44],["your",2.78],["code",2.94],["into",3.28],["something",3.6],["the",4.02],["chip",4.22],["can",4.48],["run.",4.82]],
+  b1b: [["Click",0],["the",0.28],["wrench",0.44],["icon,",0.64],["which",1.38],["is",1.6],["Build",1.8],["Project.",2.12]],
+  b2: [["The",0],["first",0.14],["build",0.32],["takes",0.56],["a",0.86],["while,",1.04],["about",1.42],["a",1.54],["minute",1.74],["on",1.9],["this",2.14],["computer,",2.28],["because",3],["it",3.38],["builds",3.54],["all",3.9],["of",4.28],["ESP",4.46],["-IDF",4.86],["along",5.68],["with",6.1],["your",6.34],["one",6.46],["line.",6.72],["After",7.52],["that",7.76],["it",7.94],["only",8.06],["rebuilds",8.28],["what",8.98],["you",9.08],["change.",9.22]],
+  b3: [["When",0],["it",0.28],["finishes,",0.4],["it",1.24],["says",1.3],["build",1.64],["successful",2.04],["and",2.6],["the",3.14],["output",3.3],["shows",3.66],["how",4.12],["big",4.6],["the",4.94],["program",5.16],["is.",5.54]],
+  r1a: [["Step",0],["5",0.26],["is",0.6],["to",0.82],["run",0.98],["it",1.12],["on",1.24],["your",1.36],["board.",1.52],["Plug",2.28],["the",2.5],["board",2.7],["into",2.86],["your",3.04],["computer",3.22],["with",3.58],["a",4.06],["USB",4.2],["cable.",4.54]],
+  r1b: [["Then",0],["click",0.22],["the",0.48],["plug",0.72],["icon",0.9],["in",1.34],["the",1.58],["status",1.72],["bar.",1.96],["It",2.68],["picks",2.72],["the",2.96],["serial",3.18],["port,",3.5],["the",4.12],["connection",4.32],["your",4.66],["computer",4.86],["uses",5.2],["to",5.58],["talk",5.84],["to",6],["the",6.16],["board",6.28],["over",6.48],["the",6.76],["cable.",6.9]],
+  r2: [["Choose",0],["your",0.4],["board's",0.62],["port.",1.04],["On",1.68],["Linux",1.8],["it's",2.06],["called",2.38],["slash",2.6],["div",2.98],["slash",3.32],["tty",3.96],["something,",4.62],["on",5.4],["Windows",5.6],["it's",6.02],["a",6.48],["COM",6.58],["port,",6.72],["and",7.28],["on",7.56],["a",7.7],["Mac",7.86],["the",8.04],["name",8.52],["starts",8.88],["with",9.32],["slash",9.56],["div",9.86],["slash",10.24],["cu.",11.1]],
+  r3: [["Next,",0],["flash",0.78],["the",0.94],["program,",1.14],["which",1.94],["copies",2.18],["it",2.52],["into",2.7],["the",3.02],["board's",3.22],["memory.",3.52],["Click",4.42],["the",4.58],["lightning",4.8],["icon,",5.04],["which",5.78],["is",5.8],["flash",6.02],["device.",6.36]],
+  r4a: [["The",0],["first",0.14],["time",0.34],["it",0.66],["asks",0.8],["how",1.12],["you",1.64],["want",1.78],["to",1.98],["flash.",2.12]],
+  r4b: [["Choose",0],["UART,",0.38],["which",1.64],["flashes",1.9],["over",2.26],["the",2.58],["same",2.78],["USB",3.06],["cable.",3.48]],
+  r5: [["A",0],["few",0.14],["seconds",0.3],["later",0.58],["it",0.92],["says",1.2],["flash",1.42],["done.",1.92],["Your",2.68],["program",2.8],["is",3.14],["now",3.3],["on",3.5],["the",3.66],["board.",3.76]],
+  r6: [["The",0],["monitor",0.12],["shows",0.38],["you",0.7],["what",0.88],["the",1.02],["board",1.16],["prints.",1.34],["To",2.24],["open",2.34],["it,",2.72],["click",3.06],["the",3.34],["monitor",3.56],["icon,",3.88],["the",4.72],["little",4.82],["screen.",5]],
+  r7: [["The",0],["board",0.14],["restarts,",0.34],["ESP",1.5],["-IDF",1.82],["starts",2.42],["up,",2.72],["and",3.4],["then",3.48],["app",3.62],["main",3.88],["runs",4.2],["and",4.52],["prints",4.76],["hello",5.04],["world.",5.54]],
+  r8: [["Right",0],["after",0.2],["that",0.5],["AppMain",0.7],["returns",1.16],["and",1.62],["the",2.14],["log",2.26],["says",2.42],["so.",2.72],["That's",3.56],["fine,",3.82],["your",4.54],["program",4.66],["has",5.06],["done",5.26],["its",5.38],["one",5.56],["job.",5.76]],
+  r9: [["To",0],["stop",0.16],["the",0.34],["monitor",0.5],["press",0.84],["Ctrl",1.28],["and",1.76],["the",2.16],["right",2.26],["square",2.44],["bracket.",2.7]],
+  z1: [["That's",0],["your",0.24],["first",0.34],["ESP",0.62],["-IDF",1.26],["program,",1.94],["one",2.66],["line",2.78],["of",3],["code,",3.18],["built,",3.72],["flashed",4.14],["and",4.42],["running",4.76],["on",4.98],["a",5.12],["real",5.22],["board.",5.36],["Next",6.24],["up",6.38],["is",6.6],["working",6.82],["with",7.14],["an",7.36],["AI",7.5],["agent.",7.94]],
 };
 // ── end generated ──
 
@@ -153,7 +154,7 @@ const BEATS: { id: string; clip: Clip }[] = [
   { id: 'mon1', clip: { from: 'monitor-item', to: 'monitor-click', lead: land(w('r6', 'click'), 'monitor-item', 'monitor-click') } },
   { id: 'mon2', clip: { from: 'monitor-click', to: 'hello', lead: w('r7', 'restarts', 0, -0.2) } },
   { id: 'mon3', clip: { from: 'hello', to: 'monitor-exit' } },
-  { id: 'mon4', clip: { from: 'monitor-exit', to: 'end', lead: w('r9', 'control', 0, -0.1) } },
+  { id: 'mon4', clip: { from: 'monitor-exit', to: 'end', lead: w('r9', 'ctrl', 0, -0.1) } },
   { id: 'outro', clip: { from: 'END', to: 'END' } },
 ];
 export const TAIL: Record<string, number> = {
@@ -236,11 +237,11 @@ export const VO: VoLine[] = [
   L('n2b', 'act2', 'Click Activate Anyway.', undefined, 0.3),
   L('n2c', 'act3', 'The extension starts up, and lists its commands.', undefined, 0.3),
   L('n2d', 'adv', "Under Advanced, there's the New Project Wizard. It starts a project from one of Espressif's templates or examples.", undefined, 0.3),
-  L('n1a', 'new1', 'For an empty project like this one, use the second way, the command palette.', undefined, 0.6),
+  L('n1a', 'new1', 'For an empty project like this one, use the second way: the command palette, a search box for every command in VS Code.', undefined, 0.6),
   L('n1b', 'new1', 'Press Ctrl+Shift+P to open it.', 'Press Control Shift P to open it.', 0.3),
   L('n1c', 'new2', 'Then run the command ESP-IDF: Create New Empty Project.', 'Then run the command: ESP-IDF, create new empty project.', 0.3),
   L('n3a', 'askname', 'Next, it asks for a name for your project.', undefined, 0.3),
-  L('n3b', 'name', 'Type hello_world, and press Enter.', 'Type hello underscore world, and press Enter.', 0.3),
+  L('n3b', 'name', 'Type hello_world, and press Enter.', 'Type hello underscore world, and then press the Enter key.', 0.3),
   L('n4', 'folder', "Then it asks where to put the project. It starts in your esp32 folder, which is what you want, so click OK.", "Then it asks where to put the project. It starts in your E S P 32 folder, which is what you want, so click OK.", 0.3),
   L('n5a', 'created', 'The extension creates the project, and asks whether you want to open it.', undefined, 0.3),
   L('n5b', 'created', 'Click Open hello_world.', 'Click Open hello world.'),
@@ -249,7 +250,8 @@ export const VO: VoLine[] = [
   L('t1', 'tour1', 'Every ESP-IDF project has the same shape. The CMakeLists file at the top tells ESP-IDF that this folder is a project.', 'Every ESP-IDF project has the same shape. The C make lists file at the top tells ESP-IDF that this folder is a project.', 0.5),
   L('t2', 'tour2', 'Your code goes in the main folder, so open it, and click main.c.', 'Your code goes in the main folder, so open it, and click main dot C.', 0.4),
   L('t3', 'tour3', 'For now, the whole program is one include line and an empty function called app_main.', 'For now, the whole program is one include line, and an empty function called app main.', 0.4),
-  L('t4', 'tour3', 'app_main is where your program starts. When the chip boots, ESP-IDF sets everything up, and then it calls app_main.', 'App main is where your program starts. When the chip boots, ESP-IDF sets everything up, and then it calls app main.'),
+  L('t3b', 'tour3', "A function is a named block of code. The include line brings in ready-made code, like printf, which you'll use in a moment.", "A function is a named block of code. The include line brings in ready-made code, like print F, which you'll use in a moment."),
+  L('t4', 'tour3', 'app_main is where your program starts. When the chip powers up, ESP-IDF sets everything up, and then it calls app_main.', 'App main is where your program starts. When the chip powers up, ESP-IDF sets everything up, and then it calls app main.'),
 
   L('k1a', 'code1', 'Step two is your one line of code.', undefined, 0.8),
   L('k1b', 'code1', 'Inside app_main, type this printf.', 'Inside app main, type this print F.', 0.3),
@@ -257,29 +259,29 @@ export const VO: VoLine[] = [
   L('k3', 'code3', 'Press Ctrl+S to save the file.', 'Press Control S to save the file.', 0.4),
 
   L('g1a', 'chip1', 'Step three is to tell ESP-IDF which chip is on your board.', undefined, 0.8),
-  L('g1b', 'chip1', 'Click the chip icon in the status bar.', undefined, 0.3),
+  L('g1b', 'chip1', 'Click the chip icon in the status bar, the strip along the bottom of the window.', 'Click the chip icon in the status bar. That is the strip along the bottom of the window.', 0.3),
   L('g2', 'chip2', 'Choose the chip on your board. The one I have here is an ESP32-S3, so I choose esp32s3. If your board has a different chip, choose that one instead.', 'Choose the chip on your board. The one I have here is an ESP32 S3, so I choose E S P 32 S3. If your board has a different chip, choose that one instead.', 0.3),
-  L('g3a', 'chip3', 'Next, it asks how you would debug the board.', undefined, 0.3),
-  L('g3b', 'chip3', 'Choose the first entry: ESP32-S3 chip, via built-in USB-JTAG.', 'Choose the first entry: ESP32 S3 chip, via built-in U S B J TAG.'),
-  L('g4', 'chip5', 'A few seconds later, it says Target ESP32S3 Set Successfully.', 'A few seconds later, it says: target ESP32 S3 set successfully.', 0.3),
+  L('g3a', 'chip3', 'Next, it shows a second list.', undefined, 0.3),
+  L('g3b', 'chip3', 'For now, choose the first entry: ESP32-S3 chip, via built-in USB-JTAG.', 'For now, choose the first entry: ESP32 S3 chip, via built-in U S B J TAG.'),
+  L('g4', 'chip5', 'A few seconds later, it says Target ESP32S3 Set Successfully.', 'A few seconds later, it says: target ESP32 S3... set successfully.', 0.3),
 
-  L('b1a', 'build1', 'Step four is to build the program.', undefined, 0.8),
+  L('b1a', 'build1', 'Step four is to build the program, which turns your code into something the chip can run.', undefined, 0.8),
   L('b1b', 'build1', 'Click the wrench icon, which is Build Project.', undefined, 0.3),
-  L('b2', 'build2', 'The first build takes a while, about a minute on this computer, because it compiles ESP-IDF along with your one line. After that, it only rebuilds what you change.', undefined, 0.3),
+  L('b2', 'build2', 'The first build takes a while, about a minute on this computer, because it builds all of ESP-IDF along with your one line. After that, it only rebuilds what you change.', undefined, 0.3),
   L('b3', 'build3', 'When it finishes, it says Build Successful, and the output shows how big the program is.', undefined, 0.3),
 
   L('r1a', 'port1', 'Step five is to run it on your board. Plug the board into your computer with a USB cable.', undefined, 0.8),
-  L('r1b', 'port1', 'Then click the plug icon in the status bar, which picks the serial port to use.', undefined, 0.3),
-  L('r2', 'port2', "Choose your board's port. On Linux, it's called slash dev slash tty something. On Windows, it's a COM port, and on a Mac, it starts with slash dev slash cu.", "Choose your board's port. On Linux, it's called slash dev slash T T Y something. On Windows, it's a com port, and on a Mac, it starts with slash dev slash C U.", 0.3),
-  L('r3', 'flash1', 'Now click the lightning icon, which is Flash Device.', undefined, 0.3),
+  L('r1b', 'port1', 'Then click the plug icon in the status bar. It picks the serial port: the connection your computer uses to talk to the board over the cable.', undefined, 0.3),
+  L('r2', 'port2', "Choose your board's port. On Linux, it's called slash dev slash tty something. On Windows, it's a COM port, and on a Mac, it starts with slash dev slash cu.", "Choose your board's port. On Linux, it's called slash dev, slash T.T.Y. something. On Windows, it's a com port. And on a Mac, the name starts with slash dev, slash, see, you.", 0.3),
+  L('r3', 'flash1', "Next, flash the program, which copies it into the board's memory. Click the lightning icon, which is Flash Device.", undefined, 0.3),
   L('r4a', 'flash2', 'The first time, it asks how you want to flash.', undefined, 0.3),
-  L('r4b', 'flash2', 'Choose UART, which flashes over the same USB cable.', 'Choose U A R T, which flashes over the same USB cable.', 0.3),
+  L('r4b', 'flash2', 'Choose UART, which flashes over the same USB cable.', 'Choose U.A.R.T., which flashes over the same USB cable.', 0.3),
   L('r5', 'flash4', 'A few seconds later, it says Flash Done. Your program is now on the board.', undefined, 0.3),
-  L('r6', 'mon1', 'To see what the board prints, click the monitor icon, the little screen.', undefined, 0.3),
+  L('r6', 'mon1', 'The monitor shows you what the board prints. To open it, click the monitor icon, the little screen.', undefined, 0.3),
   L('r7', 'mon2', 'The board restarts, ESP-IDF starts up, and then app_main runs and prints Hello world.', 'The board restarts, ESP-IDF starts up, and then app main runs, and prints: Hello world.', 0.3),
   L('r8', 'mon3', "Right after that, app_main returns, and the log says so. That's fine: your program has done its one job.", "Right after that, app main returns, and the log says so. That's fine. Your program has done its one job."),
   L('r9', 'mon4', 'To stop the monitor, press Ctrl and the right square bracket.', 'To stop the monitor, press Control, and the right square bracket.', 0.3),
-  L('z1', 'outro', "That's your first ESP-IDF program: one line of code, built, flashed, and running on a real board. Next up is Basic GPIO, where the board starts switching an LED and reading a button.", undefined, 0.6),
+  L('z1', 'outro', "That's your first ESP-IDF program: one line of code, built, flashed, and running on a real board. Next up is working with an AI agent.", "That's your first ESP-IDF program: one line of code, built, flashed, and running on a real board. Next up is working with an A I agent.", 0.6),
 ];
 
 // ── cues (absolute seconds) ────────────────────────────────────────────────
@@ -311,7 +313,7 @@ export const CUE = {
   editor: whenTake('editor'),
   include: A('tour3', w('t3', 'include')),
   appMain: A('tour3', w('t3', 'app')),
-  boots: A('tour3', w('t4', 'boots')),
+  boots: A('tour3', w('t4', 'powers')),
   type: A('code1', w('k1b', 'type')),
   typed: whenTake('typed'),
   usb: A('code2', w('k2', 'usb')),
@@ -338,11 +340,11 @@ export const CUE = {
   method: whenTake('method'),
   uart: A('flash2', w('r4b', 'choose')),
   flashDone: whenTake('flash-done'),
-  monIcon: A('mon1', w('r6', 'monitor')),
+  monIcon: A('mon1', w('r6', 'monitor', 1)), // #0 is "The monitor shows"
   monitor: whenTake('monitor-click'),
   hello: A('mon2', w('r7', 'hello')),
   returned: A('mon3', w('r8', 'returns')),
-  exit: A('mon4', w('r9', 'control')),
+  exit: A('mon4', w('r9', 'ctrl')),
   outro: A('outro', 0.2),
 };
 
@@ -354,11 +356,23 @@ const STEP_BEATS: [SceneId, string][] = [
   ['build1', 'Step 4 · Build'],
   ['port1', 'Step 5 · Run it on the board'],
 ];
-export const CHAPTERS = STEP_BEATS.map(([b, text], i) => ({
-  from: sceneStart(b),
-  to: i + 1 < STEP_BEATS.length ? sceneStart(STEP_BEATS[i + 1][0]) : sceneStart('outro'),
-  text,
-}));
+/** Windows when the camera is zoomed on something at the top left (a list's title, the Commands
+ *  view): the step pill would cover it, so it's hidden there. */
+const PILL_HIDDEN: [number, number][] = [
+  [CUE.cmds - 0.4, CUE.created - 0.3], // the Commands view, then the palette, name and folder inputs
+  [CUE.targetPick - 0.3, sceneStart('chip4')], // the chip list, then the second list
+  [CUE.portPick - 0.3, CUE.portDone - 0.2], // the port list
+  [CUE.method - 0.3, sceneStart('flash3')], // the flash-method list
+];
+export const CHAPTERS = STEP_BEATS.flatMap(([b, text], i) => {
+  const from = sceneStart(b);
+  const to = i + 1 < STEP_BEATS.length ? sceneStart(STEP_BEATS[i + 1][0]) : sceneStart('outro');
+  // cut the step's span around the hidden windows
+  let parts: [number, number][] = [[from, to]];
+  for (const [h0, h1] of PILL_HIDDEN)
+    parts = parts.flatMap(([a, z]) => (h1 <= a || h0 >= z ? [[a, z]] : ([[a, h0], [h1, z]] as [number, number][]).filter(([x, y]) => y - x > 0.8)));
+  return parts.map(([a, z]) => ({ from: +a.toFixed(2), to: +z.toFixed(2), text }));
+});
 
 /** SFX, cued from the same values as the visuals they belong to. */
 export const SOUND: { t: number; kind: 'tick' | 'thump' | 'blip'; f?: number; amp?: number }[] = [

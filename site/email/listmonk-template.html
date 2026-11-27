@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>{{ .Campaign.Subject }}</title>
+<!--
+  Learn ESP32 with AI · Listmonk campaign template.
+  House style of survey.learnesp32.com (site/pb_public/css/house.css): dark violet night,
+  cyan = structure, magenta = signal, amber = your choice, green = done.
+  Email-safe: tables, inline styles, PNG/JPG only (no SVG), every gradient has a solid fallback.
+  The campaign body goes inside the card (Listmonk's content tag, below).
+  Don't write Listmonk tags in comments: Listmonk runs them there too.
+-->
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; supported-color-schemes: dark; }
+  body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+  img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+  body { margin: 0 !important; padding: 0 !important; width: 100% !important; background: #07031a; }
+  a { color: #00e5ff; }
+  .btn a:hover { filter: brightness(1.08); }
+  @media (max-width: 620px) {
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .h1 { font-size: 34px !important; line-height: 38px !important; }
+    .stack { display: block !important; width: 100% !important; max-width: 100% !important; padding: 0 0 14px 0 !important; }
+    .stack img { width: 100% !important; height: auto !important; }
+    .panel-pad { padding: 20px 18px 22px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background:#07031a;">
+<center style="width:100%; background:#07031a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07031a" style="background:#07031a; background-image:radial-gradient(120% 60% at 50% 0%, #160a3a 0%, #0d0527 55%, #07031a 100%);">
+  <tr>
+    <td align="center" style="padding:28px 12px 40px;">
+      <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; margin:0 auto;">
+
+        <!-- top bar: the brand as an image, so the inbox preview starts with the campaign's preheader -->
+        <tr>
+          <td class="px" style="padding:0 28px 18px;">
+            <a href="{{ TrackLink "https://survey.learnesp32.com/" }}" style="text-decoration:none;"><img src="https://survey.learnesp32.com/assets/email/brand.png" width="207" height="28" alt="Learn ESP32 with AI" style="display:block; width:207px; height:28px; color:#eef2ff; font:700 16px/28px 'JetBrains Mono',Consolas,monospace;"></a>
+          </td>
+        </tr>
+
+        <!-- the card -->
+        <tr>
+          <td bgcolor="#120833" style="background:#120833; background-image:linear-gradient(165deg, #1d0f45 0%, #0c0526 100%); border:1px solid #2a2150; border-radius:20px; overflow:hidden;">
+            <!-- masthead: the ESP32 module from the videos, with the cyan → magenta → amber accent bar built in -->
+            <a href="{{ TrackLink "https://survey.learnesp32.com/" }}" style="display:block; text-decoration:none;"><img src="https://survey.learnesp32.com/assets/email/banner.jpg" width="598" alt="" style="display:block; width:100%; max-width:598px; height:auto; border-radius:19px 19px 0 0;"></a>
+
+            {{ template "content" . }}
+
+          </td>
+        </tr>
+
+        <!-- footer -->
+        <tr>
+          <td class="px" align="center" style="padding:26px 28px 0; font:13px/20px 'JetBrains Mono',Consolas,monospace; color:#a89fd0;">
+            Learn ESP32 with AI · © 2026 Mair Swartz<br>
+            <a href="{{ TrackLink "https://learnesp32.com" }}" style="color:#a89fd0;">The original Learn ESP32</a> &nbsp;·&nbsp; <a href="{{ TrackLink "https://survey.learnesp32.com/#survey" }}" style="color:#a89fd0;">Course survey</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" align="center" style="padding:14px 28px 0; font:12px/18px Inter,'Segoe UI',Helvetica,Arial,sans-serif; color:#7d74a8;">
+            You're getting this because you're on the Learn ESP32 mailing list.<br>
+            <a href="{{ UnsubscribeURL }}" style="color:#7d74a8;">Unsubscribe</a> &nbsp;·&nbsp; <a href="{{ MessageURL }}" style="color:#7d74a8;">View in browser</a>
+          </td>
+        </tr>
+
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td>
+  </tr>
+</table>
+</center>
+{{ TrackView }}
+</body>
+</html>

@@ -946,11 +946,19 @@ export const Cta: React.FC = () => {
   const t = useT();
   const title = after(t, CTA.title, 0.8);
   const name = after(t, CTA.name, 0.6);
+  const link = after(t, CTA.link, 0.6);
   return (
     <IntroFrame frames={frames(tl, 'cta')} t={t}>
       <AbsoluteFill style={{ display: 'grid', placeItems: 'center', alignContent: 'center', gap: 36 }}>
         <CourseTitle p={title} size={200} />
         <div style={{ fontFamily: FONT.sans, fontSize: 36, color: C.muted, ...fadeUp(name, 10) }}>Mair Swartz</div>
+        {CTA.url && (
+          <div style={{ marginTop: 20, ...fadeUp(link, 12) }}>
+            <Chip color={C.cyan} size={44}>
+              {CTA.url}
+            </Chip>
+          </div>
+        )}
       </AbsoluteFill>
     </IntroFrame>
   );

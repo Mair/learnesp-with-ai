@@ -1,8 +1,8 @@
-/* Shared survey data + storage. Plain script (no modules) so the pages
-   also work when opened straight from disk (file://).
-   Every prototype asks the same questions, so the answers are comparable. */
+/* The survey's data (questions, the topic list), storage and sending, plus helpers the page
+   shares (backdrop, reveals, the trailer player). Plain script, no modules. Used by the one page
+   (index.html, with js/survey-form.js for the form and js/home.js for the rest). */
 (function () {
-  const A = '../assets/';
+  const A = '/assets/';
 
   /* The topic map as it stands today (AGENTS.md "Course order").
      The survey shows it as a list to react to, never as a promise. */
@@ -69,27 +69,33 @@
   function save(answers) {
     localStorage.setItem(KEY, JSON.stringify(answers));
   }
-  /* Saves the answers in this browser, sends them to PocketBase, then shows the thank-you page.
+  /* Saves the answers in this browser and sends them to PocketBase. If `subscribe` is set and
+     there's an email, the email also goes on the waitlist (the subscribers table, source
+     "survey"). Returns true once the answers are sent; on failure, says so in #sendNote.
      `website` is the hidden honeypot field (people never see it; bots fill it in). */
-  async function submit(answers, variant) {
+  async function submit(answers, variant, subscribe) {
     const payload = { ...answers, variant, submittedAt: new Date().toISOString() };
     save(payload);
-    if (endpoint) {
-      const note = document.getElementById('sendNote');
-      const honey = document.querySelector('input[name="website"]');
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ answers: payload, variant, email: (answers.email || '').trim(), website: honey ? honey.value : '' }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      } catch (err) {
-        if (note) note.textContent = 'Sorry, that didn’t send. Your answers are kept in this browser: try again in a minute.';
-        return;
-      }
+    if (!endpoint) return true;
+    const note = document.getElementById('sendNote');
+    const honey = document.querySelector('input[name="website"]');
+    const website = honey ? honey.value : '';
+    const email = (answers.email || '').trim();
+    const post = (url, body) => fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    try {
+      const res = await post(endpoint, { answers: payload, variant, email, website });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      if (note) note.textContent = 'Sorry, that didn’t send. Your answers are kept in this browser: try again in a minute.';
+      return false;
     }
-    location.href = 'thanks.html';
+    // the waitlist is a bonus: if it fails, the answers are still in
+    if (subscribe && email) await post('/api/collections/subscribers/records', { email, source: 'survey', website }).catch(() => {});
+    return true;
   }
 
   /* Backdrop markup shared by every page. */
@@ -111,7 +117,31 @@
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
   }
 
+  /* The course trailer, played from this site in the browser's own player (no YouTube buttons,
+     suggestions or extra captions; its captions are burned in). A player shows our poster and play
+     button; the first click swaps the poster for the video, already playing, so nothing of the video
+     loads until then. Returns the play function (for other buttons, e.g. "Watch the trailer").
+     The file is a 1080p copy of the 4K render (site/README.md, "The trailer"). */
+  const TRAILER_SRC = '/assets/video/course-trailer.mp4';
+  function trailer(player) {
+    const play = () => {
+      if (player.classList.contains('started')) return;
+      const v = document.createElement('video');
+      v.src = TRAILER_SRC;
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.poster = player.querySelector('.poster').src;
+      v.setAttribute('aria-label', 'Course trailer, 2 minutes 23 seconds, captions included');
+      player.querySelector('.poster').replaceWith(v);
+      player.classList.add('started');
+      v.play().catch(() => {}); // if the browser refuses, the controls are there
+    };
+    player.querySelector('.play').addEventListener('click', play);
+    return play;
+  }
+
   const colour = { cyan: '#00e5ff', magenta: '#ff2bd1', amber: '#ffb02e', pink: '#ff6ec7', green: '#7dffb0', red: '#ff5470' };
 
-  window.SURVEY = { modules, experience, boards, extras, lengths, formats, load, save, submit, backdrop, reveals, colour, endpoint };
+  window.SURVEY = { modules, experience, boards, extras, lengths, formats, load, save, submit, backdrop, reveals, trailer, colour, endpoint };
 })();

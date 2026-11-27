@@ -184,7 +184,8 @@ export const WHY = {
   ] as Caption[],
 };
 
-export const CTA = { line: at('c1'), title: at('c1') + 0.2, name: at('c1') + 1.2 };
+/** the survey address shows under the name from just after "me." to the end (about 3 s) */
+export const CTA = { line: at('c1'), title: at('c1') + 0.2, name: at('c1') + 1.2, link: at('c1') + 1.5, url: 'survey.learnesp32.com' };
 
 // ── sound (scripts/intro-audio.ts) ─────────────────────────────────────────
 

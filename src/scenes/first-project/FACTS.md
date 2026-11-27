@@ -31,7 +31,10 @@ that setup really does (event ids in `take.json`).
 | 17 | Lightning icon = "Flash Device"; the first time it asks "Select flash method" (JTAG / UART / DFU); UART flashes over the same USB cable; "Flash Done ⚡️" a few seconds later | take `flash-item` (aria-label "zap, Flash Device"), `method` (placeholder "Select flash method, you can modify the choice later from 'settings.json' (idf.flashType)"), `flash-done` (3.8 s after the click); extension string `"Flash Done ⚡️"` |
 | 18 | Monitor icon = "Monitor Device"; the board restarts and prints `I (253) main_task: Calling app_main()`, `Hello world!`, `I (263) main_task: Returned from app_main()` | take `monitor-item`, `hello`; app_startup.c 204–207 (claim 7) |
 | 19 | Ctrl+] stops the monitor | ESP-IDF v6.1 docs api-guides/tools/idf-monitor.rst ("Ctrl-]" → "Exit the program", 24, 66); take `monitor-exit` → the terminal returns to the prompt |
-| 20 | Next video: Basic GPIO (its intro) | `AGENTS.md` course order: the last video of a section points to the next section's intro |
+| 20 | Next video: working with an AI agent | `AGENTS.md` course order, module 0 (Setup): intro → install-esp-idf → first-project → working with an AI agent → chips and boards (order set 13 Nov 2026) |
+| 21 | `#include <stdio.h>` brings in ready-made code, including `printf` | C standard: `printf` is declared in `<stdio.h>`; ESP-IDF's libc (Picolibc in v6) provides it |
+| 22 | Flashing copies the program into the board's memory | the extension's Flash Device runs `idf.py flash` / esptool, which writes the app binary (and bootloader, partition table) to the chip's flash memory; ESP-IDF v6.1 docs get-started "Flash onto the Device" |
+| 23 | The serial port is the connection the computer uses to talk to the board over the USB cable | ESP-IDF v6.1 docs get-started/establish-serial-connection.rst (the board appears as a serial port, `COM3`, `/dev/ttyUSB0`) |
 
 **The wizard is shown, not used:** in 2.3.0 the New Project Wizard can't make an empty project.
 Its template list offers `sample_project`, but selecting it shows no "Create project" button: for
