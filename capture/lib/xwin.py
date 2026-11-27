@@ -12,6 +12,9 @@
                                          by another window unpainted otherwise)
   xwin.py :99 warp   X Y              → move the pointer (e.g. off a window after a
                                          person clicked through VNC)
+  xwin.py :99 click  X Y              → a real left click (XTEST) at screen X Y: reaches
+                                         what CDP can't, e.g. Chromium's PDF viewer
+  xwin.py :99 scroll X Y N            → N wheel notches at X Y (N < 0: up), via XTEST
 
 Xvfb has no window manager, so nothing honours maximize/fullscreen/raise
 requests from apps; we configure the windows ourselves. When several windows
@@ -67,6 +70,24 @@ if cmd == 'list':
 elif cmd == 'warp':
     screen.root.warp_pointer(int(sys.argv[3]), int(sys.argv[4]))
     d.sync()
+elif cmd in ('click', 'scroll'):
+    import time
+    from Xlib.ext import xtest
+    screen.root.warp_pointer(int(sys.argv[3]), int(sys.argv[4]))
+    d.sync()
+    time.sleep(0.05)
+    if cmd == 'click':
+        presses = [1]
+    else:
+        n = int(sys.argv[5])
+        presses = [5 if n > 0 else 4] * abs(n)
+    for b in presses:
+        xtest.fake_input(d, X.ButtonPress, b)
+        d.sync()
+        time.sleep(0.03)
+        xtest.fake_input(d, X.ButtonRelease, b)
+        d.sync()
+        time.sleep(0.06)
 else:
     win, info = find(sys.argv[3])
     if cmd == 'fill':

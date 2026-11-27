@@ -27,3 +27,4 @@ capture/.devhome-pi-code/
 capture/.devhome-pi-run/
 # install-pi part takes (joined into take.mp4): rebuilt by the takes
 public/install-pi/take-*.mp4
+capture/.devhome-cab/

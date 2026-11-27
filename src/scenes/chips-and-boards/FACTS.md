@@ -55,6 +55,12 @@ on espressif.com but not ESP-IDF v6.0.2 targets: not shown.)
 
 ## The three memories
 
+The analogy: **workbench = RAM** (small, at hand, cleared at power-off), **bookshelf = flash**
+(holds everything, kept), **side table = PSRAM** (bigger, a step away, cleared too). "Desk" was
+first: the voice's "desk" was heard as "disk" (Whisper, m2/m6), so it's a workbench.
+Blocks on screen: memory scene ■ = 512 KB (RAM 1, flash 32, PSRAM 16); decode and project
+scenes ■ = 1 MB (labelled).
+
 | Fact | Source |
 |---|---|
 | "RAM: Internal random-access memory, volatile. It's the primary memory of the chip" | part-numbers blog, "Memory options" |
@@ -80,6 +86,7 @@ on espressif.com but not ESP-IDF v6.0.2 targets: not shown.)
 | Chip names (S3): **F** = flash in the chip's package, **H/N** = flash temperature, number = MB; **R** = PSRAM in the package, number = MB; **H** after R = PSRAM high temperature; **V** = 1.8 V. Parts: ESP32-S3, S3FN8, S3RH2, S3R8, S3R16V, S3FH4R2 | S3 datasheet v2.2, 1.1 Nomenclature (Figure 1-1), Table 1-1 |
 | Original ESP32 names follow a different pattern: ESP32-**D0WD-V3** = D dual core, 0 no in-package flash, WD Wi-Fi + Bluetooth dual mode, V3 chip revision v3 | ESP32 datasheet v5.3, Figure 1-1 ESP32 Series Nomenclature |
 | **Trap:** on modules with Octal SPI PSRAM (R8, R16V) "pins IO35, IO36, and IO37 are connected to the Octal SPI PSRAM and are not available for other uses" | WROOM-1 datasheet, Table 3-1 note b |
+| The pins drawn beside them as free: IO4, IO5, IO6, IO7 (module pins 4–7: RTC_GPIO, GPIO, TOUCH, ADC1) and IO38 (pin 31: GPIO38, FSPIWP) — no strapping or JTAG role (IO0/45/46/3 strap, IO39–42 are JTAG by default: not drawn) | WROOM-1 datasheet Table 3-1, Table 4-1 |
 | R8 and R16V modules: –40 ~ 65 °C (not on screen; in FACTS only) | WROOM-1 datasheet 1.2 |
 
 ## Where the datasheets are (browser take; recheck on the take)
@@ -111,6 +118,10 @@ Detected flash size: 16MB
 | `esptool flash-id` prints the chip type, its features (incl. embedded PSRAM size) and the detected flash size | lab log above |
 | 16 MB flash + embedded 8 MB PSRAM = what an N16R8 module carries | lab log; WROOM-1 Table 1-1 |
 | esptool v5 commands use dashes (`flash-id`, `chip-id`) | esptool v5.3.1 run above |
+| **On screen the command is `python -m esptool flash-id`.** In the learner's ESP-IDF v6.1 terminal (the take's sandbox, esptool v5.6.0) `esptool` is a shell function that runs the old `esptool.py` wrapper, which first prints "Warning: DEPRECATED: 'esptool.py' wrapper is deprecated. Please use 'esptool' or 'python -m esptool' instead."; `python -m esptool` prints the same answer with no warning | take dev run 27 Nov 2026 (`type -a esptool` in the ESP-IDF terminal); take.json `cmd` |
+| The take's answer (ESP-IDF v6.1, esptool v5.6.0): "Connected to ESP32-S3 on /dev/ttyACM0", "Chip type: ESP32-S3 (QFN56) (revision v0.1)", "Features: Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)", "Detected flash size: 16MB" | take.json events `chip`, `features`, `flash`; frames |
+| "esptool is the program that flashes your board": the ESP-IDF build system's flash target runs esptool (`components/esptool_py`), which the extension's Flash button calls through `idf.py flash` | v6.0.2 `components/esptool_py/project_include.cmake` (`ESPTOOLPY` … `write-flash`) |
+| The ESP-IDF terminal: status-bar item "Open ESP-IDF Terminal" (terminal icon); it prints the environment it sets up and "You are now using IDF version 6.1.0." | take events `term-btn`, `term-open` |
 | A new project is set up for **2 MB** of flash (`ESPTOOLPY_FLASHSIZE` default `ESPTOOLPY_FLASHSIZE_2MB`) and **doesn't use PSRAM** (`SPIRAM` default `n`), whatever the board has | v6.0.2 `components/esptool_py/Kconfig.projbuild:112-114`; `components/esp_psram/esp32s3/Kconfig.spiram:1-3` |
 | install-pi's monitor showed it: "W (228) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header." | install-pi FACTS (`mon-out`) |
 

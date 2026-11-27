@@ -26,6 +26,7 @@ import { InstallESPIDF, INSTALL_FRAMES } from './scenes/install-esp-idf/InstallE
 import { FirstProject, FIRST_FRAMES } from './scenes/first-project/FirstProject';
 import { AIAgents, AI_AGENTS_FRAMES } from './scenes/ai-agents/AIAgents';
 import { InstallPi, INSTALL_PI_FRAMES } from './scenes/install-pi/InstallPi';
+import { ChipsAndBoards, CHIPS_FRAMES } from './scenes/chips-and-boards/ChipsAndBoards';
 
 const W = 1920;
 const H = 1080;
@@ -357,6 +358,19 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={INSTALL_PI_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Setup: chips and boards (explainer + a recorded take, capture/takes/chips-and-boards.ts) */}
+    <Composition
+      id="ChipsAndBoards"
+      component={() => (
+        <Stage screen>
+          <ChipsAndBoards />
+        </Stage>
+      )}
+      durationInFrames={CHIPS_FRAMES}
       fps={FPS}
       width={W}
       height={H}
