@@ -2,10 +2,11 @@
  * 8 · vTaskDelay(pdMS_TO_TICKS(500)) — waiting, the FreeRTOS way.
  *
  *   ticks    CONFIG_FREERTOS_HZ = 100 → 1 tick = 10 ms → 500 × 100 ÷ 1000 = 50 ticks
- *   round    integer division rounds down: pdMS_TO_TICKS(5) = 0 → vTaskDelay(0) doesn't wait
- *   sleep    your task is blocked; the CPU is free; the pin holds its level (a register bit)
- *   wdt      no delay → IDLE0 never runs → "Task watchdog got triggered" after 5 s
- *   dimmer   …and the pin flips too fast to see → the LED just looks dimmer
+ *   round    the conversion rounds down: pdMS_TO_TICKS(5) = 0 → vTaskDelay(0) doesn't wait
+ *   sleep    task = a running program; blocked = asleep until the time is up; the processor is
+ *            free; the pin holds its level by itself
+ *   wdt      no delay → nothing else gets a turn → "Task watchdog got triggered" after 5 s
+ *   dimmer   …and the pin flips too fast to see → the LED just looks dimmer, not off
  *
  * FACTS: projdefs.h pdMS_TO_TICKS; freertos/Kconfig FREERTOS_HZ; tasks.c vTaskDelay;
  * esp_system/Kconfig task WDT defaults; task_wdt.c; esp_task.h (main task prio 1, CPU 0).
@@ -17,7 +18,8 @@ import { Explainer, GREEN, mono, RED, VIEW_H as H, VIEW_W as W } from '../../com
 import { Led } from '../../components/Gadgets';
 import { fusion, integrate, pinHigh } from '../../components/pwm';
 import { C, FONT, hexA } from '../../theme/palette';
-import { after, clamp01, inOutLocal, Pill } from './parts';
+import { highlightC } from '../../components/syntax';
+import { after, clamp01, CodeBlock, inOutLocal, Pill } from './parts';
 import { DELAY as S, DELAY_MS, FPS, LOG_WDT, msToTicks, sceneDur, TICK_HZ } from './timeline';
 
 const ARG_COLOR = [C.cyan, C.amber];
@@ -40,8 +42,8 @@ export const Delay: React.FC = () => {
       captions={S.captions}
       views={[
         { at: V.ticks, component: TicksView, active: [1], label: 'milliseconds → FreeRTOS ticks', accent: C.cyan, right: (t) => (t >= S.ticks.fifty && t < S.ticks.fifty + 0.7 ? 'real time' : `CONFIG_FREERTOS_HZ = ${TICK_HZ}`) },
-        { at: V.round, component: RoundView, active: [1], label: 'pdMS_TO_TICKS rounds down · projdefs.h', accent: C.amber },
-        { at: V.sleep, component: SleepView, active: [0], label: 'while your task is blocked', accent: GREEN, right: () => 'not to scale' },
+        { at: V.round, component: RoundView, active: [1], label: 'pdMS_TO_TICKS rounds down', accent: C.amber },
+        { at: V.sleep, component: SleepView, active: [0], label: 'while your task is blocked (asleep)', accent: GREEN, right: () => 'not to scale' },
         { at: V.wdt, component: WdtView, active: [0], label: 'take the delays out · the task watchdog', accent: RED, right: () => 'recorded in QEMU' },
         { at: V.dimmer, component: DimmerView, active: [0], label: 'take the delays out · the LED', accent: RED },
       ]}
@@ -109,28 +111,22 @@ const RoundView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 50, alignItems: 'center', padding: '0 40px' }}>
       <div style={{ display: 'grid', gap: 22 }}>
-        <div style={{ opacity: down, ...mono(22, '#cfd6ff'), lineHeight: 1.6, borderRadius: 14, border: '1px solid rgba(255,255,255,.14)', padding: '14px 18px', background: 'rgba(10,4,32,.6)' }}>
-          #define pdMS_TO_TICKS( xTimeInMs ) {'\\'}
-          <br />
-          &nbsp;&nbsp;( ( xTimeInMs ) * configTICK_RATE_HZ <b style={{ color: C.amber }}>/ 1000U</b> )
-          <div style={mono(15, C.muted)}>FreeRTOS projdefs.h (casts trimmed) · integer division</div>
+        <div style={{ opacity: down, ...mono(28, C.ink), lineHeight: 1.6 }}>
+          ms × {TICK_HZ} ÷ 1000 = ticks
+          <div style={{ ...mono(22, C.muted) }}>whole ticks only: anything after the point is dropped</div>
         </div>
         <div style={{ opacity: five, ...mono(30, C.ink), lineHeight: 1.5 }}>
-          pdMS_TO_TICKS(5) = 5 × 100 ÷ 1000
+          pdMS_TO_TICKS(<b style={{ color: C.amber }}>5</b>) = 5 × 100 ÷ 1000
           <br />
-          <span style={{ paddingLeft: 285 }}>= 0.5</span> <span style={{ color: RED, opacity: zero }}>→ 0</span>
+          <span style={{ paddingLeft: 285 }}>= 0.5</span> <span style={{ color: RED, opacity: zero }}>→ 0 ticks</span>
         </div>
       </div>
-      <div style={{ display: 'grid', gap: 18, opacity: nw, transform: `translateY(${(1 - nw) * 16}px)` }}>
-        <div style={mono(34, '#fff')}>
-          vTaskDelay(<b style={{ color: RED }}>0</b>);
-        </div>
-        <div style={{ fontSize: 24, color: C.muted, fontStyle: 'italic' }}>"A delay time of zero just forces a reschedule." — FreeRTOS tasks.c</div>
-        <div>
-          <Pill color={RED} size={24}>
-            no wait at all
-          </Pill>
-        </div>
+      <div style={{ display: 'grid', gap: 18, opacity: nw, transform: `translateY(${(1 - nw) * 16}px)`, justifyItems: 'start' }}>
+        <CodeBlock lines={['vTaskDelay(0);']} t={t} strong={['0']} size={34} lineHeight={1.4} />
+        <div style={{ fontSize: 24, color: C.ink }}>a delay of zero ticks doesn't wait at all</div>
+        <Pill color={RED} size={24}>
+          no wait
+        </Pill>
       </div>
     </div>
   );
@@ -138,10 +134,11 @@ const RoundView: React.FC<{ t: number }> = ({ t }) => {
 
 const SleepView: React.FC<{ t: number }> = ({ t }) => {
   const s = S.sleep;
+  const task = after(t, s.task);
   const blocked = after(t, s.blocked);
+  const asleep = after(t, s.asleep);
   const free = after(t, s.free);
   const keeps = after(t, s.keeps);
-  const bit = after(t, s.bit);
   const x0 = 270;
   const x1 = W - 40;
   const span = x1 - x0;
@@ -150,17 +147,20 @@ const SleepView: React.FC<{ t: number }> = ({ t }) => {
   const yP = 300;
   const seg = [
     { a: 0, b: 0.04, label: '', c: C.amber },
-    { a: 0.04, b: 0.5, label: 'blocked · 50 ticks', c: C.muted },
+    { a: 0.04, b: 0.5, label: 'blocked · asleep for 50 ticks', c: C.muted },
     { a: 0.5, b: 0.54, label: '', c: C.amber },
-    { a: 0.54, b: 1, label: 'blocked · 50 ticks', c: C.muted },
+    { a: 0.54, b: 1, label: 'blocked · asleep for 50 ticks', c: C.muted },
   ];
   return (
     <svg width={W} height={H} style={{ display: 'block' }}>
-      <text x={20} y={yL + 8} style={mono(22, C.cyan)}>
+      <text x={20} y={yL + 8} opacity={task} style={mono(22, C.cyan)}>
         your task
       </text>
+      <text x={20} y={yL + 34} opacity={task} style={mono(16, C.muted)}>
+        = app_main, running
+      </text>
       <text x={20} y={yC + 8} style={mono(22, GREEN)}>
-        CPU 0
+        processor
       </text>
       <text x={20} y={yP + 8} style={mono(22, C.pink)}>
         GPIO 2
@@ -170,7 +170,7 @@ const SleepView: React.FC<{ t: number }> = ({ t }) => {
           <g key={i}>
             <rect x={x0 + span * g.a} y={yL - 28} width={span * (g.b - g.a)} height={56} rx={8} fill={hexA(g.c, g.c === C.amber ? 0.5 : 0.1)} stroke={g.c} strokeWidth={g.c === C.amber ? 2 : 1.5} strokeDasharray={g.c === C.amber ? undefined : '6 6'} />
             {g.label && (
-              <text x={x0 + (span * (g.a + g.b)) / 2} y={yL + 8} textAnchor="middle" style={mono(22, C.muted)}>
+              <text x={x0 + (span * (g.a + g.b)) / 2} y={yL + 8} textAnchor="middle" opacity={0.4 + 0.6 * asleep} style={mono(22, C.muted)}>
                 {g.label}
               </text>
             )}
@@ -182,7 +182,7 @@ const SleepView: React.FC<{ t: number }> = ({ t }) => {
           <g key={i}>
             <rect x={x0 + span * g.a} y={yC - 28} width={span * (g.b - g.a)} height={56} rx={8} fill={hexA(GREEN, 0.14)} stroke={GREEN} strokeWidth={1.5} />
             <text x={x0 + (span * (g.a + g.b)) / 2} y={yC + 8} textAnchor="middle" style={mono(22, GREEN, { fontWeight: 700 })}>
-              free: other tasks, or idle ✓
+              free for other work ✓
             </text>
           </g>
         ))}
@@ -199,13 +199,10 @@ const SleepView: React.FC<{ t: number }> = ({ t }) => {
           stays HIGH the whole time
         </text>
       </g>
-      <g opacity={bit} transform={`translate(${x0 + span * 0.12} ${H - 110})`}>
-        <rect x={0} y={0} width={620} height={72} rx={14} fill="rgba(10,4,32,.9)" stroke={C.cyan} strokeWidth={2} />
-        <text x={24} y={46} style={mono(28, C.ink)}>
-          GPIO_OUT_REG · bit 2 = <tspan fill={C.amber} fontWeight={700}>1</tspan>
-        </text>
-        <text x={640} y={46} style={mono(24, C.muted)}>
-          ← that's what holds it
+      <g opacity={keeps} transform={`translate(${x0 + span * 0.12} ${H - 110})`}>
+        <rect x={0} y={0} width={1080} height={72} rx={14} fill="rgba(10,4,32,.9)" stroke={C.cyan} strokeWidth={2} />
+        <text x={24} y={46} style={mono(26, C.ink)}>
+          the pin holds its level <tspan fill={C.amber} fontWeight={700}>by itself</tspan> — nothing has to keep holding it
         </text>
       </g>
     </svg>
@@ -215,12 +212,12 @@ const SleepView: React.FC<{ t: number }> = ({ t }) => {
 const LOOP = ['while (1) {', '    gpio_set_level(LED, 1);', '    vTaskDelay(pdMS_TO_TICKS(500));', '    gpio_set_level(LED, 0);', '    vTaskDelay(pdMS_TO_TICKS(500));', '}'];
 
 const StruckLoop: React.FC<{ out: number; size?: number }> = ({ out, size = 26 }) => (
-  <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: size, lineHeight: 1.55, color: '#cfd6ff' }}>
+  <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: size, lineHeight: 1.55, color: C.ink }}>
     {LOOP.map((l, i) => {
       const isDelay = l.includes('vTaskDelay');
       return (
-        <div key={i} style={{ position: 'relative', opacity: isDelay ? 1 - 0.6 * out : 1, color: isDelay && out > 0.5 ? RED : undefined }}>
-          {l}
+        <div key={i} style={{ position: 'relative', whiteSpace: 'pre', opacity: isDelay ? 1 - 0.6 * out : 1 }}>
+          {highlightC(l, isDelay && out > 0.5 ? { color: RED } : {})}
           {isDelay && <span style={{ position: 'absolute', left: size * 2.4, top: '52%', height: 3, width: `${out * size * 0.6 * 31}px`, background: RED, boxShadow: `0 0 8px ${RED}` }} />}
         </div>
       );
@@ -231,14 +228,17 @@ const StruckLoop: React.FC<{ out: number; size?: number }> = ({ out, size = 26 }
 const WdtView: React.FC<{ t: number }> = ({ t }) => {
   const w = S.wdt;
   const out = after(t, w.out, 0.4);
-  const clock = clamp01((t - w.wdt) / (w.five - w.wdt)); // the 5 s countdown, compressed to the VO
+  const clock = clamp01((t - w.turn) / Math.max(0.5, w.five - w.turn)); // the 5 s countdown, compressed to the VO
   const fire = after(t, w.five);
-  const idle = after(t, w.idle);
+  const check = after(t, w.check);
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '640px 1fr', gap: 40, alignItems: 'center', padding: '0 20px' }}>
       <StruckLoop out={out} />
       <div style={{ display: 'grid', gap: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, opacity: after(t, w.wdt) }}>
+        <div style={{ opacity: after(t, w.turn), fontSize: 23, color: C.ink }}>
+          your loop never sleeps → <b style={{ color: RED }}>nothing else ever gets a turn</b>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, opacity: after(t, w.turn) }}>
           <div style={{ width: 360, height: 18, borderRadius: 9, background: 'rgba(255,255,255,.08)', overflow: 'hidden' }}>
             <div style={{ width: `${clock * 100}%`, height: '100%', background: `linear-gradient(90deg, ${hexA(RED, 0.4)}, ${RED})` }} />
           </div>
@@ -251,9 +251,9 @@ const WdtView: React.FC<{ t: number }> = ({ t }) => {
           <br />
           <span style={{ color: C.muted }}>recorded in QEMU · 5 s after app_main started (3647 → 8647 ms)</span>
         </div>
-        <div style={{ opacity: idle, fontSize: 23, color: C.ink, lineHeight: 1.45 }}>
-          your task (priority 1, CPU 0) never blocks → the <b style={{ color: C.cyan }}>idle task</b> (priority 0) never runs
-          <span style={{ color: C.muted }}> · by default it only warns, and keeps warning</span>
+        <div style={{ opacity: check, fontSize: 23, color: C.ink, lineHeight: 1.45 }}>
+          the <b style={{ color: C.cyan }}>task watchdog</b> = a check built into ESP-IDF that warns you when that happens
+          <span style={{ color: C.muted }}> · IDLE0 in the log is the task that should get a turn · it only warns, and keeps warning</span>
         </div>
       </div>
     </div>
@@ -275,12 +275,8 @@ const DimmerView: React.FC<{ t: number }> = ({ t }) => {
       </div>
       <div style={{ display: 'grid', justifyItems: 'center', alignContent: 'center', gap: 14 }}>
         <Led brightness={led} size={210} />
-        <div style={{ opacity: after(t, d.dim), ...mono(28, C.amber) }}>looks dimmer — not blinking</div>
-        <div style={{ opacity: after(t, d.hold) }}>
-          <Pill color={C.amber} size={24}>
-            hold that thought…
-          </Pill>
-        </div>
+        <div style={{ opacity: after(t, d.dim), ...mono(28, C.amber) }}>looks dimmer — not off</div>
+        <div style={{ opacity: after(t, d.dim), fontSize: 22, color: C.muted }}>it's still blinking, far too fast to see</div>
       </div>
       <div style={{ gridColumn: '1 / -1' }}>
         <Scope duty={0.5} phase={phase} cycles={4 + 40 * inOutLocal((t - d.fast) / 2.2)} W={1490} H={100} nowDot={1 - fz} />

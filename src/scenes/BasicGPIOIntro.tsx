@@ -1,6 +1,7 @@
 /**
- * Basic GPIO intro — the course's first video (section intro, SCRIPT.md).
- *   want → what (GPIO) → map (gpio, gpio-input) → needs → go
+ * Basic GPIO intro — module 1's intro video (section intro, SCRIPT.md).
+ *   want (the letterbox) → what (pin, GPIO, output / input, digital)
+ *     → map (theory gpio + gpio-input, the build, on the bench) → needs → go
  * Picture and soundtrack are both driven by ./basic-gpio-intro/timeline.ts.
  */
 import React from 'react';

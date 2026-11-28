@@ -18,7 +18,8 @@
  *           blips when it works, thumps on the big moments
  *   MUSIC   the house pad (C3·E3·A3 over A2), ducked under VO, cut before the payoff, resolving to A major
  *
- * Output: public/gpio/mix.wav (−16 LUFS, −1.5 dBTP) + stems in out/1-basic-gpio/gpio-stems/.
+ * Output: public/gpio/mix.wav (−16 LUFS, −1.5 dBTP) + stems in out/<SECTION>/<NUMBER>-gpio-stems/
+ * (the number is the video's place in its module, from the timeline).
  */
 import { join } from 'node:path';
 import { biquad, db, level, master, pad, pulse, ROOT, S, sfx, smooth, SR, talkingEnvelope, track, voiceover } from './lib/audio.ts';
@@ -32,6 +33,7 @@ import {
   DELAY_MS,
   DIRECTION,
   msToTicks,
+  NUMBER,
   PAYOFF,
   PROBLEM,
   RESET,
@@ -40,13 +42,14 @@ import {
   sceneDur,
   sceneStart,
   SECONDS,
+  SECTION,
   VO,
   VOICE,
   WRITE,
 } from '../src/scenes/gpio/timeline.ts';
 
 const PUBLIC = join(ROOT, 'public/gpio');
-const STEMS = join(ROOT, 'out/1-basic-gpio/gpio-stems');
+const STEMS = join(ROOT, 'out', SECTION, `${NUMBER}-gpio-stems`);
 const T = track(SECONDS);
 const N = T.N;
 const abs = (scene: SceneId, t: number) => sceneStart(scene) + t;
@@ -103,21 +106,25 @@ const { buf: sfxBuf, tick, thump, clack, buzz, blip } = sfx(T);
 // problem: the line runs — and nothing happens
 {
   const at = (x: number) => abs('problem', x);
-  tick(at(PROBLEM.codeIn), 2000, 0.09);
   tick(at(PROBLEM.ledIn), 2000, 0.09);
-  tick(at(PROBLEM.reset), 3100, 0.05);
-  tick(at(PROBLEM.listening), 3100, 0.06);
+  tick(at(PROBLEM.pinIn), 3100, 0.05);
+  tick(at(PROBLEM.codeIn), 2000, 0.09);
   tick(at(PROBLEM.run));
   blip(at(PROBLEM.espOk), 660, 990, 0.04);
   buzz(at(PROBLEM.dark), 0.07);
+  tick(at(PROBLEM.reset), 3100, 0.05);
+  tick(at(PROBLEM.listening), 3100, 0.06);
+  tick(at(PROBLEM.drive), 3100, 0.05);
 }
 
-// answer: the gate closes, the level switch throws, G·P·I·O lands
+// answer: the missing line drops in, the level is set, the LED lights, G·P·I·O lands
 {
   const at = (x: number) => abs('answer', x);
+  tick(at(ANSWER.steps), 2000, 0.09);
   clack(at(ANSWER.output), 0.18);
-  clack(at(ANSWER.high), 0.2);
-  clack(at(ANSWER.low), 0.16);
+  tick(at(ANSWER.level));
+  blip(at(ANSWER.lights), 660, 990, 0.08);
+  for (const x of [ANSWER.defs.output, ANSWER.defs.input, ANSWER.defs.general]) tick(at(x), 3100, 0.05);
   ANSWER.letters.forEach((l, i) => tick(at(l), 1800 + 250 * i, 0.15));
   thump(at(ANSWER.letters[3]), 0.3);
 }
@@ -135,7 +142,7 @@ function explainer(scene: SceneId, x: { run: number; args: { at: number }[]; vie
 {
   const at = (x: number) => abs('circuit', x);
   explainer('circuit', CIRCUIT);
-  tick(at(CIRCUIT.wiring.module), 3100, 0.05);
+  for (const x of [CIRCUIT.wiring.loop, CIRCUIT.wiring.module, CIRCUIT.wiring.groundDef, CIRCUIT.wiring.resistorDef, CIRCUIT.wiring.voltsDef]) tick(at(x), 3100, 0.05);
   clack(at(CIRCUIT.wiring.high), 0.16);
   blip(at(CIRCUIT.wiring.current), 660, 990, 0.06);
   for (const x of [CIRCUIT.ohm.same, CIRCUIT.ohm.drops, CIRCUIT.ohm.leaving, CIRCUIT.ohm.over]) tick(at(x), 2400, 0.07);
@@ -153,12 +160,12 @@ function explainer(scene: SceneId, x: { run: number; args: { at: number }[]; vie
   const R = RESET;
   const at = (x: number) => abs('reset', x);
   explainer('reset', R);
-  for (const x of [R.module.gpio, R.module.notPos, R.module.wroom]) tick(at(x), 3100, 0.05);
+  for (const x of [R.name.define, R.name.num2, R.module.gpio, R.module.notPos, R.module.wroom]) tick(at(x), 3100, 0.05);
   clack(at(R.module.pin24), 0.16);
   tick(at(R.module.io2), 2800, 0.06);
   for (const x of [R.count.has34, R.count.out28]) tick(at(x), 2400, 0.07);
   for (const x of [R.state.gpio, R.state.input, R.state.output, R.state.pullup]) tick(at(x), 2800, 0.06);
-  blip(at(R.state.floating), 660, 990, 0.05);
+  blip(at(R.state.holds), 660, 990, 0.05);
 }
 
 // gpio_set_direction
@@ -170,12 +177,13 @@ function explainer(scene: SceneId, x: { run: number; args: { at: number }[]; vie
   clack(at(D.driver.high), 0.14);
   clack(at(D.driver.low), 0.12);
   tick(at(D.modes.outOnly), 2800, 0.06);
-  buzz(at(D.modes.readZero), 0.05);
+  buzz(at(D.modes.inputOff), 0.05);
   blip(at(D.modes.inout), 660, 990, 0.05);
   tick(at(D.fail.code));
   buzz(at(D.fail.log), 0.07);
   tick(at(D.fail.ret), 3100, 0.05);
   tick(at(D.fail.wrap), 2350, 0.1);
+  tick(at(D.fail.checks), 3100, 0.05);
   thump(at(D.fail.stops), 0.18);
   tick(at(D.start.unknown), 3100, 0.05);
   clack(at(D.start.first), 0.14);
@@ -191,7 +199,9 @@ function explainer(scene: SceneId, x: { run: number; args: { at: number }[]; vie
   clack(at(W.level.low), 0.16);
   for (const x of [W.bands.voh, W.bands.vol]) tick(at(x), 2400, 0.07);
   thump(at(W.bands.only), 0.18);
+  tick(at(W.bands.digital), 3100, 0.05);
   tick(at(W.value.whole), 2800, 0.06);
+  tick(at(W.value.zero), 2400, 0.07);
   blip(at(W.value.any), 660, 990, 0.06);
   tick(at(W.cpu.wait), 2350, 0.1);
   blip(at(W.cpu.returns), 660, 990, 0.06);
@@ -216,10 +226,13 @@ tick(abs('blink', BLINK.second), 3100, 0.05);
   tick(at(D.round.down), 3100, 0.05);
   tick(at(D.round.five), 2400, 0.07);
   buzz(at(D.round.zero), 0.06);
+  tick(at(D.sleep.task), 3100, 0.05);
+  tick(at(D.sleep.blocked), 2800, 0.06);
   blip(at(D.sleep.free), 660, 990, 0.06);
-  clack(at(D.sleep.bit), 0.16);
+  clack(at(D.sleep.keeps), 0.16);
   buzz(at(D.wdt.out), 0.05);
   buzz(at(D.wdt.five), 0.08);
+  tick(at(D.wdt.check), 3100, 0.05);
   tick(at(D.dimmer.dim), 3100, 0.05);
 }
 
@@ -241,6 +254,7 @@ tick(abs('payoff', PAYOFF.output), 1800, 0.08);
 tick(abs('payoff', PAYOFF.level), 2100, 0.08);
 thump(abs('payoff', PAYOFF.line), 0.45);
 PAYOFF.recap.forEach((r, i) => tick(abs('payoff', r.at), 1600 + 200 * i, 0.08));
+tick(abs('payoff', PAYOFF.next), 2400, 0.08);
 
 // ── 4. music ───────────────────────────────────────────────────────────────
 

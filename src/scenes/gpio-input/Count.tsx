@@ -1,20 +1,23 @@
 /**
  * 9 · COUNTING PRESSES — level vs edge, and bounce.
  *   hold      counting zeros: 1 s held = 100 reads = 100 "presses" ✗
- *   edge      a press is a change: last == 1 && level == 0 → 1 ✓
- *   bounce    zoomed into the edge: the contacts chatter before settling
+ *   edge      a press is a change: the trace drops on its word, last == 1 && level == 0 → 1 ✓,
+ *             printf prints "presses: 1"
+ *   bounce    zoomed into the drop: the contacts chatter before settling
  *   stats     Ganssle: ~1.6 ms average, 6.2 ms worst (16 switches)
  *   grids     read every µs → several counts; every 10 ms → at most one read in the bounce → 1
- *   debounce  no hardware glitch filter on ESP32 → the tick is your debouncer; a bad switch can outlast it
+ *   debounce  nothing in the ESP32 filters bounce → the tick is your debouncer; a bad switch can outlast it
  *
- * The bounce shape is illustrative (its length matches Ganssle's average).
- * FACTS: Ganssle pdf l.118–134, l.855–859; soc_caps.h (no glitch filter); log format.
+ * v4: printf instead of ESP_LOGI (logging isn't taught yet); the printed line is printf output
+ * until the lab's variant 2 is re-run in QEMU (FACTS.md); code syntax-coloured; the edge
+ * animates. The bounce shape is illustrative (its length matches Ganssle's average).
+ * FACTS: Ganssle pdf l.118–134, l.855–859; soc_caps.h (no glitch filter).
  */
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { GREEN, mono, RED } from '../../components/Explainer';
-import { C, FONT, hexA } from '../../theme/palette';
-import { after, BIG_H, BIG_W, Pill, SerialLog, ViewStage } from './parts';
+import { C, hexA } from '../../theme/palette';
+import { after, BIG_H, BIG_W, CodeBlock, Pill, SerialLog, TactSwitch, ViewStage } from './parts';
 import { bounceLow, COUNT as S, countFalls, FPS, LOG_PRESS, sceneDur, TICK_MS } from './timeline';
 
 export const Count: React.FC = () => {
@@ -35,7 +38,7 @@ export const Count: React.FC = () => {
         { at: V.bounce, component: BounceView, label: 'zoom in: one press, in milliseconds', accent: C.magenta, right: () => 'illustration' },
         { at: V.stats, component: StatsView, label: 'how long do switches bounce?', accent: C.magenta, right: () => 'J. Ganssle, A Guide to Debouncing' },
         { at: V.grids, component: GridsView, label: 'the same bounce, read two ways', accent: C.cyan },
-        { at: V.debounce, component: DebounceView, label: 'so who debounces?', accent: GREEN, right: () => 'ESP32 · soc_caps.h' },
+        { at: V.debounce, component: DebounceView, label: 'so who debounces?', accent: GREEN, right: () => 'ESP32 · nothing built in for this' },
       ]}
     />
   );
@@ -51,11 +54,7 @@ const HoldView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', alignItems: 'center', gap: 40, padding: '0 40px' }}>
       <div style={{ display: 'grid', gap: 20, opacity: after(t, h.zeros) }}>
-        <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 26, lineHeight: 1.6, color: '#cfd6ff' }}>
-          <div>if (gpio_get_level(BUTTON) == 0) {'{'}</div>
-          <div style={{ color: RED }}>    presses++;     // every read?</div>
-          <div>{'}'}</div>
-        </pre>
+        <CodeBlock lines={['if (gpio_get_level(BUTTON) == 0) {', '    presses++;     // every read?', '}']} t={t} size={26} lineHeight={1.6} red={[1]} />
         <div style={{ opacity: after(t, h.hold), fontSize: 26, color: C.ink }}>
           button held for <b style={{ color: C.cyan }}>1 s</b>, read every <b style={{ color: C.cyan }}>10 ms</b>
         </div>
@@ -95,23 +94,25 @@ const EdgeView: React.FC<{ t: number }> = ({ t }) => {
   const zero = after(t, e.zero);
   const rem = after(t, e.remember);
   const falls = after(t, e.falls);
-  const hot = (i: number) => (i === 3 && t >= e.remember) || ((i === 4 || i === 5) && t >= e.falls);
+  const print = after(t, e.print);
+  // the line that is running: the if on "remember", presses++ on the drop, printf on "print"
+  const live = t >= e.print ? 5 : t >= e.falls ? 4 : t >= e.remember ? 3 : -1;
+  const liveSince = t >= e.print ? e.print : t >= e.falls ? e.falls : e.remember;
   const W = 700;
   const yH = 80;
   const yL = 200;
   const xE = 380;
+  // the trace is drawn as time passes: it reaches the drop exactly on "drops", then runs on
+  const xNow = t < e.falls ? 20 + ((t - e.change) / Math.max(0.01, e.falls - e.change)) * (xE - 20) : Math.min(W - 20, xE + ((t - e.falls) / 1.0) * (W - 20 - xE));
+  const trace = t < e.falls ? `M 20 ${yH} L ${Math.max(20, xNow)} ${yH}` : `M 20 ${yH} L ${xE} ${yH} L ${xE} ${yL} L ${xNow} ${yL}`;
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '760px 1fr', gap: 40, alignItems: 'center' }}>
-      <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 24, lineHeight: 1.55, color: '#cfd6ff', opacity: 0.4 + 0.6 * rem }}>
-        {S.code.map((l, i) => (
-          <div key={i} style={{ padding: '0 10px', borderLeft: `3px solid ${hot(i) ? GREEN : 'transparent'}`, background: hot(i) ? hexA(GREEN, 0.12) : 'transparent', color: hot(i) ? '#fff' : undefined }}>
-            {l}
-          </div>
-        ))}
-      </pre>
+      <div style={{ opacity: 0.4 + 0.6 * rem }}>
+        <CodeBlock lines={S.code} t={t} size={24} lineHeight={1.55} live={live} liveSince={liveSince} accent={GREEN} strong={['last == 1 && level == 0']} />
+      </div>
       <div style={{ display: 'grid', gap: 18 }}>
         <svg width={W} height={260} style={{ display: 'block', overflow: 'visible', opacity: change }}>
-          <path d={`M 20 ${yH} L ${xE} ${yH} L ${xE} ${yL} L ${W - 20} ${yL}`} fill="none" stroke={C.magenta} strokeWidth={4} style={{ filter: `drop-shadow(0 0 6px ${C.magenta})` }} />
+          <path d={trace} fill="none" stroke={C.magenta} strokeWidth={4} style={{ filter: `drop-shadow(0 0 6px ${C.magenta})` }} />
           <circle cx={xE} cy={(yH + yL) / 2} r={26 * falls} fill="none" stroke={GREEN} strokeWidth={3} />
           <text x={xE - 120} y={yH - 18} opacity={one} style={mono(30, C.amber, { fontWeight: 800 })}>
             last = 1
@@ -120,14 +121,19 @@ const EdgeView: React.FC<{ t: number }> = ({ t }) => {
             level = 0
           </text>
           <text x={xE + 40} y={(yH + yL) / 2 + 8} opacity={falls} style={mono(24, GREEN, { fontWeight: 700 })}>
-            ← it falls: count once
+            ← it drops: count once
           </text>
         </svg>
-        <div style={{ opacity: falls, display: 'flex', gap: 20, alignItems: 'center' }}>
-          <span style={mono(34, GREEN, { fontWeight: 800 })}>presses = 1 ✓</span>
+        <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+          {/* the finger goes down on the drop: press, level and count move together */}
+          <svg width={110} height={110} style={{ overflow: 'visible', opacity: change }}>
+            <TactSwitch x={55} y={66} press={t >= e.falls ? 1 : 0} size={80} />
+            <rect x={41} y={t >= e.falls ? 18 : -4} width={28} height={46} rx={13} fill={hexA(C.cyan, 0.9)} />
+          </svg>
+          <span style={{ opacity: falls, ...mono(34, GREEN, { fontWeight: 800 }) }}>presses = 1 ✓</span>
         </div>
-        <div style={{ opacity: falls, width: 700 }}>
-          <SerialLog t={t} lines={[{ at: e.falls + 0.2, text: LOG_PRESS, color: GREEN }]} size={22} label="recorded in QEMU · the press is simulated" />
+        <div style={{ opacity: print, width: 700 }}>
+          <SerialLog t={t} lines={[{ at: e.print + 0.2, text: LOG_PRESS, color: GREEN }]} size={22} label="illustration · printf output (lab re-run pending)" />
         </div>
       </div>
     </div>
@@ -326,6 +332,7 @@ const GridsView: React.FC<{ t: number }> = ({ t }) => {
 
 const DebounceView: React.FC<{ t: number }> = ({ t }) => {
   const d = S.debounce;
+  const invisible = after(t, d.invisible);
   const card = (p: number, col: string, title: string, body: React.ReactNode) => (
     <div style={{ opacity: p, transform: `translateY(${(1 - p) * 16}px)`, borderRadius: 16, border: `1.5px solid ${hexA(col, 0.6)}`, background: hexA(col, 0.07), padding: '22px 26px', display: 'grid', gap: 10 }}>
       <div style={mono(18, col, { letterSpacing: '.14em', textTransform: 'uppercase' })}>{title}</div>
@@ -334,11 +341,15 @@ const DebounceView: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', alignContent: 'center', gap: 26, padding: '0 40px' }}>
-      <div style={{ opacity: after(t, d.debouncer), fontSize: 46, fontWeight: 700, color: C.ink, textAlign: 'center' }}>
-        <span style={mono(46, C.cyan)}>vTaskDelay(pdMS_TO_TICKS(10))</span> = your debouncer
+      <div style={{ opacity: after(t, d.debouncer), display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, fontSize: 46, fontWeight: 700, color: C.ink }}>
+        <CodeBlock lines={['vTaskDelay(pdMS_TO_TICKS(10))']} t={t} size={42} lineHeight={1.3} strong={['10']} />
+        <span>= your debouncer</span>
+      </div>
+      <div style={{ opacity: invisible, textAlign: 'center', fontSize: 26, color: C.muted, marginTop: -10 }}>
+        a <b style={{ color: C.ink }}>debouncer</b> is whatever makes the bounce invisible to your count
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24 }}>
-        {card(after(t, d.filter), C.muted, 'the ESP32 hardware', <>no input glitch filter on the classic ESP32 → debouncing is your code's job</>)}
+        {card(after(t, d.filter), C.muted, 'the ESP32', <>has nothing built in that filters bounce out → debouncing is your code's job</>)}
         {card(after(t, d.most), GREEN, 'most switches', <>settle well under 10 ms (Ganssle) → one press, one count</>)}
         {card(after(t, d.bad), C.amber, 'a bad switch', <>one bounced 157 ms on release → it can still double-count. Ganssle suggests 20–50 ms</>)}
       </div>

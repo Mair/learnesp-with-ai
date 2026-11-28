@@ -1,18 +1,20 @@
 /**
  * 6 · gpio_set_pull_mode(BUTTON, GPIO_PULLUP_ONLY) — the default level.
- *   modes     the four gpio_pull_mode_t values; PULLUP_ONLY = pull-up in, pull-down out
- *   current   45 kΩ → 3.3 V ÷ 45 kΩ ≈ 73 µA when pressed (datasheet ~75 µA)
- *   already   gpio_reset_pin turned it on "for powersave reasons" — say it on purpose
- *   gpio34    no pulls on 34–39: logs an error, still returns ESP_OK → external resistor
+ *   modes     the four pull choices; PULLUP_ONLY = pull-up connected, pull-down disconnected
+ *   current   45 kΩ = 45 000 Ω → 3.3 V ÷ 45 kΩ ≈ 73 µA when pressed (datasheet ~75 µA);
+ *             a microamp defined; ~80× less than the LED's ~5.9 mA
+ *   already   gpio_reset_pin turned it on, to save power — say it on purpose (plain words,
+ *             no driver source)
+ *   gpio34    no pulls on 34–39: prints an error, still returns ESP_OK → external resistor
  *
- * FACTS: gpio_types.h l.116–121; gpio.c l.85, l.279–313, l.466–468; datasheet RPU/RPD, ~75 µA;
+ * FACTS: gpio_types.h; gpio.c (gpio_set_pull_mode, gpio_reset_pin); datasheet RPU/RPD, ~75 µA;
  * esp_check.h log format.
  */
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Explainer, GREEN, mono, RED, VIEW_H as H } from '../../components/Explainer';
 import { C, FONT, hexA } from '../../theme/palette';
-import { after, clamp01, InputPin, Pill, pinState, Verdict } from './parts';
+import { after, clamp01, CodeBlock, InputPin, Pill, pinState, Verdict } from './parts';
 import { FPS, LOG_PULL_34, PULL as S, PULL_UA, sceneDur } from './timeline';
 
 const ARG_COLOR = [C.pink, C.amber];
@@ -22,7 +24,7 @@ export const Pull: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const V = S.views;
-  const subs = [S.args[0].sub, t < S.modes.connects ? S.args[1].sub : 'pull-up in · pull-down out'];
+  const subs = [S.args[0].sub, t < S.modes.connects ? S.args[1].sub : 'pull-up connected · pull-down not'];
   return (
     <Explainer
       t={t}
@@ -33,9 +35,9 @@ export const Pull: React.FC = () => {
       args={S.args.map((a, i) => ({ ...a, sub: subs[i], color: ARG_COLOR[i] }))}
       captions={S.captions}
       views={[
-        { at: V.modes, component: ModesView, active: [1], label: 'gpio_pull_mode_t · inside the pin', accent: C.amber, right: () => 'hal/gpio_types.h' },
-        { at: V.current, component: CurrentView, active: [1], label: 'how strong is a pull-up?', accent: C.amber, right: () => 'datasheet · RPU ≈ 45 kΩ' },
-        { at: V.already, component: AlreadyView, active: [0, 1], label: 'reset already did this — so why?', accent: C.cyan, right: () => 'gpio.c · gpio_reset_pin' },
+        { at: V.modes, component: ModesView, active: [1], label: 'the pull · inside the pin', accent: C.amber, right: () => 'four choices' },
+        { at: V.current, component: CurrentView, active: [1], label: 'how strong is a pull-up?', accent: C.amber, right: () => 'datasheet · about 45 kΩ' },
+        { at: V.already, component: AlreadyView, active: [0, 1], label: 'reset already did this — so why?', accent: C.cyan, right: () => 'callback: gpio_reset_pin' },
         { at: V.gpio34, component: Gpio34View, active: [0], label: 'GPIO 34–39 have no pull resistors', accent: RED, right: () => 'recorded in QEMU' },
       ]}
     />
@@ -97,16 +99,31 @@ const CurrentView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ height: H, display: 'grid', alignItems: 'center' }}>
         <InputPin ie={1} wpu={1} wpd={0} press={pressed ? 1 : 0} v={st.v} reading={pressed ? 0 : 1} flow={(t - c.press) * 60} flowOn={flowOn} width={980} focus={t < c.press ? 'wpu' : null} />
       </div>
-      <div style={{ display: 'grid', gap: 16 }}>
-        <div style={{ opacity: after(t, c.k45), ...mono(32, C.amber, { fontWeight: 700 }) }}>R ≈ 45 kΩ</div>
-        <div style={{ opacity: after(t, c.ua), ...mono(28, C.ink) }}>
+      <div style={{ display: 'grid', gap: 14 }}>
+        <div style={{ opacity: after(t, c.k45), ...mono(30, C.amber, { fontWeight: 700 }) }}>
+          about 45 kΩ <span style={{ color: C.muted, fontWeight: 400, fontSize: 22 }}>= 45 000 Ω</span>
+        </div>
+        <div style={{ opacity: after(t, c.ua), ...mono(26, C.ink) }}>
           3.3 V ÷ 45 kΩ
           <br />≈ <b style={{ color: C.amber, fontSize: 40 }}>{Math.round(PULL_UA)} µA</b>
         </div>
-        <div style={{ opacity: after(t, c.ua + 0.4), fontSize: 20, color: C.muted }}>datasheet: "~75 µA"</div>
+        <div style={{ opacity: after(t, c.ua + 0.4), fontSize: 19, color: C.muted }}>datasheet: "~75 µA"</div>
+        <div style={{ opacity: after(t, c.micro), fontSize: 22, color: C.ink }}>
+          1 µA (microamp) = <b style={{ color: C.amber }}>a millionth</b> of an amp
+        </div>
+        <div style={{ opacity: after(t, c.eighty), display: 'grid', gap: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ width: 300, height: 14, borderRadius: 7, background: C.amber }} />
+            <span style={mono(18, C.amber)}>LED ≈ 5.9 mA</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ width: 4, height: 14, borderRadius: 2, background: C.cyan }} />
+            <span style={mono(18, C.cyan)}>pull-up ≈ 73 µA · about 80× less</span>
+          </div>
+        </div>
         <div style={{ opacity: after(t, c.harmless) }}>
           <Pill color={GREEN} size={22}>
-            tiny — the LED took ~5.9 mA, 80× more
+            tiny, and harmless
           </Pill>
         </div>
       </div>
@@ -123,14 +140,12 @@ const AlreadyView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 50, alignItems: 'center', padding: '0 30px' }}>
       <div style={{ display: 'grid', gap: 18, opacity: reset }}>
-        <div style={{ ...mono(22, C.muted), lineHeight: 1.6, borderRadius: 14, border: '1px solid rgba(255,255,255,.14)', padding: '14px 18px', background: 'rgba(10,4,32,.6)' }}>
-          <span style={{ color: '#cfd6ff' }}>gpio_reset_pin(…)</span>
-          <br />
-          <span style={{ color: side > 0.5 ? C.amber : C.muted }}>// for powersave reasons, the GPIO</span>
-          <br />
-          <span style={{ color: side > 0.5 ? C.amber : C.muted }}>// should not be floating</span>
-          <br />
-          <span style={{ color: '#fff' }}>gpio_pullup_en(gpio_num);</span>
+        <div style={{ borderRadius: 14, border: '1px solid rgba(255,255,255,.14)', padding: '14px 18px', background: 'rgba(10,4,32,.6)', display: 'grid', gap: 10 }}>
+          <CodeBlock lines={['gpio_reset_pin(BUTTON);']} t={t} size={24} lineHeight={1.4} />
+          <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', padding: '8px 12px', borderRadius: 10, border: `1px solid ${hexA(C.amber, side > 0.5 ? 0.75 : 0.3)}`, background: hexA(C.amber, 0.1), ...mono(24, C.ink) }}>
+            <span style={{ color: C.muted }}>pull-up</span>
+            <span style={{ color: C.amber, fontWeight: 700 }}>on · to save power</span>
+          </div>
         </div>
         <div style={{ opacity: side }}>
           <Pill color={C.amber} size={22}>
@@ -139,13 +154,7 @@ const AlreadyView: React.FC<{ t: number }> = ({ t }) => {
         </div>
       </div>
       <div style={{ display: 'grid', gap: 18, opacity: say, transform: `translateY(${(1 - say) * 14}px)` }}>
-        <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 24, lineHeight: 1.7, color: C.muted }}>
-          <div>gpio_reset_pin(BUTTON);</div>
-          <div>gpio_set_direction(BUTTON, GPIO_MODE_INPUT);</div>
-          <div style={{ color: '#fff', borderLeft: `4px solid ${C.amber}`, paddingLeft: 12, background: `linear-gradient(90deg, ${hexA(C.amber, 0.16)}, transparent)` }}>
-            gpio_set_pull_mode(BUTTON, GPIO_PULLUP_ONLY);
-          </div>
-        </pre>
+        <CodeBlock lines={['gpio_reset_pin(BUTTON);', 'gpio_set_direction(BUTTON, GPIO_MODE_INPUT);', 'gpio_set_pull_mode(BUTTON, GPIO_PULLUP_ONLY);']} t={t} size={24} lineHeight={1.7} dim={[0, 1]} live={2} liveSince={a.say} accent={C.amber} />
         <Verdict ok p={reader} size={24}>
           the next reader sees: this button needs a pull-up
         </Verdict>
@@ -166,16 +175,16 @@ const Gpio34View: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 560px', gap: 34, padding: '0 20px', alignItems: 'center' }}>
       <div style={{ display: 'grid', gap: 16 }}>
-        <div style={{ opacity: code, ...mono(28, '#fff'), padding: '10px 16px', borderLeft: `4px solid ${RED}`, background: `linear-gradient(90deg, ${hexA(RED, 0.14)}, transparent)` }}>
-          gpio_set_pull_mode(<span style={{ color: RED }}>GPIO_NUM_34</span>, GPIO_PULLUP_ONLY);
+        <div style={{ opacity: code, padding: '4px 6px', borderLeft: `4px solid ${RED}`, background: `linear-gradient(90deg, ${hexA(RED, 0.14)}, transparent)` }}>
+          <CodeBlock lines={['gpio_set_pull_mode(GPIO_NUM_34, GPIO_PULLUP_ONLY);']} t={t} size={28} lineHeight={1.4} strong={['GPIO_NUM_34']} />
         </div>
-        <div style={{ opacity: none, fontSize: 22, color: C.muted }}>GPIO 34–39: input only — no pull resistors in the pad</div>
+        <div style={{ opacity: none, fontSize: 22, color: C.muted }}>GPIO 34–39: input only — no pull resistors built in</div>
         <div style={{ ...box('rgba(255,255,255,.14)'), opacity: log }}>
           <div style={mono(15, C.muted, { letterSpacing: '.14em', marginBottom: 8 })}>RECORDED IN QEMU</div>
           <div style={mono(18, RED)}>{LOG_PULL_34}</div>
         </div>
         <div style={{ opacity: ok, ...mono(28, C.ink) }}>
-          …then returns <b style={{ color: C.amber }}>ESP_OK</b> <span style={{ color: C.muted, fontSize: 22 }}>(gpio_set_pull_mode ignores it)</span>
+          …then returns <b style={{ color: C.amber }}>ESP_OK</b> <span style={{ color: C.muted, fontSize: 22 }}>anyway</span>
         </div>
         <Verdict ok={false} p={check} size={23}>
           ESP_ERROR_CHECK(…) sees ESP_OK — it won't stop you

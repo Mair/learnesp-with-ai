@@ -9,7 +9,7 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { GREEN, mono, RED } from '../../components/Explainer';
 import { C, hexA } from '../../theme/palette';
-import { after, BIG_W, InputPin, pinState, ViewStage, VTrace } from './parts';
+import { after, BIG_W, CodeBlock, InputPin, pinState, ViewStage, VTrace } from './parts';
 import { downAt, FPS, PULLS as S, sceneDur, VDD } from './timeline';
 
 export const Pulls: React.FC = () => {
@@ -52,7 +52,9 @@ const Side: React.FC<{ t: number; up: boolean; p: number }> = ({ t, up, p }) => 
       <div style={{ display: 'grid', gap: 6 }}>
         {cell('released', up ? 1 : 0, up ? 1 : rel, up ? C.amber : C.cyan)}
         {cell('pressed', up ? 0 : 1, up ? 1 : pr, up ? C.cyan : C.amber)}
-        <div style={{ opacity: up ? 1 : pr, ...mono(22, C.muted) }}>pressed = (level == {up ? 0 : 1})</div>
+        <div style={{ opacity: up ? 1 : pr }}>
+          <CodeBlock lines={[`pressed = (level == ${up ? 0 : 1});`]} t={t} size={22} lineHeight={1.4} strong={[`== ${up ? 0 : 1}`]} />
+        </div>
       </div>
     </div>
   );
@@ -69,7 +71,7 @@ const SplitView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center', gap: 40, fontSize: 26 }}>
         <span style={{ opacity: after(t, s.same), color: GREEN }}>same 45 kΩ · same ~73 µA</span>
         <span style={{ opacity: after(t, s.opposite), color: C.ink }}>
-          opposite logic: <b style={{ color: C.amber }}>active low</b> vs <b style={{ color: C.cyan }}>active high</b>
+          opposite meaning: <b style={{ color: C.amber }}>active low</b> vs <b style={{ color: C.cyan }}>active high</b>
         </span>
       </div>
     </div>

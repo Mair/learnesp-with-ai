@@ -26,7 +26,12 @@ press (down 2000–2100 ms after the scheduler started).
 - v1, `gpio_set_pull_mode(GPIO_NUM_34, GPIO_PULLUP_ONLY)`, return value printed:
   `E (1583) gpio: gpio_pullup_en(88): GPIO number error (input-only pad has no internal PU)` /
   `I (1583) lab: gpio_set_pull_mode returned ESP_OK` → logs an error, returns ESP_OK anyway.
-- v2, the count loop with one simulated press: `I (5085) button: presses: 1`.
+- v2, the count loop with one simulated press: `I (5085) button: presses: 1` (v3, with `ESP_LOGI`).
+  **v4: variant 2 now prints with `printf("presses: %d\n", presses);`** as the count scene does
+  (`lab/main/main.c`; `TAG` and the `ESP_LOGI` call removed, `<stdio.h>` added). **Re-run pending**
+  (no ESP-IDF v6.0.2 / QEMU on the review machine): until then the scene's `presses: 1` is labelled
+  "illustration · printf output (lab re-run pending)". Expected output: the line `presses: 1`
+  with no log prefix, since `printf` writes the string as given to the console (see "v4" below).
 
 ## The program
 
@@ -101,14 +106,14 @@ press (down 2000–2100 ms after the scheduler started).
 |---|---|
 | `pdMS_TO_TICKS(10)` = 10 × 100 / 1000 = **1 tick** = the shortest non-zero wait at the default 100 Hz | output FACTS "Waiting" (`projdefs.h` l.45–47, `CONFIG_FREERTOS_HZ` = 100) |
 | A `while (1)` loop with `vTaskDelay(1)` wakes once per tick → reads the pin about **100 times a second**, ~10 ms apart; the task is blocked (CPU free) in between | `tasks.c` `vTaskDelay`; output FACTS |
-| Worst-case reaction ≈ 10 ms. Ganssle: "a 100 msec delay is quite noticeable … 50 msec, though, seemed instantaneous" | Ganssle §"how fast is fast enough", pdf l.665–673 |
+| Worst-case reaction ≈ 10 ms. Ganssle: "a 100 msec delay is quite noticeable … 50 msec, though, seemed instantaneous". It was his own bench test (a button, a programmable delay, an LED; "Even the kids concurred"), so the VO says "In one engineer's test", not "tests with people" | Ganssle §"how fast is fast enough", pdf l.665–673 (re-read 28 Nov 2026 from my.eng.utah.edu/~cs5780/debouncing.pdf) |
 | **Level vs edge:** reading the level tells you "held down", not "pressed once". Holding for 1 s at 100 reads/s = 100 reads of 0. Counting presses = remembering the last level and counting the **1 → 0 change** (falling edge; ESP-IDF's name: `GPIO_INTR_NEGEDGE`, "falling edge") | arithmetic; `gpio_types.h` l.83 |
 | **Bounce:** Ganssle tested 18 switches. Excluding two, "the other 16 switches exhibited an average **1557 µsec** of bouncing, with … a max of **6200 µsec**." One switch bounced **157 ms** on opening; another took **11.3 ms** to close once. "Most switches seem to exhibit under **10 msec** bounce rates." | Ganssle pdf l.118–129, l.855–858 |
 | Some bounces last "less than **1 µsec**" | Ganssle pdf l.132–134 |
 | Ganssle's recommendation: "a debounce period in the **20 to 50 msec** range" | Ganssle pdf l.858–859 |
 | **Sampling slower than the bounce debounces:** if samples are T apart and the bounce lasts < T, at most one sample lands inside it → the readings go old … (old or new) … new → **exactly one** change counted. A switch bouncing longer than T (like Ganssle's 157 ms one) can still double-count | derived from the above (logic, not a quote) |
 | Reading in a tight loop with no delay would see every bounce — and starve the idle task → task watchdog after 5 s | output FACTS "Waiting" (task_wdt) |
-| Log line format `I (<ms since boot>) <tag>: <message>`, e.g. `I (5230) button: presses: 1`; timestamp default = RTOS ms | `log/include/esp_log.h` l.194–198 (`LOG_FORMAT`, `esp_log_timestamp()`); `log/Kconfig.format` l.26–28 |
+| *(v4: not on screen any more: the count loop uses `printf`)* Log line format `I (<ms since boot>) <tag>: <message>`, e.g. `I (5230) button: presses: 1`; timestamp default = RTOS ms | `log/include/esp_log.h` l.194–198 (`LOG_FORMAT`, `esp_log_timestamp()`); `log/Kconfig.format` l.26–28 |
 
 ## Second knob: pull-up vs pull-down
 
@@ -140,3 +145,22 @@ press (down 2000–2100 ms after the scheduler started).
 | The other 31 bits of GPIO_IN shown on screen are an arbitrary, dimmed pattern — illustration, not a claim | — |
 | Bounce shape on screen is illustrative; its length (≈ 1.6 ms) matches Ganssle's average | Ganssle pdf l.128–129 |
 | Demo press timing: the zoomed press lands 4 ms after a tick → the LED follows 6 ms later (computed by `demoRead` from the same schedule) | `timeline.ts` `DEMO.presses`, `demoRead` |
+
+## v4 (review pass, 28 Nov 2026): new or reworded claims
+
+No new API and no new ESP-IDF line numbers; the v6.0.2 references above still hold.
+
+| Claim (VO / screen) | Source |
+|---|---|
+| e2 / count scene: `printf("presses: %d\n", presses);` prints `presses: 1` on the monitor. `printf` was taught in `first-project` (hello world), so the count loop uses it; `ESP_LOGI` / `TAG` are taught later (Core skills, "logging and `esp_err_t`") and are not on screen | C standard `printf`; ESP-IDF's own `examples/get-started/hello_world/main/hello_world_main.c` prints with `printf`; `AGENTS.md` course order; `src/scenes/first-project/timeline.ts` t3b |
+| e4: "The same engineer timed real switches. On average, they bounced for about one and a half milliseconds, and the worst one for six." | Ganssle pdf l.118–129: 16 of 18 switches, average 1557 µs, max 6200 µs (screen: "average ≈ 1.6 ms (1557 µs)", "worst of the 16: 6.2 ms", footnote "18 tested · two outliers set aside") |
+| u3: "about forty-five kilohms, that's forty-five thousand ohms" | 1 kΩ = 1000 Ω (SI prefix); RPU ≈ 45 kΩ above |
+| u3b: "A microamp is a millionth of an amp … about eighty times less than the LED took" | 1 µA = 10⁻⁶ A (SI); LED ≈ 5.9 mA with 220 Ω (`src/scenes/gpio/FACTS.md` "220 Ω: (3.3 − 2.0) / 220 ≈ 5.9 mA"); 5.9 mA ÷ 73 µA ≈ 81 → "about eighty" |
+| c2: a strapping pin is "one the chip reads at reset to decide how to start up"; GPIO 6–11 are "wired to the flash chip, where your program is stored" | `src/scenes/gpio/FACTS.md` (datasheet §3 strapping pins; `esp32.inc` notes on 6–11) |
+| c3: "the chip's datasheet, its official spec sheet" | plain-words definition (as in `chips-and-boards`: "the maker's official document for a part") |
+| g4 / k2: "active low: zero means pressed" / "active high" | the circuit above (pull-up + button to GND reads 0 when pressed; pull-down + button to 3.3 V reads 1); the terms are general electronics usage |
+| d2: "in between, your program sleeps, which leaves the processor free" | `vTaskDelay` blocks the calling task until the tick (output FACTS "Waiting"); "sleeps" is the plain word for blocked |
+| d2b: "Reading a pin again and again like this is called polling." | general usage (as opposed to an interrupt telling you); nothing ESP-IDF-specific claimed |
+| a0: a lever held up by a weak spring | illustration of the pull-up, not a claim |
+| p1b: in the GPIO output video "your code drove a pin: it pushed the wire high or low" | `src/scenes/gpio/` (the previous video in the course order) |
+

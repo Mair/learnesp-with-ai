@@ -1,16 +1,17 @@
 /**
  * 5 · gpio_set_direction(BUTTON, GPIO_MODE_INPUT) — making it an input.
- *   buffer   the input-enable gate closes; the output driver stays off; mode = 0b001
+ *   buffer   the input switch closes (listening on); the output stays off (never drives)
  *   forget   skip it → gpio_get_level is always 0 → "pressed" forever
- *   any      INPUT works on every GPIO, even 34–39 (only output modes are refused)
+ *   any      INPUT works on every GPIO, even 34–39: they can listen, but not drive
  *
- * FACTS: gpio_types.h l.103/110; gpio.c l.318–348; gpio_ll.h l.362–365; driver/gpio.h l.135.
+ * v4: no mode bits, no header quote, no driver check on screen ("teach driving, not the
+ * engine"); code is syntax-coloured. FACTS: gpio_types.h; gpio.c gpio_set_direction; driver/gpio.h.
  */
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Explainer, GREEN, mono, RED, VIEW_H as H } from '../../components/Explainer';
-import { C, FONT, hexA } from '../../theme/palette';
-import { after, clamp01, InputPin, Pill, pinState, Verdict } from './parts';
+import { C, hexA } from '../../theme/palette';
+import { after, clamp01, CodeBlock, InputPin, Pill, pinState, Verdict } from './parts';
 import { DIRECTION as S, FPS, sceneDur } from './timeline';
 
 const ARG_COLOR = [C.pink, C.amber];
@@ -20,7 +21,7 @@ export const Direction: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const V = S.views;
-  const subs = [S.args[0].sub, t < S.buffer.on ? S.args[1].sub : 'input on · output off'];
+  const subs = [S.args[0].sub, t < S.buffer.on ? S.args[1].sub : 'listening on · driving off'];
   return (
     <Explainer
       t={t}
@@ -31,9 +32,9 @@ export const Direction: React.FC = () => {
       args={S.args.map((a, i) => ({ ...a, sub: subs[i], color: ARG_COLOR[i] }))}
       captions={S.captions}
       views={[
-        { at: V.buffer, component: BufferView, active: [1], label: 'mode · inside the pin', accent: C.cyan, right: () => 'GPIO_MODE_INPUT = 0b001' },
-        { at: V.forget, component: ForgetView, active: [1], label: 'forget this line', accent: RED, right: () => 'driver/gpio.h' },
-        { at: V.any, component: AnyView, active: [0, 1], label: 'which pins can be inputs?', accent: GREEN, right: () => 'gpio.c · gpio_set_direction' },
+        { at: V.buffer, component: BufferView, active: [1], label: 'the mode · inside the pin', accent: C.cyan, right: () => 'GPIO_MODE_INPUT' },
+        { at: V.forget, component: ForgetView, active: [1], label: 'forget this line', accent: RED, right: () => 'input off → always 0' },
+        { at: V.any, component: AnyView, active: [0, 1], label: 'which pins can be inputs?', accent: GREEN, right: () => 'ESP32 · GPIO 34–39 are input only' },
       ]}
     />
   );
@@ -43,48 +44,31 @@ const BufferView: React.FC<{ t: number }> = ({ t }) => {
   const b = S.buffer;
   const ie = clamp01((t - b.on) / 0.35);
   const st = pinState({ wpu: 1, wpd: 0, press: 0 });
-  const bits = [
-    { k: 'OD', v: 0 },
-    { k: 'output', v: 0 },
-    { k: 'input', v: 1 },
-  ];
+  const chip = (label: string, value: string, on: boolean, p: number) => (
+    <div style={{ opacity: p, transform: `translateY(${(1 - p) * 12}px)`, display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center', padding: '12px 18px', borderRadius: 12, border: `1.5px solid ${hexA(on ? GREEN : C.muted, 0.6)}`, background: hexA(on ? GREEN : C.muted, 0.08), ...mono(24, C.ink) }}>
+      <span style={{ color: C.muted }}>{label}</span>
+      <span style={{ color: on ? GREEN : C.ink, fontWeight: 800 }}>{value}</span>
+    </div>
+  );
   return (
-    <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1000px 1fr', alignItems: 'center', gap: 24 }}>
+    <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '940px 1fr', alignItems: 'center', gap: 24, paddingRight: 24 }}>
       <div style={{ height: H, display: 'grid', alignItems: 'center' }}>
-        <InputPin ie={ie} wpu={1} wpd={0} press={0} v={st.v} reading={t >= b.on + 0.2 ? 1 : 0} showDriver={after(t, b.driverOff)} width={980} focus={t < b.driverOff ? 'ie' : 'driver'} />
+        <InputPin ie={ie} wpu={1} wpd={0} press={0} v={st.v} reading={t >= b.on + 0.2 ? 1 : 0} showDriver={after(t, b.driverOff)} width={920} focus={t < b.driverOff ? 'ie' : 'driver'} />
       </div>
-      <div style={{ display: 'grid', gap: 18 }}>
-        <div style={{ display: 'flex', gap: 10, opacity: after(t, b.buffer) }}>
-          {bits.map((x) => (
-            <div key={x.k} style={{ display: 'grid', justifyItems: 'center', gap: 6 }}>
-              <div
-                style={{
-                  width: 104,
-                  height: 70,
-                  borderRadius: 10,
-                  display: 'grid',
-                  placeItems: 'center',
-                  border: `2px solid ${x.v ? GREEN : 'rgba(255,255,255,.18)'}`,
-                  background: x.v ? hexA(GREEN, 0.14) : 'transparent',
-                  ...mono(34, x.v ? GREEN : C.muted, { fontWeight: 800 }),
-                }}
-              >
-                {x.v}
-              </div>
-              <span style={mono(16, C.muted)}>{x.k}</span>
-            </div>
-          ))}
-        </div>
-        <div style={{ opacity: after(t, b.driverOff), ...mono(22, C.muted) }}>output driver: off</div>
+      <div style={{ display: 'grid', gap: 16 }}>
+        {chip('input (listening)', 'on', true, after(t, b.buffer))}
+        {chip('output (driving)', 'off', false, after(t, b.driverOff))}
         <div style={{ opacity: after(t, b.listens) }}>
-          <Pill color={C.cyan} size={26} solid>
-            only listening
+          <Pill color={C.cyan} size={21} solid>
+            listens to its wire, never drives it
           </Pill>
         </div>
       </div>
     </div>
   );
 };
+
+const CODE = ['gpio_reset_pin(BUTTON);', 'gpio_set_direction(BUTTON, GPIO_MODE_INPUT);', 'gpio_set_pull_mode(BUTTON, GPIO_PULLUP_ONLY);'];
 
 const ForgetView: React.FC<{ t: number }> = ({ t }) => {
   const f = S.forget;
@@ -96,18 +80,8 @@ const ForgetView: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 50, alignItems: 'center', padding: '0 30px' }}>
       <div style={{ display: 'grid', gap: 22 }}>
-        <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 26, lineHeight: 1.7, color: '#cfd6ff' }}>
-          <div>gpio_reset_pin(BUTTON);</div>
-          <div style={{ position: 'relative', display: 'inline-block', opacity: 1 - 0.55 * line, color: line > 0.5 ? RED : undefined }}>
-            gpio_set_direction(BUTTON, GPIO_MODE_INPUT);
-            <span style={{ position: 'absolute', left: 0, top: '52%', height: 3, width: `${line * 100}%`, background: RED, boxShadow: `0 0 8px ${RED}` }} />
-          </div>
-          <div>gpio_set_pull_mode(BUTTON, GPIO_PULLUP_ONLY);</div>
-        </pre>
-        <div style={{ opacity: zero, fontSize: 22, color: C.muted, fontStyle: 'italic', lineHeight: 1.4 }}>
-          "If the pad is not configured for input (or input and output) the returned value is always 0."
-          <br />— driver/gpio.h
-        </div>
+        <CodeBlock lines={CODE} t={t} size={24} lineHeight={1.7} red={line > 0.5 ? [1] : []} struck={line > 0.5 ? [1] : []} />
+        <div style={{ opacity: zero, fontSize: 22, color: C.muted, lineHeight: 1.4 }}>with the input switched off, gpio_get_level() always returns 0</div>
       </div>
       <div style={{ display: 'grid', gap: 20 }}>
         <div style={{ opacity: zero, ...mono(24, C.muted) }}>
@@ -132,7 +106,8 @@ const AnyView: React.FC<{ t: number }> = ({ t }) => {
   const every = after(t, a.every);
   const g34 = after(t, a.gpio34);
   const out = after(t, a.outputs);
-  const row = (code: React.ReactNode, res: React.ReactNode, ok: boolean, p: number) => (
+  const listen = after(t, a.listen);
+  const row = (code: string, res: string, ok: boolean, p: number) => (
     <div
       style={{
         opacity: p,
@@ -140,15 +115,14 @@ const AnyView: React.FC<{ t: number }> = ({ t }) => {
         display: 'grid',
         gridTemplateColumns: '860px 1fr',
         alignItems: 'center',
-        padding: '16px 22px',
+        padding: '10px 22px',
         borderRadius: 14,
         border: `1.5px solid ${hexA(ok ? GREEN : RED, 0.6)}`,
         background: hexA(ok ? GREEN : RED, 0.07),
-        ...mono(26, '#fff'),
       }}
     >
-      <span>{code}</span>
-      <span style={{ color: ok ? GREEN : RED, fontWeight: 800 }}>{res}</span>
+      <CodeBlock lines={[code]} t={t} size={26} lineHeight={1.4} red={ok ? [] : [0]} />
+      <span style={{ ...mono(26, ok ? GREEN : RED, { fontWeight: 800 }) }}>{res}</span>
     </div>
   );
   return (
@@ -156,24 +130,10 @@ const AnyView: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ opacity: every, fontSize: 30, color: C.ink }}>
         <b style={{ color: GREEN }}>GPIO_MODE_INPUT</b> — any of the 34 GPIOs
       </div>
-      {row(
-        <>
-          gpio_set_direction(<span style={{ color: C.pink }}>GPIO_NUM_34</span>, GPIO_MODE_INPUT);
-        </>,
-        '→ ESP_OK ✓',
-        true,
-        g34,
-      )}
-      {row(
-        <>
-          gpio_set_direction(<span style={{ color: C.pink }}>GPIO_NUM_34</span>, GPIO_MODE_OUTPUT);
-        </>,
-        '→ ESP_ERR_INVALID_ARG',
-        false,
-        out,
-      )}
-      <div style={{ opacity: out, fontSize: 22, color: C.muted }}>
-        the check in gpio.c only refuses modes with the output bit: <span style={mono(22, C.cyan)}>mode & GPIO_MODE_DEF_OUTPUT</span>
+      {row('gpio_set_direction(GPIO_NUM_34, GPIO_MODE_INPUT);', '→ ESP_OK ✓', true, g34)}
+      {row('gpio_set_direction(GPIO_NUM_34, GPIO_MODE_OUTPUT);', '→ ESP_ERR_INVALID_ARG', false, out)}
+      <div style={{ opacity: listen, fontSize: 24, color: C.muted }}>
+        GPIO 34–39 can <b style={{ color: GREEN }}>listen</b>, but they can't <b style={{ color: RED }}>drive</b>: only output modes are refused
       </div>
     </div>
   );

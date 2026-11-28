@@ -1,8 +1,9 @@
 /**
  * 7 · BLINK — the whole app_main, running in real time.
- * "Put it together and you get a blinking LED. In app_main, reset the pin and
- *  make it an output. Then, forever: high, wait half a second, low, wait half a second."
- * "On, off, about once a second, for as long as it has power."
+ * "Put it all together, and you get a blinking LED."
+ * "In app_main, you reset the pin, and make it an output."
+ * "Then, forever: set it high, wait half a second, set it low, wait half a second."
+ * "The LED turns on and off about once a second, for as long as the board has power."
  *
  * The live line follows the program: gpio_reset_pin / gpio_set_direction on
  * their words, then from `run` the while loop executes for real — the LED,
@@ -12,11 +13,11 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { CaptionLine, Scope } from '../../components/CodeToHardware';
-import { CodeLine } from '../../components/CodeLine';
 import { Led } from '../../components/Gadgets';
 import { Panel } from '../../components/Panel';
 import { Kicker, Scene } from '../../components/Type';
 import { C, FONT, hexA } from '../../theme/palette';
+import { CodeBlock } from './parts';
 import { BLINK as B, blinkHigh, DELAY_MS, FPS, sceneDur } from './timeline';
 
 /** each gpio_set_level line shows as live this long before the delay takes over */
@@ -68,18 +69,15 @@ export const Blink: React.FC = () => {
         }}
       >
         <Panel label="main/main.c" accent={C.cyan} right="ESP-IDF">
-          <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: 22, lineHeight: 1.36, color: '#cfd6ff' }}>
-            {B.preamble.map((l, i) => (
-              <div key={`p${i}`} style={{ padding: '0 10px', color: C.muted, opacity: 0.7, minHeight: '1.5em' }}>
-                {l}
-              </div>
-            ))}
-            {B.lines.map((l, i) => (
-              <div key={i} style={{ minHeight: '1.5em' }}>
-                <CodeLine text={l} t={t} litAt={i === live.idx ? live.since : null} live={i === live.idx} />
-              </div>
-            ))}
-          </pre>
+          <CodeBlock
+            lines={[...B.preamble, ...B.lines]}
+            t={t}
+            live={live.idx >= 0 ? B.preamble.length + live.idx : -1}
+            liveSince={live.since}
+            dim={B.preamble.map((_, i) => i)}
+            size={22}
+            lineHeight={1.5}
+          />
         </Panel>
         <Panel label="GPIO 2" accent={C.amber} right={running ? 'real time' : undefined}>
           <div style={{ display: 'grid', placeItems: 'center', gap: 18, paddingTop: 30 }}>

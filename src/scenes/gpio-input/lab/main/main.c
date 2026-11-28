@@ -6,9 +6,10 @@
  * with one scripted press (down 2000–2100 ms after the scheduler started).
  *   0  the demo program as shown (button → LED)
  *   1  gpio_set_pull_mode on GPIO 34 (no pull resistors), return value printed
- *   2  counting presses (the count scene's loop), one simulated press
+ *   2  counting presses (the count scene's loop, printf as on screen), one simulated press
  */
 #include <stdbool.h>
+#include <stdio.h>
 #include "driver/gpio.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -21,7 +22,6 @@
 
 #define LED    GPIO_NUM_2
 #define BUTTON GPIO_NUM_18
-static const char *TAG = "button";
 
 #if LAB_VARIANT == 2
 static int button_level(void)
@@ -50,7 +50,7 @@ void app_main(void)
         int level = button_level();
         if (last == 1 && level == 0) {
             presses++;
-            ESP_LOGI(TAG, "presses: %d", presses);
+            printf("presses: %d\n", presses);
         }
         last = level;
         vTaskDelay(pdMS_TO_TICKS(10));

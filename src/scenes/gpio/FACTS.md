@@ -12,6 +12,36 @@ pin's reservation; nothing on screen depends on that). The matrix-default routin
 the `gpio_hal_matrix_out_default` macro → `gpio_ll_set_output_signal_matrix_source`,
 which writes the `func_sel` field = 256.
 
+## v4 (review pass, 28 Nov 2026): what moved off screen, what was added
+
+Rule "teach driving, not the engine": the driver source of `gpio_reset_pin` (gpio.c), the mode
+bits of `gpio_mode_t` (gpio_types.h), the `gpio_ll.h` `if (level)` quote, `GPIO_OUT_REG` and its
+TRM reset value, the `pdMS_TO_TICKS` macro source and the tasks.c quote are **no longer on
+screen or in the VO**. Their rows below stay (marked *(research only)*) because they still back
+what the video says in plain words. New plain-words claims and their sources:
+
+| Fact (as said or shown in v4) | Source |
+|---|---|
+| "a pin is a metal leg of the chip, and it's how your code reaches the outside world" | plain-words definition of a package pin / GPIO (datasheet §2 pin description) |
+| "Every ESP-IDF call hands back a result like this when it is done, and ESP_OK means it found nothing wrong" (the return value, `esp_err_t`) | `esp_common/include/esp_err.h` l.22 (`ESP_OK 0 /*!< esp_err_t value indicating success (no error) */`) |
+| "at reset, the moment the chip starts up, every pin is only listening… it doesn't push anything onto it" | datasheet v5.3, IO_MUX notes ("During reset, all pins are output-disabled") |
+| "First, you make the pin an output… Then you set its level… With a one, the pin goes high, and the LED lights" (the answer on the problem's picture: `gpio_set_direction` + `gpio_set_level`) | blink example l.72–85; `gpio.c` l.318–348 (output enable), l.248–253 (level) |
+| "the module is the metal-lidded part that holds the chip" | WROOM-32E datasheet v2.1 §1 (module = chip + flash + crystal + antenna under a shield can); said the same way in `chips-and-boards` |
+| "pins one and three carry the serial line that flashes your program and prints the log" | `esp32.inc` l.201 (U0TXD/U0RXD "usually used for flashing and debugging") |
+| "LED here is just a name: at the top of the file, we defined LED as GPIO_NUM_2" | the video's own `#define LED GPIO_NUM_2` (lab/main/main.c l.22); `gpio_num_t` in `gpio_types.h` |
+| "Resetting puts the pin back to a known starting point… a plain GPIO pin, not listening and not driving… a weak pull-up… so it isn't left floating" | `gpio.c` `gpio_reset_pin` l.465–484: `gpio_pullup_en` ("so the GPIO should not be floating"), `gpio_input_disable`, `gpio_output_disable`, IO MUX function = GPIO; pull-up ≈ 45 kΩ, datasheet Table 5-3 |
+| "GPIO_MODE_OUTPUT switches the pin's output on… output only: the pin drives its wire, but it no longer listens to it… GPIO_MODE_INPUT_OUTPUT" does both | `gpio_types.h` l.102–114 (OUTPUT = output only, input bit clear; INPUT_OUTPUT = both); `gpio.c` l.318–348 |
+| "ESP_ERR_INVALID_ARG, which means one of the arguments was wrong" | `esp_err.h` l.26 (`ESP_ERR_INVALID_ARG 0x102 /*!< Invalid argument */`) |
+| "ESP_ERROR_CHECK is a wrapper you put around a call. It checks the result for you, and if it isn't ESP_OK, it prints where the problem is and stops the program" → "then the program stops, and the chip restarts" | `esp_err.h` l.115–121; `esp_system/esp_err.c` l.26–50 (prints file, line, expression, then `abort()`); lab v3.log: `abort() was called` → reboot (panic handler default `CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT`) |
+| "nobody promises which level the pin starts at the moment its output switches on… it could flash the LED for an instant… the pin remembers the level, and starts there as soon as it becomes an output" | TRM v5.9 Register 6.1 (`GPIO_OUT_REG` reset value x); `gpio_ll_set_level` writes the output latch whether or not the output is enabled (`gpio_ll.h` l.491–506) |
+| "High is always close to three point three volts, and low is always close to zero… that's what digital means: two levels, with nothing in between" (the picture keeps VOH ≥ 2.64 V, VOL ≤ 0.33 V) | datasheet v5.3 Table 5-3 |
+| "`esp_err_t` = the kind of result it returns: ESP_OK, or an error" (on screen under the prototype) | `driver/gpio.h` prototype `esp_err_t gpio_set_level(gpio_num_t gpio_num, uint32_t level)`; `esp_err.h` l.18 (`typedef int esp_err_t`) |
+| "FreeRTOS, the small operating system inside ESP-IDF that runs your program"; "FreeRTOS calls a running program a task, so app_main is your task" | `components/freertos/app_startup.c` l.80–82, l.204–208 (the main task created by the startup code calls `app_main`) |
+| "blocked: FreeRTOS puts it to sleep until the time is up… the processor is free for other work" | `tasks.c` `vTaskDelay` (the task joins the delayed list; the scheduler runs other ready tasks) |
+| "your loop never sleeps, so nothing else ever gets a turn. After five seconds, the task watchdog complains: a check built into ESP-IDF that warns you when that happens"; "IDLE0 in the log is the task that should get a turn · it only warns, and keeps warning" | `esp_system/Kconfig` l.295–355 (`ESP_TASK_WDT_INIT` y, `TIMEOUT_S` 5, `CHECK_IDLE_TASK_CPU0` y, `PANIC` n); lab v4.log (8647, 13647, …) |
+| "a transistor, a small electronic switch that can handle the big current" | general electronics; no Espressif claim. "relay" and "load" were dropped from the VO |
+| "Next up: GPIO input, where your code reads a button" | `AGENTS.md` course order (module 1: `gpio` → `gpio-input`) |
+
 ## Lab: the log lines on screen are real (v3, narration pass)
 
 The program in `lab/main/main.c` built with ESP-IDF v6.0.2 (target `esp32`, defaults) and run
@@ -46,11 +76,11 @@ in Espressif's QEMU (`qemu-xtensa esp_develop_9.2.2_20250817`, machine `esp32`).
 |---|---|
 | `gpio_reset_pin(n)`: invalid GPIO → `ESP_ERR_INVALID_ARG`; else interrupt off, **pull-up on** (output-capable pins, "so the GPIO should not be floating"), pull-down off, **input off, output off**, IO MUX function = GPIO; returns `ESP_OK` | `components/esp_driver_gpio/src/gpio.c` `gpio_reset_pin` l.465–484 |
 | `gpio_set_direction(n, mode)`: invalid GPIO → `ESP_ERR_INVALID_ARG`; output mode on an input-only pin → `ESP_LOGE("io_num=%d can only be input")` + `ESP_ERR_INVALID_ARG`; else input on/off, output on/off, open-drain on/off per mode bits | `gpio.c` l.318–348 |
-| Mode bits: INPUT = bit 0, OUTPUT = bit 1, OD = bit 2. `GPIO_MODE_OUTPUT` = output only (**input off**); `GPIO_MODE_INPUT_OUTPUT` = both | `components/esp_hal_gpio/include/hal/gpio_types.h` l.102–114 |
-| `gpio_get_level` "@warning If the pad is not configured for input (or input and output) the returned value is always 0" → with `GPIO_MODE_OUTPUT` you can't read your own pin back | `driver/gpio.h` l.135 |
+| Mode bits: INPUT = bit 0, OUTPUT = bit 1, OD = bit 2. `GPIO_MODE_OUTPUT` = output only (**input off**); `GPIO_MODE_INPUT_OUTPUT` = both *(research only since v4: the bit table is no longer on screen)* | `components/esp_hal_gpio/include/hal/gpio_types.h` l.102–114 |
+| `gpio_get_level` "@warning If the pad is not configured for input (or input and output) the returned value is always 0" → with `GPIO_MODE_OUTPUT` you can't read your own pin back *(research only since v4: `gpio_get_level` is taught in `gpio-input`, so this video only says "it no longer listens")* | `driver/gpio.h` l.135 |
 | `gpio_set_level(n, level)`: not an output-capable GPIO → `ESP_ERR_INVALID_ARG` (logged by `GPIO_CHECK`); else writes the level and returns `ESP_OK`. **It does not enable the output**, so on a pin that was never made an output it returns `ESP_OK` and the pin doesn't drive | `gpio.c` l.248–253; `gpio_ll.h` l.491–506 (only `out_w1ts`/`out_w1tc`) |
 | …which also means: set the level *before* `gpio_set_direction`, and the pin starts at that level the moment its output turns on | follows from the above |
-| **Any non-zero `level` is HIGH**: `uint32_t level`; `if (level) out_w1ts … else out_w1tc` | `components/esp_hal_gpio/esp32/include/hal/gpio_ll.h` `gpio_ll_set_level` l.491–506 |
+| **Any non-zero `level` is HIGH**: `uint32_t level`; `if (level) out_w1ts … else out_w1tc` *(v4: only the public prototype and the rule "0 → low, anything else → high" are on screen)* | `components/esp_hal_gpio/esp32/include/hal/gpio_ll.h` `gpio_ll_set_level` l.491–506 |
 | Errors are `esp_err_t` (`ESP_OK` = 0, `ESP_ERR_INVALID_ARG` = 0x102). `ESP_ERROR_CHECK(x)` on failure prints `ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x…` + file/line/expression, then `abort()` | `esp_common/include/esp_err.h` l.22, 26, 115–121; `esp_system/esp_err.c` l.26–50 |
 | Logs print by default: `LOG_DEFAULT_LEVEL` defaults to INFO, so `E (…) gpio: io_num=34 can only be input` appears | `components/log/Kconfig.level` l.3–5 |
 
@@ -58,11 +88,11 @@ in Espressif's QEMU (`qemu-xtensa esp_develop_9.2.2_20250817`, machine `esp32`).
 
 | Fact | Source |
 |---|---|
-| `pdMS_TO_TICKS(ms)` = `(ms × configTICK_RATE_HZ) / 1000` — **integer division, rounds down** | `FreeRTOS-Kernel/include/freertos/projdefs.h` l.45–47 |
+| `pdMS_TO_TICKS(ms)` = `(ms × configTICK_RATE_HZ) / 1000` — **integer division, rounds down** *(v4: the arithmetic is on screen, the macro source is not)* | `FreeRTOS-Kernel/include/freertos/projdefs.h` l.45–47 |
 | `configTICK_RATE_HZ = CONFIG_FREERTOS_HZ`, **default 100** (range 1–1000) → 1 tick = 10 ms | `freertos/config/include/freertos/FreeRTOSConfig.h` l.92; `components/freertos/Kconfig` l.33–37 |
 | → `pdMS_TO_TICKS(500)` = 500 × 100 / 1000 = **50 ticks**; `pdMS_TO_TICKS(5)` = 500 / 1000 = **0** | arithmetic on the above |
 | `portTICK_PERIOD_MS` = 1000 / configTICK_RATE_HZ = 10 (the blink example's `CONFIG_BLINK_PERIOD / portTICK_PERIOD_MS` is the same idea) | `portable/xtensa/include/freertos/portmacro.h` l.106 |
-| `vTaskDelay(n)`: n > 0 → the task goes on the delayed list (blocked) for n ticks; **n = 0 "just forces a reschedule"** — it doesn't wait | `FreeRTOS-Kernel/tasks.c` `vTaskDelay` (comment "A delay time of zero just forces a reschedule") |
+| `vTaskDelay(n)`: n > 0 → the task goes on the delayed list (blocked) for n ticks; **n = 0 "just forces a reschedule"** — it doesn't wait *(v4: the quote is no longer on screen; the VO says "a delay of zero doesn't wait at all")* | `FreeRTOS-Kernel/tasks.c` `vTaskDelay` (comment "A delay time of zero just forces a reschedule") |
 | While blocked, the scheduler runs other ready tasks — or the idle task | FreeRTOS scheduling; `tasks.c` |
 | No delay at all: the main task (prio 1, CPU 0) never blocks → IDLE0 (prio 0) never runs → the Task Watchdog (on by default, 5 s, watches IDLE0 and IDLE1, panic off) prints `E (…) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:` … `IDLE0 (CPU 0)` — and the program keeps running | `esp_system/Kconfig` l.295–355 (`ESP_TASK_WDT_EN/INIT` y, `TIMEOUT_S` 5, `CHECK_IDLE_TASK_CPU0/1` y, `PANIC` n); `esp_system/task_wdt/task_wdt.c` l.790–791 |
 | The pin toggling with no delay is far too fast to see → the LED looks dimmer (persistence of vision) | physics — **not yet verified on hardware** |
@@ -81,7 +111,7 @@ in Espressif's QEMU (`qemu-xtensa esp_develop_9.2.2_20250817`, machine `esp32`).
 | `gpio_set_level` → `gpio_hal_set_level` → `gpio_ll_set_level`: HIGH: `hw->out_w1ts = 1 << pin` → `GPIO_OUT_W1TS_REG` @ `0x3FF44008`; LOW: `out_w1tc` → `GPIO_OUT_W1TC_REG` @ `0x3FF4400C` (pins 32–39 use `out1_w1ts/tc`) | `gpio.c` l.248–253; `gpio_ll.h` l.491–506; TRM v5.9 register summary |
 | W1TS: "For every bit that is 1 in the value written here, the corresponding bit in GPIO_OUT_REG will be set." → one write touches only that pin's bit | TRM v5.9 Register 6.2 |
 | The pin then holds that level with no further CPU work, until written again | `gpio_ll_set_level` is a single store into a latch register |
-| `GPIO_OUT_REG` reset value is **x (undefined)** in the TRM | TRM v5.9 Register 6.1 |
+| `GPIO_OUT_REG` reset value is **x (undefined)** in the TRM *(v4: said as "nobody promises which level the pin starts at"; the register is not shown)* | TRM v5.9 Register 6.1 |
 
 ## Pins
 

@@ -3,20 +3,20 @@
  *
  * Pure ESP-IDF (app_main, driver/gpio.h, vTaskDelay) — no Arduino.
  *
- *   1 problem    a button to GND reads 0 when pressed — and floats when released
- *   2 answer     a weak resistor to 3.3 V holds it high → PULL-UP
+ *   1 problem    the want; output drives / input listens; a button to GND reads 0 when pressed — and floats when released
+ *   2 answer     a lever held up by a weak spring → a weak resistor to 3.3 V holds the pin high → PULL-UP
  *   3 circuit    WROOM pin 30 (IO18) → button → GND; why GPIO 18; the input thresholds
- *   4 reset      gpio_reset_pin: known state — but input OFF → reads 0
- *   5 direction  gpio_set_direction(…, GPIO_MODE_INPUT): input buffer on; forget it → "pressed" forever
- *   6 pull       gpio_set_pull_mode(…, GPIO_PULLUP_ONLY): 4 modes, 45 kΩ / 73 µA, GPIO 34 returns ESP_OK anyway
- *   7 read       gpio_get_level: int not esp_err_t, a snapshot, == 0 means pressed
- *   8 demo       button → LED, read once a tick, real time
- *   9 count      level vs edge; bounce (Ganssle); the 10 ms poll debounces
+ *   4 reset      gpio_reset_pin: known state — but input (listening) OFF → reads 0
+ *   5 direction  gpio_set_direction(…, GPIO_MODE_INPUT): listening on; forget it → "pressed" forever
+ *   6 pull       gpio_set_pull_mode(…, GPIO_PULLUP_ONLY): 4 choices, 45 kΩ / 73 µA, GPIO 34 returns ESP_OK anyway
+ *   7 read       gpio_get_level: int not a result code, a snapshot, == 0 means pressed (active low)
+ *   8 demo       button → LED, read once a tick (polling), real time
+ *   9 count      level vs change; bounce (Ganssle); the 10 ms poll is the debouncer
  *  10 pulls      knob 2: pull-up vs pull-down; never both (1.65 V)
- *  11 payoff     "Make it an input. Give it a pull. Read its level."
+ *  11 payoff     "Make it an input. Give it a pull. Read its level." → Next up: Core skills
  *
  * Everything — picture AND soundtrack — is driven by ./gpio-input/timeline.ts.
- * Edit that, then `npm run gpio-input`.
+ * Edit that, then `npm run gpio-input` (renders out/1-basic-gpio/2-gpio-input.mp4).
  */
 import React from 'react';
 import { Audio, Sequence, staticFile } from 'remotion';
