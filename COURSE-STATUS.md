@@ -44,7 +44,7 @@ One row per video, grouped by module. The curriculum set on 13 Nov 2026; the cou
 
 | Video | Rendered | Reviewed | Listened | Approved | New look | Your voice | Notes |
 |---|---|---|---|---|---|---|---|
-| intro | – | – | – | – | – | – |  |
+| intro (`core-skills-intro`) | ✓ | ✓ | ? | ? | – | ✓ | v1 (29 Nov 2026, built on the MacBook): `out/2-core-skills/0-core-skills-intro.mp4` (3:03) in your voice. The want grows the Basic GPIO bench (short press toggles, long press blinks, the board says what it saw, names the problem, someone else's code tells the presses apart); kitchen-tools example (knife and pan); the map: five theory videos and the build, each skill defined with a picture; every log line real QEMU output (ESP-IDF v6.1). Transcript checked. To do: listen to "E S P error T", "struct", "menu config". Your call: no bench-camera card on the map (the skills show in the monitor more than on the bench) |
 | logging and esp_err_t | – | – | – | – | – | – |  |
 | C primer: pointers and structs | – | – | – | – | – | – |  |
 | C primer: callbacks | – | – | – | – | – | – |  |

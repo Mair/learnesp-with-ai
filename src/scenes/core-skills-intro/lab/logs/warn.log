@@ -1,0 +1,35 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (684) boot: ESP-IDF v6.1 2nd stage bootloader
+I (685) boot: compile time Nov 29 2026 00:15:10
+I (685) boot: Multicore bootloader
+I (710) boot: chip revision: v0.0
+I (712) boot.esp32: SPI Speed      : 40MHz
+I (712) boot.esp32: SPI Mode       : DIO
+I (712) boot.esp32: SPI Flash Size : 2MB
+I (719) boot: Enabling RNG early entropy source...
+I (728) boot: Partition Table:
+I (728) boot: ## Label            Usage          Type ST Offset   Length
+I (728) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (729) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (729) boot:  2 factory          factory app      00 00 00010000 00100000
+I (732) boot: End of partition table
+I (757) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=08d0ch ( 36108) map
+I (775) esp_image: segment 1: paddr=00018d34 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (787) esp_image: segment 2: paddr=0001b868 vaddr=40080000 size=047b0h ( 18352) load
+I (803) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0d9e4h ( 55780) map
+I (822) esp_image: segment 4: paddr=0002da0c vaddr=400847b0 size=06450h ( 25680) load
+I (837) esp_image: segment 5: paddr=00033e64 vaddr=50000000 size=00028h (    40) load
+I (871) boot: Loaded app from partition at offset 0x10000
+I (871) boot: Disabling RNG early entropy source...
+W (1488) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+W (6740) button: press of 20 ms is too short, ignored
+qemu-system-xtensa: terminating on signal 15 from pid 4433 (<unknown process>)

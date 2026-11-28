@@ -16,6 +16,7 @@ import { PROTO_FPS, PROTO_FRAMES, ProtoBots, ProtoVisual } from './scenes/proto-
 import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
+import { CoreSkillsIntro, CORE_SKILLS_INTRO_FRAMES } from './scenes/CoreSkillsIntro';
 import { SetupIntro, SETUP_INTRO_FRAMES } from './scenes/SetupIntro';
 import { CourseTrailer, COURSE_TRAILER_FRAMES } from './scenes/CourseTrailer';
 import { CourseTrailerShort, COURSE_TRAILER_SHORT_FRAMES } from './scenes/CourseTrailerShort';
@@ -104,6 +105,19 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={BASIC_INTRO_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Module 2 intro: Core skills */}
+    <Composition
+      id="CoreSkillsIntro"
+      component={() => (
+        <Stage floor={false}>
+          <CoreSkillsIntro />
+        </Stage>
+      )}
+      durationInFrames={CORE_SKILLS_INTRO_FRAMES}
       fps={FPS}
       width={W}
       height={H}

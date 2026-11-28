@@ -1,0 +1,2 @@
+# lab variant 0 with menuconfig's "Default log verbosity" set to Warning (Component config → Log → Log Level)
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y

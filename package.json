@@ -18,6 +18,8 @@
     "setup-intro": "npm run setup-intro:audio && remotion render SetupIntro out/0-setup/0-setup-intro.mp4",
     "basic-gpio-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts basic-gpio-intro",
     "basic-gpio-intro": "npm run basic-gpio-intro:audio && remotion render BasicGPIOIntro out/1-basic-gpio/0-basic-gpio-intro.mp4",
+    "core-skills-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts core-skills-intro",
+    "core-skills-intro": "npm run core-skills-intro:audio && remotion render CoreSkillsIntro out/2-core-skills/0-core-skills-intro.mp4",
     "freertos-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts freertos-intro",
     "freertos-intro": "npm run freertos-intro:audio && remotion render FreeRTOSIntro out/2-freertos/freertos-intro.mp4",
     "advanced-gpio-intro:audio": "node --disable-warning=ExperimentalWarning scripts/intro-audio.ts advanced-gpio-intro",
