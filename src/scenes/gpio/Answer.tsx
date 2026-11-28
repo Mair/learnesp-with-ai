@@ -73,7 +73,7 @@ export const Answer: React.FC = () => {
             codeIn={picIn}
             ledIn={picIn}
             ledOn={t >= A.lights}
-            ledLabel="the same breadboard · GPIO 2 → 220 Ω → LED"
+            ledLabel="the same LED on GPIO 2"
             codeSize={28}
             below={
               <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>

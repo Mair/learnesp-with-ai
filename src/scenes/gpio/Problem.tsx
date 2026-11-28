@@ -43,7 +43,9 @@ export const ProblemPicture: React.FC<{
   ledNotes: React.ReactNode[];
   ledLabel?: string;
   codeSize?: number;
-}> = ({ t, code, live, liveSince, codeIn, ledIn, ledOn, codeBadge, below, ledNotes, ledLabel = 'breadboard · GPIO 2 → 220 Ω → LED', codeSize = 34 }) => (
+  /** the GPIO 2 pin and its wire fade in when the VO defines "pin" (0..1) */
+  pinIn?: number;
+}> = ({ t, code, live, liveSince, codeIn, ledIn, ledOn, codeBadge, below, ledNotes, ledLabel = 'the LED on GPIO 2', codeSize = 34, pinIn = 1 }) => (
   <div style={{ position: 'absolute', left: 160, top: 170, width: 1600, display: 'grid', gridTemplateColumns: '900px 1fr', gap: 40 }}>
     <div style={{ display: 'grid', gap: 26, alignContent: 'start', opacity: codeIn, transform: `translateY(${(1 - codeIn) * 24}px)` }}>
       <div style={{ height: 420, position: 'relative' }}>
@@ -57,7 +59,15 @@ export const ProblemPicture: React.FC<{
     <div style={{ height: 650, opacity: ledIn, transform: `translateY(${(1 - ledIn) * 24}px)` }}>
       <Panel label={ledLabel} accent={C.amber}>
         <div style={{ display: 'grid', justifyItems: 'center', gap: 16, paddingTop: 10 }}>
-          <Led brightness={ledOn ? 1 : 0} size={180} />
+          {/* the pin, its wire, the LED: resistor and ground wait for the circuit scene, where they're defined */}
+          <div style={{ display: 'flex', alignItems: 'center', height: 280 }}>
+            <div style={{ opacity: pinIn, display: 'grid', justifyItems: 'center', gap: 8 }}>
+              <div style={{ fontFamily: FONT.mono, fontSize: 22, fontWeight: 700, color: C.pink }}>GPIO 2</div>
+              <div style={{ width: 70, height: 70, borderRadius: 10, border: `3px solid ${C.pink}`, background: hexA(C.pink, 0.22), boxShadow: `0 0 18px ${hexA(C.pink, 0.5)}`, display: 'grid', placeItems: 'center', fontFamily: FONT.mono, fontSize: 20, fontWeight: 700, color: C.ink }}>IO2</div>
+            </div>
+            <div style={{ opacity: pinIn, width: 120, height: 5, borderRadius: 3, margin: '30px 12px 0', background: ledOn ? C.amber : hexA(C.muted, 0.7), boxShadow: ledOn ? `0 0 12px ${C.amber}` : 'none' }} />
+            <Led brightness={ledOn ? 1 : 0} size={280} />
+          </div>
           {ledNotes.map((n, i) => (
             <div key={i} style={{ minHeight: 40, display: 'grid', placeItems: 'center' }}>
               {n}
@@ -104,6 +114,7 @@ export const Problem: React.FC = () => {
           codeIn={codeIn}
           ledIn={ledIn}
           ledOn={false}
+          pinIn={pin}
           codeBadge={
             ok > 0 && (
               <div style={{ position: 'absolute', right: 40, top: 316, opacity: ok, display: 'grid', gap: 8, justifyItems: 'end' }}>

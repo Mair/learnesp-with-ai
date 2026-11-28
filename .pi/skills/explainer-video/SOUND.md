@@ -57,6 +57,12 @@ Its recording is `ref-2.wav` (18 Nov 2026, 35.6 s, natural talk about the course
   switching, voice a few real lines from a timeline (with their `say` spellings) in both
   recordings and listen; a made-up test sentence can come out garbled when real lines don't.
 
+- **On the MacBook (M1 Pro, no CUDA)** Chatterbox runs on the CPU, about 4.5 s of compute per
+  second of speech (≈ 6.5 GB RAM); MPS was slower. Run nothing heavy beside it (a QEMU build in
+  parallel was followed by a NaN clip, "Audio buffer is not finite everywhere"); the script now
+  retries such a line with the next seeds and names it.
+- If a re-worded line breaks its cue (`cue: no "<word>"`), `vo-plan` can't load the timeline to
+  re-voice it: point that cue at `at(id)` for the run, then put the `w()` back.
 - Chatterbox runs locally on the GPU from its own Python environment: `uv venv
   ~/.cache/chatterbox-env --python 3.11`, then `uv pip install chatterbox-tts "setuptools<81"`
   into it (or point `$CHATTERBOX_PYTHON` at another one). The first run downloads the model.

@@ -1,5 +1,12 @@
 # Handover: Basic GPIO, review pass + build plan (28 Nov 2026)
 
+> **Update, same evening:** the voice recordings are now in git, so the three theory videos were
+> voiced in `chatterbox:mair` (CPU; MPS was slower), re-timed, rendered and transcript-checked **on
+> the MacBook**: `out/1-basic-gpio/0-basic-gpio-intro.mp4` (3:00), `1-gpio.mp4` (8:50),
+> `2-gpio-input.mp4` (7:44). The gpio-input lab variant 2 was re-run in QEMU (ESP-IDF v6.1):
+> `presses: 1`. **Only the build video (the take) still needs the Linux PC**; the steps for the three
+> theory videos below are kept for reference (re-run them only after a script change).
+
 Done on the MacBook (fresh clone: no voice reference, no GPU, no `out/`, ESP-IDF v6.1 only).
 Everything below needs the **Linux PC** (`voices/mair/ref-2.wav`, Chatterbox env, v6.0.2, QEMU,
 Xvfb, the ESP32-S3 board). Full per-video reports, with every finding and every changed line, are

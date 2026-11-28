@@ -28,10 +28,11 @@ press (down 2000–2100 ms after the scheduler started).
   `I (1583) lab: gpio_set_pull_mode returned ESP_OK` → logs an error, returns ESP_OK anyway.
 - v2, the count loop with one simulated press: `I (5085) button: presses: 1` (v3, with `ESP_LOGI`).
   **v4: variant 2 now prints with `printf("presses: %d\n", presses);`** as the count scene does
-  (`lab/main/main.c`; `TAG` and the `ESP_LOGI` call removed, `<stdio.h>` added). **Re-run pending**
-  (no ESP-IDF v6.0.2 / QEMU on the review machine): until then the scene's `presses: 1` is labelled
-  "illustration · printf output (lab re-run pending)". Expected output: the line `presses: 1`
-  with no log prefix, since `printf` writes the string as given to the console (see "v4" below).
+  (`lab/main/main.c`; `TAG` and the `ESP_LOGI` call removed, `<stdio.h>` added). **Re-run 28 Nov 2026
+  on ESP-IDF v6.1** (the newest installed on the MacBook; `AGENTS.md` allows a newer v6.x), QEMU
+  `esp_develop_9.2.2_20260417`, machine `esp32`, defaults: the line is `presses: 1`, no log prefix,
+  right after `I (1903) main_task: Calling app_main()` (`lab/logs/v2.log`). The panel is labelled
+  "recorded in QEMU (ESP32 emulator) · the press is simulated".
 
 ## The program
 

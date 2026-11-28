@@ -133,7 +133,7 @@ const EdgeView: React.FC<{ t: number }> = ({ t }) => {
           <span style={{ opacity: falls, ...mono(34, GREEN, { fontWeight: 800 }) }}>presses = 1 ✓</span>
         </div>
         <div style={{ opacity: print, width: 700 }}>
-          <SerialLog t={t} lines={[{ at: e.print + 0.2, text: LOG_PRESS, color: GREEN }]} size={22} label="illustration · printf output (lab re-run pending)" />
+          <SerialLog t={t} lines={[{ at: e.print + 0.2, text: LOG_PRESS, color: GREEN }]} size={22} label="recorded in QEMU (ESP32 emulator) · the press is simulated" />
         </div>
       </div>
     </div>

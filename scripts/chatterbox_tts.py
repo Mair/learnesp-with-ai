@@ -33,12 +33,31 @@ if a.model == "turbo":
 else:
     from chatterbox.tts import ChatterboxTTS
     model = ChatterboxTTS.from_pretrained(device=dev)
+bad = []
 for line in json.load(open(a.lines)):
-    torch.manual_seed(a.seed)
     kw = {} if a.model == "turbo" else dict(exaggeration=a.exaggeration, cfg_weight=a.cfg)
     if a.ref:
         kw["audio_prompt_path"] = a.ref
-    wav = model.generate(line["text"], **kw)
+    # Now and then a line comes out as NaN audio ("Audio buffer is not finite everywhere", seen
+    # on CPU, 28 Nov 2026). Retry it with the next seeds, so it stays repeatable, and say so.
+    wav = None
+    for k in range(4):
+        torch.manual_seed(a.seed + k)
+        try:
+            wav = model.generate(line["text"], **kw)
+            if torch.isfinite(wav).all():
+                break
+            wav = None
+        except Exception as e:
+            print(f"  seed {a.seed + k} failed for {line['text'][:60]!r}: {e}", file=sys.stderr)
+        if k < 3:
+            print(f"  retrying {line['text'][:60]!r} with seed {a.seed + k + 1}", file=sys.stderr)
+    if wav is None:
+        bad.append(line["text"])
+        continue
     path = line.get("out") or os.path.join(a.out, line["id"] + ".wav")
     ta.save(path, wav, model.sr)
     print(f"{line.get('id', os.path.basename(path))}: {wav.shape[-1] / model.sr:.2f} s → {path}")
+if bad:
+    print("FAILED lines: " + " | ".join(t[:80] for t in bad), file=sys.stderr)
+    sys.exit(1)
