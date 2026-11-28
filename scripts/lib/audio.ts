@@ -174,7 +174,7 @@ export function ensureClips(voice: string, items: { id: string; say: string }[])
   if (!isCloned(voice)) return;
   mkdirSync(VO_CACHE, { recursive: true });
   const prof = voiceProfile(voice);
-  if (!existsSync(prof.ref)) throw new Error(`voice ${voice}: the reference recording ${prof.ref} is missing (it is not in git; copy it there)`);
+  if (!existsSync(prof.ref)) throw new Error(`voice ${voice}: the reference recording ${prof.ref} is missing (it belongs in git beside voice.json)`);
   const jobs = items
     .map((it) => ({ text: speakable(it.say), mp3: voClip(voice, it.id, speakable(it.say)) }))
     .filter((j, i, all) => !existsSync(j.mp3) && all.findIndex((x) => x.mp3 === j.mp3) === i)

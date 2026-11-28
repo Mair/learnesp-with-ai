@@ -45,8 +45,8 @@ Pitch is reserved for scenes where **sound is the subject** (the speaker scene),
 A timeline's `VOICE` is an edge-tts voice name, or `chatterbox:<name>` for a voice cloned from a
 recording. `voices/<name>/voice.json` holds the settings (`model`: `turbo` or `original`, `seed`; `cfg` and
 `exaggeration` for the original model only) and names
-the reference recording beside it; the recording stays out of git, so a fresh clone needs it
-copied in. `chatterbox:mair` is the course author's own voice, on the Turbo model: the original
+the reference recording beside it; the recording is in git, so a fresh clone can voice lines
+straight away. `chatterbox:mair` is the course author's own voice, on the Turbo model: the original
 model pulled his South African accent towards American, and the multilingual one read "LED" as "lead".
 Its recording is `ref-2.wav` (18 Nov 2026, 35.6 s, natural talk about the course); the first one,
 `ref.wav`, is kept for comparison.
