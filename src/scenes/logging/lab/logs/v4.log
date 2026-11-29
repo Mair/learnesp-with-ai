@@ -1,0 +1,1310 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (711) boot: ESP-IDF v6.1 2nd stage bootloader
+I (712) boot: compile time Nov 29 2026 07:33:35
+I (713) boot: Multicore bootloader
+I (744) boot: chip revision: v0.0
+I (746) boot.esp32: SPI Speed      : 40MHz
+I (746) boot.esp32: SPI Mode       : DIO
+I (747) boot.esp32: SPI Flash Size : 2MB
+I (753) boot: Enabling RNG early entropy source...
+I (762) boot: Partition Table:
+I (762) boot: ## Label            Usage          Type ST Offset   Length
+I (763) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (763) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (764) boot:  2 factory          factory app      00 00 00010000 00100000
+I (767) boot: End of partition table
+I (794) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (813) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (827) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (844) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (863) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (880) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (927) boot: Loaded app from partition at offset 0x10000
+I (927) boot: Disabling RNG early entropy source...
+I (942) cpu_start: Multicore app
+I (1560) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (1563) cpu_start: Pro cpu start user code
+I (1564) cpu_start: cpu freq: 160000000 Hz
+I (1564) app_init: Application information:
+I (1564) app_init: Project name:     logging_lab
+I (1564) app_init: App version:      2fab54b
+I (1565) app_init: Compile time:     Nov 29 2026 07:33:29
+I (1565) app_init: ELF file SHA256:  4b5b462c1...
+I (1565) app_init: ESP-IDF:          v6.1
+I (1565) efuse_init: Min chip rev:     v0.0
+I (1566) efuse_init: Max chip rev:     v3.99 
+I (1566) efuse_init: Chip rev:         v0.0
+I (1567) heap_init: Initializing. RAM available for dynamic allocation:
+I (1568) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1568) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (1569) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1569) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1569) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (1587) spi_flash: detected chip: gd
+I (1593) spi_flash: flash io: dio
+W (1596) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (1605) main_task: Started on CPU0
+I (1605) main_task: Calling app_main()
+E (1605) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (5857) boot: ESP-IDF v6.1 2nd stage bootloader
+I (5857) boot: compile time Nov 29 2026 07:33:35
+I (5858) boot: Multicore bootloader
+I (5882) boot: chip revision: v0.0
+I (5885) boot.esp32: SPI Speed      : 40MHz
+I (5885) boot.esp32: SPI Mode       : DIO
+I (5885) boot.esp32: SPI Flash Size : 2MB
+I (5897) boot: Enabling RNG early entropy source...
+I (5910) boot: Partition Table:
+I (5910) boot: ## Label            Usage          Type ST Offset   Length
+I (5910) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (5911) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (5911) boot:  2 factory          factory app      00 00 00010000 00100000
+I (5915) boot: End of partition table
+I (5945) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (5964) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (5980) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (6003) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (6023) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (6045) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (6092) boot: Loaded app from partition at offset 0x10000
+I (6092) boot: Disabling RNG early entropy source...
+I (6108) cpu_start: Multicore app
+I (7400) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (7402) cpu_start: Pro cpu start user code
+I (7402) cpu_start: cpu freq: 160000000 Hz
+I (7402) app_init: Application information:
+I (7402) app_init: Project name:     logging_lab
+I (7402) app_init: App version:      2fab54b
+I (7403) app_init: Compile time:     Nov 29 2026 07:33:29
+I (7403) app_init: ELF file SHA256:  4b5b462c1...
+I (7403) app_init: ESP-IDF:          v6.1
+I (7403) efuse_init: Min chip rev:     v0.0
+I (7403) efuse_init: Max chip rev:     v3.99 
+I (7404) efuse_init: Chip rev:         v0.0
+I (7405) heap_init: Initializing. RAM available for dynamic allocation:
+I (7405) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (7406) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (7406) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (7406) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (7407) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (7425) spi_flash: detected chip: gd
+I (7428) spi_flash: flash io: dio
+W (7432) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (7440) main_task: Started on CPU0
+I (7440) main_task: Calling app_main()
+E (7440) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27871) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27871) boot: compile time Nov 29 2026 07:33:35
+I (27872) boot: Multicore bootloader
+I (27899) boot: chip revision: v0.0
+I (27901) boot.esp32: SPI Speed      : 40MHz
+I (27901) boot.esp32: SPI Mode       : DIO
+I (27901) boot.esp32: SPI Flash Size : 2MB
+I (27907) boot: Enabling RNG early entropy source...
+I (27916) boot: Partition Table:
+I (27916) boot: ## Label            Usage          Type ST Offset   Length
+I (27917) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (27917) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (27917) boot:  2 factory          factory app      00 00 00010000 00100000
+I (27921) boot: End of partition table
+I (27949) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (27969) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (27986) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (28018) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (28050) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (28080) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (28131) boot: Loaded app from partition at offset 0x10000
+I (28132) boot: Disabling RNG early entropy source...
+I (28148) cpu_start: Multicore app
+I (3302) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (3304) cpu_start: Pro cpu start user code
+I (3304) cpu_start: cpu freq: 160000000 Hz
+I (3305) app_init: Application information:
+I (3305) app_init: Project name:     logging_lab
+I (3305) app_init: App version:      2fab54b
+I (3305) app_init: Compile time:     Nov 29 2026 07:33:29
+I (3306) app_init: ELF file SHA256:  4b5b462c1...
+I (3306) app_init: ESP-IDF:          v6.1
+I (3306) efuse_init: Min chip rev:     v0.0
+I (3306) efuse_init: Max chip rev:     v3.99 
+I (3306) efuse_init: Chip rev:         v0.0
+I (3307) heap_init: Initializing. RAM available for dynamic allocation:
+I (3308) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (3308) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (3309) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (3309) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (3309) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (3330) spi_flash: detected chip: gd
+I (3336) spi_flash: flash io: dio
+W (3340) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (3349) main_task: Started on CPU0
+I (3349) main_task: Calling app_main()
+E (3349) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (10072) boot: ESP-IDF v6.1 2nd stage bootloader
+I (10072) boot: compile time Nov 29 2026 07:33:35
+I (10072) boot: Multicore bootloader
+I (10100) boot: chip revision: v0.0
+I (10102) boot.esp32: SPI Speed      : 40MHz
+I (10102) boot.esp32: SPI Mode       : DIO
+I (10102) boot.esp32: SPI Flash Size : 2MB
+I (10108) boot: Enabling RNG early entropy source...
+I (10117) boot: Partition Table:
+I (10117) boot: ## Label            Usage          Type ST Offset   Length
+I (10118) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (10118) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (10118) boot:  2 factory          factory app      00 00 00010000 00100000
+I (10122) boot: End of partition table
+I (10152) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (10171) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (10189) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (10212) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (10232) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (10257) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (10335) boot: Loaded app from partition at offset 0x10000
+I (10336) boot: Disabling RNG early entropy source...
+I (10356) cpu_start: Multicore app
+I (13071) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (13073) cpu_start: Pro cpu start user code
+I (13074) cpu_start: cpu freq: 160000000 Hz
+I (13074) app_init: Application information:
+I (13074) app_init: Project name:     logging_lab
+I (13074) app_init: App version:      2fab54b
+I (13075) app_init: Compile time:     Nov 29 2026 07:33:29
+I (13075) app_init: ELF file SHA256:  4b5b462c1...
+I (13075) app_init: ESP-IDF:          v6.1
+I (13075) efuse_init: Min chip rev:     v0.0
+I (13075) efuse_init: Max chip rev:     v3.99 
+I (13076) efuse_init: Chip rev:         v0.0
+I (13077) heap_init: Initializing. RAM available for dynamic allocation:
+I (13078) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (13078) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (13078) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (13079) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (13079) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (13101) spi_flash: detected chip: gd
+I (13104) spi_flash: flash io: dio
+W (13107) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (13116) main_task: Started on CPU0
+I (13116) main_task: Calling app_main()
+E (13116) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (47728) boot: ESP-IDF v6.1 2nd stage bootloader
+I (47728) boot: compile time Nov 29 2026 07:33:35
+I (47728) boot: Multicore bootloader
+I (47755) boot: chip revision: v0.0
+I (47757) boot.esp32: SPI Speed      : 40MHz
+I (47758) boot.esp32: SPI Mode       : DIO
+I (47758) boot.esp32: SPI Flash Size : 2MB
+I (47764) boot: Enabling RNG early entropy source...
+I (47773) boot: Partition Table:
+I (47773) boot: ## Label            Usage          Type ST Offset   Length
+I (47774) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (47774) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (47774) boot:  2 factory          factory app      00 00 00010000 00100000
+I (47778) boot: End of partition table
+I (47806) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (47825) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (47840) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (47864) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (47884) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (47906) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (47954) boot: Loaded app from partition at offset 0x10000
+I (47954) boot: Disabling RNG early entropy source...
+I (47970) cpu_start: Multicore app
+I (24519) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (24521) cpu_start: Pro cpu start user code
+I (24521) cpu_start: cpu freq: 160000000 Hz
+I (24521) app_init: Application information:
+I (24521) app_init: Project name:     logging_lab
+I (24522) app_init: App version:      2fab54b
+I (24522) app_init: Compile time:     Nov 29 2026 07:33:29
+I (24522) app_init: ELF file SHA256:  4b5b462c1...
+I (24522) app_init: ESP-IDF:          v6.1
+I (24522) efuse_init: Min chip rev:     v0.0
+I (24523) efuse_init: Max chip rev:     v3.99 
+I (24523) efuse_init: Chip rev:         v0.0
+I (24524) heap_init: Initializing. RAM available for dynamic allocation:
+I (24525) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (24525) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (24525) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (24525) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (24526) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (24544) spi_flash: detected chip: gd
+I (24547) spi_flash: flash io: dio
+W (24551) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (24559) main_task: Started on CPU0
+I (24559) main_task: Calling app_main()
+E (24559) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (38462) boot: ESP-IDF v6.1 2nd stage bootloader
+I (38462) boot: compile time Nov 29 2026 07:33:35
+I (38463) boot: Multicore bootloader
+I (38487) boot: chip revision: v0.0
+I (38489) boot.esp32: SPI Speed      : 40MHz
+I (38490) boot.esp32: SPI Mode       : DIO
+I (38490) boot.esp32: SPI Flash Size : 2MB
+I (38497) boot: Enabling RNG early entropy source...
+I (38506) boot: Partition Table:
+I (38506) boot: ## Label            Usage          Type ST Offset   Length
+I (38506) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (38507) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (38507) boot:  2 factory          factory app      00 00 00010000 00100000
+I (38511) boot: End of partition table
+I (38542) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (38563) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (38577) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (38604) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (38626) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (38651) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (38700) boot: Loaded app from partition at offset 0x10000
+I (38701) boot: Disabling RNG early entropy source...
+I (38716) cpu_start: Multicore app
+I (15954) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (15957) cpu_start: Pro cpu start user code
+I (15958) cpu_start: cpu freq: 160000000 Hz
+I (15958) app_init: Application information:
+I (15959) app_init: Project name:     logging_lab
+I (15959) app_init: App version:      2fab54b
+I (15959) app_init: Compile time:     Nov 29 2026 07:33:29
+I (15960) app_init: ELF file SHA256:  4b5b462c1...
+I (15960) app_init: ESP-IDF:          v6.1
+I (15960) efuse_init: Min chip rev:     v0.0
+I (15960) efuse_init: Max chip rev:     v3.99 
+I (15961) efuse_init: Chip rev:         v0.0
+I (15961) heap_init: Initializing. RAM available for dynamic allocation:
+I (15962) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (15963) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (15963) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (15963) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (15963) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (15981) spi_flash: detected chip: gd
+I (15984) spi_flash: flash io: dio
+W (15991) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (16000) main_task: Started on CPU0
+I (16000) main_task: Calling app_main()
+E (16000) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (2835) boot: ESP-IDF v6.1 2nd stage bootloader
+I (2836) boot: compile time Nov 29 2026 07:33:35
+I (2836) boot: Multicore bootloader
+I (2861) boot: chip revision: v0.0
+I (2863) boot.esp32: SPI Speed      : 40MHz
+I (2863) boot.esp32: SPI Mode       : DIO
+I (2863) boot.esp32: SPI Flash Size : 2MB
+I (2869) boot: Enabling RNG early entropy source...
+I (2879) boot: Partition Table:
+I (2879) boot: ## Label            Usage          Type ST Offset   Length
+I (2879) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (2880) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (2880) boot:  2 factory          factory app      00 00 00010000 00100000
+I (2884) boot: End of partition table
+I (2913) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (2933) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (2946) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (2969) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (2990) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (3010) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (3058) boot: Loaded app from partition at offset 0x10000
+I (3058) boot: Disabling RNG early entropy source...
+I (3073) cpu_start: Multicore app
+I (7823) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (7825) cpu_start: Pro cpu start user code
+I (7825) cpu_start: cpu freq: 160000000 Hz
+I (7826) app_init: Application information:
+I (7826) app_init: Project name:     logging_lab
+I (7826) app_init: App version:      2fab54b
+I (7826) app_init: Compile time:     Nov 29 2026 07:33:29
+I (7826) app_init: ELF file SHA256:  4b5b462c1...
+I (7827) app_init: ESP-IDF:          v6.1
+I (7827) efuse_init: Min chip rev:     v0.0
+I (7827) efuse_init: Max chip rev:     v3.99 
+I (7827) efuse_init: Chip rev:         v0.0
+I (7828) heap_init: Initializing. RAM available for dynamic allocation:
+I (7829) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (7830) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (7830) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (7830) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (7830) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (7849) spi_flash: detected chip: gd
+I (7852) spi_flash: flash io: dio
+W (7855) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (7864) main_task: Started on CPU0
+I (7864) main_task: Calling app_main()
+E (7864) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (22644) boot: ESP-IDF v6.1 2nd stage bootloader
+I (22644) boot: compile time Nov 29 2026 07:33:35
+I (22645) boot: Multicore bootloader
+I (22671) boot: chip revision: v0.0
+I (22673) boot.esp32: SPI Speed      : 40MHz
+I (22673) boot.esp32: SPI Mode       : DIO
+I (22673) boot.esp32: SPI Flash Size : 2MB
+I (22680) boot: Enabling RNG early entropy source...
+I (22690) boot: Partition Table:
+I (22690) boot: ## Label            Usage          Type ST Offset   Length
+I (22690) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (22690) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (22691) boot:  2 factory          factory app      00 00 00010000 00100000
+I (22695) boot: End of partition table
+I (22723) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (22741) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (22756) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (22779) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (22799) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (22822) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (22868) boot: Loaded app from partition at offset 0x10000
+I (22868) boot: Disabling RNG early entropy source...
+I (22883) cpu_start: Multicore app
+I (1456) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (1458) cpu_start: Pro cpu start user code
+I (1459) cpu_start: cpu freq: 160000000 Hz
+I (1459) app_init: Application information:
+I (1459) app_init: Project name:     logging_lab
+I (1459) app_init: App version:      2fab54b
+I (1459) app_init: Compile time:     Nov 29 2026 07:33:29
+I (1460) app_init: ELF file SHA256:  4b5b462c1...
+I (1460) app_init: ESP-IDF:          v6.1
+I (1460) efuse_init: Min chip rev:     v0.0
+I (1460) efuse_init: Max chip rev:     v3.99 
+I (1460) efuse_init: Chip rev:         v0.0
+I (1461) heap_init: Initializing. RAM available for dynamic allocation:
+I (1462) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1462) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (1463) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1463) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1463) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (1482) spi_flash: detected chip: gd
+I (1485) spi_flash: flash io: dio
+W (1491) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (1500) main_task: Started on CPU0
+I (1500) main_task: Calling app_main()
+E (1500) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (49542) boot: ESP-IDF v6.1 2nd stage bootloader
+I (49542) boot: compile time Nov 29 2026 07:33:35
+I (49542) boot: Multicore bootloader
+I (49568) boot: chip revision: v0.0
+I (49570) boot.esp32: SPI Speed      : 40MHz
+I (49571) boot.esp32: SPI Mode       : DIO
+I (49571) boot.esp32: SPI Flash Size : 2MB
+I (49576) boot: Enabling RNG early entropy source...
+I (49585) boot: Partition Table:
+I (49585) boot: ## Label            Usage          Type ST Offset   Length
+I (49586) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (49586) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (49586) boot:  2 factory          factory app      00 00 00010000 00100000
+I (49590) boot: End of partition table
+I (49618) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (49637) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (49653) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (49676) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (49696) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (49718) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (49765) boot: Loaded app from partition at offset 0x10000
+I (49765) boot: Disabling RNG early entropy source...
+I (49780) cpu_start: Multicore app
+I (2179) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (2181) cpu_start: Pro cpu start user code
+I (2181) cpu_start: cpu freq: 160000000 Hz
+I (2181) app_init: Application information:
+I (2182) app_init: Project name:     logging_lab
+I (2182) app_init: App version:      2fab54b
+I (2182) app_init: Compile time:     Nov 29 2026 07:33:29
+I (2182) app_init: ELF file SHA256:  4b5b462c1...
+I (2182) app_init: ESP-IDF:          v6.1
+I (2183) efuse_init: Min chip rev:     v0.0
+I (2183) efuse_init: Max chip rev:     v3.99 
+I (2183) efuse_init: Chip rev:         v0.0
+I (2184) heap_init: Initializing. RAM available for dynamic allocation:
+I (2185) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (2185) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (2185) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (2185) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (2186) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (2206) spi_flash: detected chip: gd
+I (2209) spi_flash: flash io: dio
+W (2212) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (2221) main_task: Started on CPU0
+I (2221) main_task: Calling app_main()
+E (2221) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (51097) boot: ESP-IDF v6.1 2nd stage bootloader
+I (51098) boot: compile time Nov 29 2026 07:33:35
+I (51098) boot: Multicore bootloader
+I (51124) boot: chip revision: v0.0
+I (51126) boot.esp32: SPI Speed      : 40MHz
+I (51127) boot.esp32: SPI Mode       : DIO
+I (51127) boot.esp32: SPI Flash Size : 2MB
+I (51133) boot: Enabling RNG early entropy source...
+I (51142) boot: Partition Table:
+I (51142) boot: ## Label            Usage          Type ST Offset   Length
+I (51143) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (51143) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (51143) boot:  2 factory          factory app      00 00 00010000 00100000
+I (51147) boot: End of partition table
+I (51174) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (51193) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (51208) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (51231) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (51250) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (51270) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (51313) boot: Loaded app from partition at offset 0x10000
+I (51314) boot: Disabling RNG early entropy source...
+I (51329) cpu_start: Multicore app
+I (4394) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (4396) cpu_start: Pro cpu start user code
+I (4396) cpu_start: cpu freq: 160000000 Hz
+I (4396) app_init: Application information:
+I (4396) app_init: Project name:     logging_lab
+I (4397) app_init: App version:      2fab54b
+I (4397) app_init: Compile time:     Nov 29 2026 07:33:29
+I (4397) app_init: ELF file SHA256:  4b5b462c1...
+I (4397) app_init: ESP-IDF:          v6.1
+I (4397) efuse_init: Min chip rev:     v0.0
+I (4397) efuse_init: Max chip rev:     v3.99 
+I (4398) efuse_init: Chip rev:         v0.0
+I (4399) heap_init: Initializing. RAM available for dynamic allocation:
+I (4399) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (4400) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (4400) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (4400) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (4400) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (4419) spi_flash: detected chip: gd
+I (4422) spi_flash: flash io: dio
+W (4428) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (4437) main_task: Started on CPU0
+I (4437) main_task: Calling app_main()
+E (4437) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (4922) boot: ESP-IDF v6.1 2nd stage bootloader
+I (4923) boot: compile time Nov 29 2026 07:33:35
+I (4923) boot: Multicore bootloader
+I (4957) boot: chip revision: v0.0
+I (4959) boot.esp32: SPI Speed      : 40MHz
+I (4959) boot.esp32: SPI Mode       : DIO
+I (4960) boot.esp32: SPI Flash Size : 2MB
+I (4966) boot: Enabling RNG early entropy source...
+I (4976) boot: Partition Table:
+I (4976) boot: ## Label            Usage          Type ST Offset   Length
+I (4976) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (4976) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (4977) boot:  2 factory          factory app      00 00 00010000 00100000
+I (4980) boot: End of partition table
+I (5008) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (5027) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (5041) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (5064) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (5085) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (5108) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (5153) boot: Loaded app from partition at offset 0x10000
+I (5154) boot: Disabling RNG early entropy source...
+I (5169) cpu_start: Multicore app
+I (12591) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (12593) cpu_start: Pro cpu start user code
+I (12593) cpu_start: cpu freq: 160000000 Hz
+I (12594) app_init: Application information:
+I (12594) app_init: Project name:     logging_lab
+I (12594) app_init: App version:      2fab54b
+I (12594) app_init: Compile time:     Nov 29 2026 07:33:29
+I (12595) app_init: ELF file SHA256:  4b5b462c1...
+I (12595) app_init: ESP-IDF:          v6.1
+I (12595) efuse_init: Min chip rev:     v0.0
+I (12595) efuse_init: Max chip rev:     v3.99 
+I (12595) efuse_init: Chip rev:         v0.0
+I (12596) heap_init: Initializing. RAM available for dynamic allocation:
+I (12597) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (12597) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (12598) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (12598) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (12598) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (12616) spi_flash: detected chip: gd
+I (12620) spi_flash: flash io: dio
+W (12626) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (12635) main_task: Started on CPU0
+I (12635) main_task: Calling app_main()
+E (12635) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (36348) boot: ESP-IDF v6.1 2nd stage bootloader
+I (36348) boot: compile time Nov 29 2026 07:33:35
+I (36348) boot: Multicore bootloader
+I (36375) boot: chip revision: v0.0
+I (36377) boot.esp32: SPI Speed      : 40MHz
+I (36377) boot.esp32: SPI Mode       : DIO
+I (36377) boot.esp32: SPI Flash Size : 2MB
+I (36383) boot: Enabling RNG early entropy source...
+I (36392) boot: Partition Table:
+I (36392) boot: ## Label            Usage          Type ST Offset   Length
+I (36392) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (36392) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (36393) boot:  2 factory          factory app      00 00 00010000 00100000
+I (36397) boot: End of partition table
+I (36425) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (36444) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (36458) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (36481) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (36500) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (36521) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (36568) boot: Loaded app from partition at offset 0x10000
+I (36569) boot: Disabling RNG early entropy source...
+I (36584) cpu_start: Multicore app
+I (17814) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (17816) cpu_start: Pro cpu start user code
+I (17816) cpu_start: cpu freq: 160000000 Hz
+I (17816) app_init: Application information:
+I (17817) app_init: Project name:     logging_lab
+I (17817) app_init: App version:      2fab54b
+I (17817) app_init: Compile time:     Nov 29 2026 07:33:29
+I (17817) app_init: ELF file SHA256:  4b5b462c1...
+I (17817) app_init: ESP-IDF:          v6.1
+I (17818) efuse_init: Min chip rev:     v0.0
+I (17818) efuse_init: Max chip rev:     v3.99 
+I (17818) efuse_init: Chip rev:         v0.0
+I (17819) heap_init: Initializing. RAM available for dynamic allocation:
+I (17820) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (17820) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (17820) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (17821) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (17821) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (17840) spi_flash: detected chip: gd
+I (17843) spi_flash: flash io: dio
+W (17846) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (17855) main_task: Started on CPU0
+I (17855) main_task: Calling app_main()
+E (17855) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (2282) boot: ESP-IDF v6.1 2nd stage bootloader
+I (2283) boot: compile time Nov 29 2026 07:33:35
+I (2283) boot: Multicore bootloader
+I (2309) boot: chip revision: v0.0
+I (2311) boot.esp32: SPI Speed      : 40MHz
+I (2311) boot.esp32: SPI Mode       : DIO
+I (2311) boot.esp32: SPI Flash Size : 2MB
+I (2319) boot: Enabling RNG early entropy source...
+I (2328) boot: Partition Table:
+I (2328) boot: ## Label            Usage          Type ST Offset   Length
+I (2328) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (2328) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (2329) boot:  2 factory          factory app      00 00 00010000 00100000
+I (2332) boot: End of partition table
+I (2362) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (2381) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (2393) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (2417) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (2438) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (2459) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (2506) boot: Loaded app from partition at offset 0x10000
+I (2506) boot: Disabling RNG early entropy source...
+I (2522) cpu_start: Multicore app
+I (11264) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (11266) cpu_start: Pro cpu start user code
+I (11266) cpu_start: cpu freq: 160000000 Hz
+I (11267) app_init: Application information:
+I (11267) app_init: Project name:     logging_lab
+I (11267) app_init: App version:      2fab54b
+I (11267) app_init: Compile time:     Nov 29 2026 07:33:29
+I (11267) app_init: ELF file SHA256:  4b5b462c1...
+I (11268) app_init: ESP-IDF:          v6.1
+I (11268) efuse_init: Min chip rev:     v0.0
+I (11268) efuse_init: Max chip rev:     v3.99 
+I (11268) efuse_init: Chip rev:         v0.0
+I (11269) heap_init: Initializing. RAM available for dynamic allocation:
+I (11270) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (11270) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (11271) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (11271) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (11271) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (11289) spi_flash: detected chip: gd
+I (11293) spi_flash: flash io: dio
+W (11298) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (11307) main_task: Started on CPU0
+I (11307) main_task: Calling app_main()
+E (11307) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (28433) boot: ESP-IDF v6.1 2nd stage bootloader
+I (28433) boot: compile time Nov 29 2026 07:33:35
+I (28433) boot: Multicore bootloader
+I (28460) boot: chip revision: v0.0
+I (28463) boot.esp32: SPI Speed      : 40MHz
+I (28463) boot.esp32: SPI Mode       : DIO
+I (28463) boot.esp32: SPI Flash Size : 2MB
+I (28471) boot: Enabling RNG early entropy source...
+I (28484) boot: Partition Table:
+I (28484) boot: ## Label            Usage          Type ST Offset   Length
+I (28484) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (28485) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (28485) boot:  2 factory          factory app      00 00 00010000 00100000
+I (28491) boot: End of partition table
+I (28519) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (28538) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (28553) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (28574) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (28595) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (28617) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (28663) boot: Loaded app from partition at offset 0x10000
+I (28663) boot: Disabling RNG early entropy source...
+I (28678) cpu_start: Multicore app
+I (11255) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (11257) cpu_start: Pro cpu start user code
+I (11257) cpu_start: cpu freq: 160000000 Hz
+I (11258) app_init: Application information:
+I (11258) app_init: Project name:     logging_lab
+I (11258) app_init: App version:      2fab54b
+I (11258) app_init: Compile time:     Nov 29 2026 07:33:29
+I (11258) app_init: ELF file SHA256:  4b5b462c1...
+I (11259) app_init: ESP-IDF:          v6.1
+I (11259) efuse_init: Min chip rev:     v0.0
+I (11259) efuse_init: Max chip rev:     v3.99 
+I (11259) efuse_init: Chip rev:         v0.0
+I (11260) heap_init: Initializing. RAM available for dynamic allocation:
+I (11261) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (11261) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (11262) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (11262) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (11262) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (11281) spi_flash: detected chip: gd
+I (11284) spi_flash: flash io: dio
+W (11287) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (11296) main_task: Started on CPU0
+I (11296) main_task: Calling app_main()
+E (11296) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27037) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27038) boot: compile time Nov 29 2026 07:33:35
+I (27038) boot: Multicore bootloader
+I (27065) boot: chip revision: v0.0
+I (27067) boot.esp32: SPI Speed      : 40MHz
+I (27067) boot.esp32: SPI Mode       : DIO
+I (27068) boot.esp32: SPI Flash Size : 2MB
+I (27074) boot: Enabling RNG early entropy source...
+I (27083) boot: Partition Table:
+I (27083) boot: ## Label            Usage          Type ST Offset   Length
+I (27084) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (27084) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (27084) boot:  2 factory          factory app      00 00 00010000 00100000
+I (27088) boot: End of partition table
+I (27117) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (27135) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (27149) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (27172) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (27191) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (27213) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (27258) boot: Loaded app from partition at offset 0x10000
+I (27258) boot: Disabling RNG early entropy source...
+I (27274) cpu_start: Multicore app
+I (10516) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (10518) cpu_start: Pro cpu start user code
+I (10518) cpu_start: cpu freq: 160000000 Hz
+I (10519) app_init: Application information:
+I (10519) app_init: Project name:     logging_lab
+I (10519) app_init: App version:      2fab54b
+I (10519) app_init: Compile time:     Nov 29 2026 07:33:29
+I (10519) app_init: ELF file SHA256:  4b5b462c1...
+I (10520) app_init: ESP-IDF:          v6.1
+I (10520) efuse_init: Min chip rev:     v0.0
+I (10520) efuse_init: Max chip rev:     v3.99 
+I (10520) efuse_init: Chip rev:         v0.0
+I (10521) heap_init: Initializing. RAM available for dynamic allocation:
+I (10522) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (10523) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (10523) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (10523) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (10523) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (10543) spi_flash: detected chip: gd
+I (10546) spi_flash: flash io: dio
+W (10553) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (10561) main_task: Started on CPU0
+I (10561) main_task: Calling app_main()
+E (10561) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (22759) boot: ESP-IDF v6.1 2nd stage bootloader
+I (22760) boot: compile time Nov 29 2026 07:33:35
+I (22760) boot: Multicore bootloader
+I (22786) boot: chip revision: v0.0
+I (22788) boot.esp32: SPI Speed      : 40MHz
+I (22788) boot.esp32: SPI Mode       : DIO
+I (22788) boot.esp32: SPI Flash Size : 2MB
+I (22795) boot: Enabling RNG early entropy source...
+I (22804) boot: Partition Table:
+I (22804) boot: ## Label            Usage          Type ST Offset   Length
+I (22804) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (22805) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (22805) boot:  2 factory          factory app      00 00 00010000 00100000
+I (22809) boot: End of partition table
+I (22835) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (22856) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (22869) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (22892) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (22912) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (22933) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (22977) boot: Loaded app from partition at offset 0x10000
+I (22977) boot: Disabling RNG early entropy source...
+I (22993) cpu_start: Multicore app
+I (6900) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (6902) cpu_start: Pro cpu start user code
+I (6903) cpu_start: cpu freq: 160000000 Hz
+I (6903) app_init: Application information:
+I (6903) app_init: Project name:     logging_lab
+I (6903) app_init: App version:      2fab54b
+I (6903) app_init: Compile time:     Nov 29 2026 07:33:29
+I (6904) app_init: ELF file SHA256:  4b5b462c1...
+I (6904) app_init: ESP-IDF:          v6.1
+I (6904) efuse_init: Min chip rev:     v0.0
+I (6904) efuse_init: Max chip rev:     v3.99 
+I (6904) efuse_init: Chip rev:         v0.0
+I (6905) heap_init: Initializing. RAM available for dynamic allocation:
+I (6906) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (6906) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (6907) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (6907) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (6907) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (6927) spi_flash: detected chip: gd
+I (6930) spi_flash: flash io: dio
+W (6936) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (6944) main_task: Started on CPU0
+I (6944) main_task: Calling app_main()
+E (6944) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (6931) boot: ESP-IDF v6.1 2nd stage bootloader
+I (6931) boot: compile time Nov 29 2026 07:33:35
+I (6931) boot: Multicore bootloader
+I (6958) boot: chip revision: v0.0
+I (6960) boot.esp32: SPI Speed      : 40MHz
+I (6960) boot.esp32: SPI Mode       : DIO
+I (6960) boot.esp32: SPI Flash Size : 2MB
+I (6966) boot: Enabling RNG early entropy source...
+I (6975) boot: Partition Table:
+I (6975) boot: ## Label            Usage          Type ST Offset   Length
+I (6975) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (6976) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (6976) boot:  2 factory          factory app      00 00 00010000 00100000
+I (6980) boot: End of partition table
+I (7013) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (7038) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (7051) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (7075) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (7096) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (7117) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (7162) boot: Loaded app from partition at offset 0x10000
+I (7162) boot: Disabling RNG early entropy source...
+I (7178) cpu_start: Multicore app
+I (18595) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (18596) cpu_start: Pro cpu start user code
+I (18597) cpu_start: cpu freq: 160000000 Hz
+I (18597) app_init: Application information:
+I (18597) app_init: Project name:     logging_lab
+I (18597) app_init: App version:      2fab54b
+I (18598) app_init: Compile time:     Nov 29 2026 07:33:29
+I (18598) app_init: ELF file SHA256:  4b5b462c1...
+I (18598) app_init: ESP-IDF:          v6.1
+I (18598) efuse_init: Min chip rev:     v0.0
+I (18598) efuse_init: Max chip rev:     v3.99 
+I (18599) efuse_init: Chip rev:         v0.0
+I (18600) heap_init: Initializing. RAM available for dynamic allocation:
+I (18600) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (18601) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (18601) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (18601) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (18602) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (18620) spi_flash: detected chip: gd
+I (18623) spi_flash: flash io: dio
+W (18629) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (18638) main_task: Started on CPU0
+I (18638) main_task: Calling app_main()
+E (18638) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (52403) boot: ESP-IDF v6.1 2nd stage bootloader
+I (52404) boot: compile time Nov 29 2026 07:33:35
+I (52404) boot: Multicore bootloader
+I (52430) boot: chip revision: v0.0
+I (52432) boot.esp32: SPI Speed      : 40MHz
+I (52432) boot.esp32: SPI Mode       : DIO
+I (52432) boot.esp32: SPI Flash Size : 2MB
+I (52438) boot: Enabling RNG early entropy source...
+I (52447) boot: Partition Table:
+I (52447) boot: ## Label            Usage          Type ST Offset   Length
+I (52447) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (52448) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (52448) boot:  2 factory          factory app      00 00 00010000 00100000
+I (52451) boot: End of partition table
+I (52479) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (52498) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (52513) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (52536) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (52555) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (52576) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (52621) boot: Loaded app from partition at offset 0x10000
+I (52621) boot: Disabling RNG early entropy source...
+I (52637) cpu_start: Multicore app
+I (11029) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (11031) cpu_start: Pro cpu start user code
+I (11031) cpu_start: cpu freq: 160000000 Hz
+I (11031) app_init: Application information:
+I (11031) app_init: Project name:     logging_lab
+I (11031) app_init: App version:      2fab54b
+I (11032) app_init: Compile time:     Nov 29 2026 07:33:29
+I (11032) app_init: ELF file SHA256:  4b5b462c1...
+I (11032) app_init: ESP-IDF:          v6.1
+I (11032) efuse_init: Min chip rev:     v0.0
+I (11032) efuse_init: Max chip rev:     v3.99 
+I (11033) efuse_init: Chip rev:         v0.0
+I (11034) heap_init: Initializing. RAM available for dynamic allocation:
+I (11034) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (11035) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (11035) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (11035) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (11035) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (11054) spi_flash: detected chip: gd
+I (11057) spi_flash: flash io: dio
+W (11064) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (11073) main_task: Started on CPU0
+I (11073) main_task: Calling app_main()
+E (11073) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (20809) boot: ESP-IDF v6.1 2nd stage bootloader
+I (20809) boot: compile time Nov 29 2026 07:33:35
+I (20809) boot: Multicore bootloader
+I (20836) boot: chip revision: v0.0
+I (20838) boot.esp32: SPI Speed      : 40MHz
+I (20838) boot.esp32: SPI Mode       : DIO
+I (20838) boot.esp32: SPI Flash Size : 2MB
+I (20844) boot: Enabling RNG early entropy source...
+I (20853) boot: Partition Table:
+I (20854) boot: ## Label            Usage          Type ST Offset   Length
+I (20854) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (20854) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (20855) boot:  2 factory          factory app      00 00 00010000 00100000
+I (20858) boot: End of partition table
+I (20888) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (20907) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (20923) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (20946) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (20966) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (20987) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (21034) boot: Loaded app from partition at offset 0x10000
+I (21034) boot: Disabling RNG early entropy source...
+I (21049) cpu_start: Multicore app
+I (6951) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (6953) cpu_start: Pro cpu start user code
+I (6953) cpu_start: cpu freq: 160000000 Hz
+I (6954) app_init: Application information:
+I (6954) app_init: Project name:     logging_lab
+I (6954) app_init: App version:      2fab54b
+I (6954) app_init: Compile time:     Nov 29 2026 07:33:29
+I (6954) app_init: ELF file SHA256:  4b5b462c1...
+I (6955) app_init: ESP-IDF:          v6.1
+I (6955) efuse_init: Min chip rev:     v0.0
+I (6955) efuse_init: Max chip rev:     v3.99 
+I (6955) efuse_init: Chip rev:         v0.0
+I (6956) heap_init: Initializing. RAM available for dynamic allocation:
+I (6957) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (6957) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (6957) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (6958) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (6958) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (6977) spi_flash: detected chip: gd
+I (6980) spi_flash: flash io: dio
+W (6983) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (6992) main_task: Started on CPU0
+I (6992) main_task: Calling app_main()
+E (6992) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (3179) boot: ESP-IDF v6.1 2nd stage bootloader
+I (3179) boot: compile time Nov 29 2026 07:33:35
+I (3179) boot: Multicore bootloader
+I (3206) boot: chip revision: v0.0
+I (3208) boot.esp32: SPI Speed      : 40MHz
+I (3208) boot.esp32: SPI Mode       : DIO
+I (3208) boot.esp32: SPI Flash Size : 2MB
+I (3214) boot: Enabling RNG early entropy source...
+I (3223) boot: Partition Table:
+I (3223) boot: ## Label            Usage          Type ST Offset   Length
+I (3223) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (3223) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (3224) boot:  2 factory          factory app      00 00 00010000 00100000
+I (3227) boot: End of partition table
+I (3253) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (3271) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (3290) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (3317) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (3338) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+I (3359) esp_image: segment 5: paddr=0003460c vaddr=50000000 size=00028h (    40) load
+I (3402) boot: Loaded app from partition at offset 0x10000
+I (3403) boot: Disabling RNG early entropy source...
+I (3418) cpu_start: Multicore app
+I (16836) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (16838) cpu_start: Pro cpu start user code
+I (16838) cpu_start: cpu freq: 160000000 Hz
+I (16838) app_init: Application information:
+I (16838) app_init: Project name:     logging_lab
+I (16838) app_init: App version:      2fab54b
+I (16839) app_init: Compile time:     Nov 29 2026 07:33:29
+I (16839) app_init: ELF file SHA256:  4b5b462c1...
+I (16839) app_init: ESP-IDF:          v6.1
+I (16839) efuse_init: Min chip rev:     v0.0
+I (16839) efuse_init: Max chip rev:     v3.99 
+I (16840) efuse_init: Chip rev:         v0.0
+I (16841) heap_init: Initializing. RAM available for dynamic allocation:
+I (16841) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (16842) heap_init: At 3FFB3558 len 0002CAA8 (178 KiB): DRAM
+I (16842) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (16842) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (16842) heap_init: At 4008AC60 len 000153A0 (84 KiB): IRAM
+I (16861) spi_flash: detected chip: gd
+I (16864) spi_flash: flash io: dio
+W (16867) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (16876) main_task: Started on CPU0
+I (16876) main_task: Calling app_main()
+E (16876) gpio: io_num=34 can only be input
+ESP_ERROR_CHECK failed: esp_err_t 0x102 (ESP_ERR_INVALID_ARG) at 0x400d6077
+file: "./main/main.c" line 95
+func: app_main
+expression: gpio_set_direction(LED, GPIO_MODE_OUTPUT)
+abort() was called at PC 0x40085c67 on core 0
+Backtrace: 0x40085d0d:0x3ffb4730 0x40085cd5:0x3ffb4750 0x40085911:0x3ffb4770 0x40085c67:0x3ffb47e0 0x400d6077:0x3ffb4810 0x400d3eed:0x3ffb4840 0x400dbc19:0x3ffb4870
+ELF file SHA256: 4b5b462c1
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (41345) boot: ESP-IDF v6.1 2nd stage bootloader
+I (41345) boot: compile time Nov 29 2026 07:33:35
+I (41345) boot: Multicore bootloader
+I (41371) boot: chip revision: v0.0
+I (41373) boot.esp32: SPI Speed      : 40MHz
+I (41374) boot.esp32: SPI Mode       : DIO
+I (41374) boot.esp32: SPI Flash Size : 2MB
+I (41380) boot: Enabling RNG early entropy source...
+I (41389) boot: Partition Table:
+I (41390) boot: ## Label            Usage          Type ST Offset   Length
+I (41390) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (41390) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (41390) boot:  2 factory          factory app      00 00 00010000 00100000
+I (41394) boot: End of partition table
+I (41422) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0918ch ( 37260) map
+I (41442) esp_image: segment 1: paddr=000191b4 vaddr=3ffb0000 size=02b2ch ( 11052) load
+I (41457) esp_image: segment 2: paddr=0001bce8 vaddr=40080000 size=04330h ( 17200) load
+I (41479) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0dcach ( 56492) map
+I (41498) esp_image: segment 4: paddr=0002dcd4 vaddr=40084330 size=06930h ( 26928) load
+qemu-system-xtensa: terminating on signal 15 from pid 41907 (<unknown process>)

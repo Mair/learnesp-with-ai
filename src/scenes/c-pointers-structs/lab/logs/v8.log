@@ -1,0 +1,63 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (712) boot: ESP-IDF v6.1 2nd stage bootloader
+I (713) boot: compile time Nov 29 2026 07:39:11
+I (713) boot: Multicore bootloader
+I (743) boot: chip revision: v0.0
+I (745) boot.esp32: SPI Speed      : 40MHz
+I (745) boot.esp32: SPI Mode       : DIO
+I (745) boot.esp32: SPI Flash Size : 2MB
+I (751) boot: Enabling RNG early entropy source...
+I (761) boot: Partition Table:
+I (761) boot: ## Label            Usage          Type ST Offset   Length
+I (762) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (762) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (762) boot:  2 factory          factory app      00 00 00010000 00100000
+I (766) boot: End of partition table
+I (794) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=08b0ch ( 35596) map
+I (812) esp_image: segment 1: paddr=00018b34 vaddr=3ffb0000 size=02b0ch ( 11020) load
+I (828) esp_image: segment 2: paddr=0001b648 vaddr=40080000 size=049d0h ( 18896) load
+I (846) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0ca74h ( 51828) map
+I (867) esp_image: segment 4: paddr=0002ca9c vaddr=400849d0 size=06230h ( 25136) load
+I (882) esp_image: segment 5: paddr=00032cd4 vaddr=50000000 size=00028h (    40) load
+I (922) boot: Loaded app from partition at offset 0x10000
+I (922) boot: Disabling RNG early entropy source...
+I (938) cpu_start: Multicore app
+I (1551) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (1555) cpu_start: Pro cpu start user code
+I (1555) cpu_start: cpu freq: 160000000 Hz
+I (1555) app_init: Application information:
+I (1555) app_init: Project name:     c_pointers_structs
+I (1556) app_init: App version:      2fab54b
+I (1556) app_init: Compile time:     Nov 29 2026 07:39:05
+I (1556) app_init: ELF file SHA256:  488688069...
+I (1556) app_init: ESP-IDF:          v6.1
+I (1557) efuse_init: Min chip rev:     v0.0
+I (1557) efuse_init: Max chip rev:     v3.99 
+I (1557) efuse_init: Chip rev:         v0.0
+I (1558) heap_init: Initializing. RAM available for dynamic allocation:
+I (1559) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1559) heap_init: At 3FFB3538 len 0002CAC8 (178 KiB): DRAM
+I (1560) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1560) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1560) heap_init: At 4008AC00 len 00015400 (85 KiB): IRAM
+I (1579) spi_flash: detected chip: gd
+I (1582) spi_flash: flash io: dio
+W (1585) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (1594) main_task: Started on CPU0
+I (1594) main_task: Calling app_main()
+&presses = 0x3ffb47d0, count = 0x3ffb47d0, *count = 0
+sizeof(int) = 4, sizeof(int *) = 4
+sizeof(gpio_config_t) = 24, sizeof(esp_chip_info_t) = 12
+io_conf: mask=0x40000 mode=1 pull_up_en=1 pull_down_en=0 intr_type=0
+info: model=1 features=0x32 revision=0 cores=2
+TAG = 0x3f4036ec, in flash (DROM): 1, sizeof("button") = 7, TAG[6] = 0
+I (1594) main_task: Returned from app_main()

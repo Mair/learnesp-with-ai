@@ -1,0 +1,16 @@
+main/main.c: In function 'app_main':
+main/main.c:106:19: error: incompatible type for argument 1 of 'esp_chip_info'
+  106 |     esp_chip_info(info);
+      |                   ^~~~
+      |                   |
+      |                   esp_chip_info_t
+In file included from main/main.c:23:
+$IDF_PATH/components/esp_hw_support/include/esp_chip_info.h:61:37: note: expected 'esp_chip_info_t *' but argument is of type 'esp_chip_info_t'
+   61 | void esp_chip_info(esp_chip_info_t* out_info);
+      |                    ~~~~~~~~~~~~~~~~~^~~~~~~~
+main/main.c: At top level:
+main/main.c:37:12: warning: 'button_level' defined but not used [-Wunused-function]
+   37 | static int button_level(void)
+      |            ^~~~~~~~~~~~
+Bootloader binary size 0x6640 bytes. 0x9c0 bytes (9%) free.
+ninja: build stopped: subcommand failed.

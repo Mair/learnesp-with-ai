@@ -1,0 +1,13 @@
+main/main.c:37:12: warning: 'button_level' defined but not used [-Wunused-function]
+   37 | static int button_level(void)
+      |            ^~~~~~~~~~~~
+main/main.c: In function 'app_main':
+main/main.c:127:5: error: 'count' is used uninitialized [-Werror=uninitialized]
+  127 |     count_press(count);
+      |     ^~~~~~~~~~~~~~~~~~
+main/main.c:125:10: note: 'count' was declared here
+  125 |     int *count;
+      |          ^~~~~
+cc1: all warnings being treated as errors
+Bootloader binary size 0x6640 bytes. 0x9c0 bytes (9%) free.
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,6 @@
+main/main.c: In function 'log_chip':
+main/main.c:141:17: error: assignment of member 'cores' in read-only object
+  141 |     chip->cores = 4;
+      |                 ^
+Bootloader binary size 0x6640 bytes. 0x9c0 bytes (9%) free.
+ninja: build stopped: subcommand failed.

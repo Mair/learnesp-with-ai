@@ -1,0 +1,75 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (688) boot: ESP-IDF v6.1 2nd stage bootloader
+I (689) boot: compile time Nov 29 2026 07:39:11
+I (690) boot: Multicore bootloader
+I (720) boot: chip revision: v0.0
+I (723) boot.esp32: SPI Speed      : 40MHz
+I (723) boot.esp32: SPI Mode       : DIO
+I (723) boot.esp32: SPI Flash Size : 2MB
+I (730) boot: Enabling RNG early entropy source...
+I (739) boot: Partition Table:
+I (739) boot: ## Label            Usage          Type ST Offset   Length
+I (740) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (740) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (741) boot:  2 factory          factory app      00 00 00010000 00100000
+I (744) boot: End of partition table
+I (772) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=089cch ( 35276) map
+I (791) esp_image: segment 1: paddr=000189f4 vaddr=3ffb0000 size=02b0ch ( 11020) load
+I (808) esp_image: segment 2: paddr=0001b508 vaddr=40080000 size=04b10h ( 19216) load
+I (826) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0c9f0h ( 51696) map
+I (846) esp_image: segment 4: paddr=0002ca18 vaddr=40084b10 size=060f0h ( 24816) load
+I (862) esp_image: segment 5: paddr=00032b10 vaddr=50000000 size=00028h (    40) load
+I (905) boot: Loaded app from partition at offset 0x10000
+I (906) boot: Disabling RNG early entropy source...
+I (921) cpu_start: Multicore app
+I (1529) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (1533) cpu_start: Pro cpu start user code
+I (1533) cpu_start: cpu freq: 160000000 Hz
+I (1533) app_init: Application information:
+I (1534) app_init: Project name:     c_pointers_structs
+I (1534) app_init: App version:      2fab54b
+I (1534) app_init: Compile time:     Nov 29 2026 07:39:05
+I (1534) app_init: ELF file SHA256:  0e931f45d...
+I (1535) app_init: ESP-IDF:          v6.1
+I (1535) efuse_init: Min chip rev:     v0.0
+I (1535) efuse_init: Max chip rev:     v3.99 
+I (1535) efuse_init: Chip rev:         v0.0
+I (1536) heap_init: Initializing. RAM available for dynamic allocation:
+I (1537) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1538) heap_init: At 3FFB3538 len 0002CAC8 (178 KiB): DRAM
+I (1538) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1538) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1539) heap_init: At 4008AC00 len 00015400 (85 KiB): IRAM
+I (1559) spi_flash: detected chip: gd
+I (1562) spi_flash: flash io: dio
+W (1565) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (1576) main_task: Started on CPU0
+I (1576) main_task: Calling app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+Core  0 register dump:
+PC      : 0x400d9bab  PS      : 0x00060f30  A0      : 0x800d5f01  A1      : 0x3ffb47e0  
+A2      : 0x00000000  A3      : 0x3ffb4800  A4      : 0x3ffb47e0  A5      : 0x0000000c  
+A6      : 0x00000002  A7      : 0x00000002  A8      : 0x800d8f6a  A9      : 0x3ffb4710  
+A10     : 0x00000027  A11     : 0x00000012  A12     : 0x400d8060  A13     : 0x00000027  
+A14     : 0x00000009  A15     : 0x00000000  SAR     : 0x00000004  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x4000c46c  LEND    : 0x4000c477  LCOUNT  : 0xffffffff  
+Backtrace: 0x400d9ba8:0x3ffb47e0 0x400d5efe:0x3ffb4800 0x400d3dc9:0x3ffb4820 0x400da95d:0x3ffb4850
+ELF file SHA256: 0e931f45d
+Rebooting...
+ets Jul 29 2019 12:21:46
+rst:0xc (SW_CPU_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988

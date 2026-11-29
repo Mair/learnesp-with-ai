@@ -1,0 +1,61 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (699) boot: ESP-IDF v6.1 2nd stage bootloader
+I (700) boot: compile time Nov 29 2026 07:33:35
+I (700) boot: Multicore bootloader
+I (729) boot: chip revision: v0.0
+I (732) boot.esp32: SPI Speed      : 40MHz
+I (732) boot.esp32: SPI Mode       : DIO
+I (732) boot.esp32: SPI Flash Size : 2MB
+I (739) boot: Enabling RNG early entropy source...
+I (748) boot: Partition Table:
+I (748) boot: ## Label            Usage          Type ST Offset   Length
+I (749) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (749) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (750) boot:  2 factory          factory app      00 00 00010000 00100000
+I (753) boot: End of partition table
+I (781) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=08a4ch ( 35404) map
+I (799) esp_image: segment 1: paddr=00018a74 vaddr=3ffb0000 size=02b0ch ( 11020) load
+I (815) esp_image: segment 2: paddr=0001b588 vaddr=40080000 size=04a90h ( 19088) load
+I (833) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0cbach ( 52140) map
+I (852) esp_image: segment 4: paddr=0002cbd4 vaddr=40084a90 size=06170h ( 24944) load
+I (869) esp_image: segment 5: paddr=00032d4c vaddr=50000000 size=00028h (    40) load
+I (915) boot: Loaded app from partition at offset 0x10000
+I (915) boot: Disabling RNG early entropy source...
+I (932) cpu_start: Multicore app
+I (1544) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (1548) cpu_start: Pro cpu start user code
+I (1548) cpu_start: cpu freq: 160000000 Hz
+I (1548) app_init: Application information:
+I (1549) app_init: Project name:     logging_lab
+I (1549) app_init: App version:      2fab54b
+I (1549) app_init: Compile time:     Nov 29 2026 07:33:29
+I (1549) app_init: ELF file SHA256:  05022ae6a...
+I (1550) app_init: ESP-IDF:          v6.1
+I (1550) efuse_init: Min chip rev:     v0.0
+I (1550) efuse_init: Max chip rev:     v3.99 
+I (1550) efuse_init: Chip rev:         v0.0
+I (1551) heap_init: Initializing. RAM available for dynamic allocation:
+I (1552) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (1552) heap_init: At 3FFB3538 len 0002CAC8 (178 KiB): DRAM
+I (1553) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (1553) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (1553) heap_init: At 4008AC00 len 00015400 (85 KiB): IRAM
+I (1572) spi_flash: detected chip: gd
+I (1575) spi_flash: flash io: dio
+W (1581) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (1590) main_task: Started on CPU0
+I (1590) main_task: Calling app_main()
+E (1590) button: LED setup failed
+W (1590) button: press of 20 ms is too short, ignored
+I (1590) button: press of 200 ms: LED 1
+I (1590) main_task: Returned from app_main()
+qemu-system-xtensa: terminating on signal 15 from pid 47885 (<unknown process>)
