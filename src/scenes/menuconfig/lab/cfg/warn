@@ -1,0 +1,2 @@
+# lab: Default log verbosity = Warning (Component config → Log → Log Level)
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y

@@ -1,0 +1,4 @@
+1189:…/button_project/main/main.c:9:16: error: 'CONFIG_LED_GIPO' undeclared (first use in this function); did you mean 'CONFIG_LED_GPIO'?
+1190-    9 | #define LED    CONFIG_LED_GIPO
+1191-      |                ^~~~~~~~~~~~~~~
+1192-/Users/mair/.espressif/v6.1/esp-idf/components/log/include/esp_log.h:220:167: note: in expansion of macro 'LED'

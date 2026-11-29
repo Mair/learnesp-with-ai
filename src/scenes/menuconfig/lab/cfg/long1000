@@ -1,0 +1,2 @@
+# lab: espressif/button long press time = 1000 ms (Component config → IoT Button)
+CONFIG_BUTTON_LONG_PRESS_TIME_MS=1000

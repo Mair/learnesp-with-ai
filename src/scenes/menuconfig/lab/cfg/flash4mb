@@ -1,0 +1,2 @@
+# lab: Flash size = 4 MB (Serial flasher config → Flash size)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y

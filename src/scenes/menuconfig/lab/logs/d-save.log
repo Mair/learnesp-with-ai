@@ -1,0 +1,11 @@
+== idf.py save-defconfig (variant d: Flash size 4 MB + IoT Button long press 1000 ms)
+NOTE: Status: Finished successfully
+Executing action: save-defconfig
+Running ninja in directory /private/tmp/menuconfiglab/b-d
+Executing "ninja save-defconfig"...
+-- sdkconfig.defaults it wrote:
+# This file was generated using idf.py save-defconfig or menuconfig [D] key. It can be edited manually.
+# Espressif IoT Development Framework (ESP-IDF) 6.1.0 Project Minimal Configuration
+#
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_BUTTON_LONG_PRESS_TIME_MS=1000

@@ -1,0 +1,13 @@
+(Top) > Serial flasher config
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ <-- Back
+ [ ] Disable download stub (default value)
+     Flash SPI mode (DIO) (default value)  --->
+     Flash Sampling Mode (STR Mode) (default value)  --->
+     Flash SPI speed (40 MHz) (default value)  --->
+     Flash size (4 MB)  --->
+ [ ] Detect flash size when flashing bootloader (default value)
+     Before flashing (Reset to bootloader) (default value)  --->
+     After flashing (Reset after flashing) (default value)  --->
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+ q Quit  s Save  o Load  d Save min  / Search  ? Info  f Help  c Name  a All  r Reset  p Palette

@@ -1,0 +1,5 @@
+87:/private/tmp/componentslab/src-h3/components/button_helper/button_helper.c:1:10: fatal error: button_helper.h: No such file or directory
+88-    1 | #include "button_helper.h"
+89-      |          ^~~~~~~~~~~~~~~~~
+90-compilation terminated.
+91-NOTE: Kconfig parser version: 1

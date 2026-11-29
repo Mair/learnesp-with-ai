@@ -1,0 +1,33 @@
+Adding SPI flash device
+ets Jul 29 2019 12:21:46
+rst:0x1 (POWERON_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (699) boot: ESP-IDF v6.1 2nd stage bootloader
+I (700) boot: compile time Nov 29 2026 14:53:56
+I (700) boot: Multicore bootloader
+I (724) boot: chip revision: v0.0
+I (726) boot.esp32: SPI Speed      : 40MHz
+I (727) boot.esp32: SPI Mode       : DIO
+I (727) boot.esp32: SPI Flash Size : 2MB
+I (734) boot: Enabling RNG early entropy source...
+I (743) boot: Partition Table:
+I (743) boot: ## Label            Usage          Type ST Offset   Length
+I (743) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (744) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (744) boot:  2 factory          factory app      00 00 00010000 00100000
+I (748) boot: End of partition table
+I (771) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0980ch ( 38924) map
+I (788) esp_image: segment 1: paddr=00019834 vaddr=3ffb0000 size=02b6ch ( 11116) load
+I (800) esp_image: segment 2: paddr=0001c3a8 vaddr=40080000 size=03c70h ( 15472) load
+I (815) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0fd08h ( 64776) map
+I (834) esp_image: segment 4: paddr=0002fd30 vaddr=40083c70 size=07728h ( 30504) load
+I (848) esp_image: segment 5: paddr=00037460 vaddr=50000000 size=00028h (    40) load
+I (881) boot: Loaded app from partition at offset 0x10000
+I (882) boot: Disabling RNG early entropy source...
+W (1504) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.

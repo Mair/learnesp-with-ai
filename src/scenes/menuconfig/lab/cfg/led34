@@ -1,0 +1,2 @@
+# lab: LED_GPIO outside its range (0 to 33)
+CONFIG_LED_GPIO=34

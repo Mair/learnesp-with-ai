@@ -1,0 +1,4 @@
+1391:/Users/mair/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/15.2.0/../../../../xtensa-esp-elf/bin/ld: esp-idf/main/libmain.a(main.c.obj):(.literal.app_main+0x8): undefined reference to `watch_button'
+1392-/Users/mair/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/15.2.0/../../../../xtensa-esp-elf/bin/ld: esp-idf/main/libmain.a(main.c.obj): in function `app_main':
+1393-/private/tmp/componentslab/src-h0b/main/main.c:39:(.text.app_main+0x24): undefined reference to `watch_button'
+1394-collect2: error: ld returned 1 exit status

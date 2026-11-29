@@ -1,0 +1,17 @@
+menu "Button project"
+
+    config LED_GPIO
+        int "LED GPIO number"
+        range 0 33
+        default 2
+        help
+            The GPIO pin your LED is wired to.
+
+    config BUTTON_GPIO
+        int "Button GPIO number"
+        range 0 33
+        default 18
+        help
+            The GPIO pin your button is wired to.
+
+endmenu

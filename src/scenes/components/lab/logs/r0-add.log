@@ -1,0 +1,11 @@
+Executing action: add-dependency
+NOTE: Created 
+"/private/tmp/componentslab/r0/button_project/main/idf_component.yml"
+NOTE: Successfully added dependency "espressif/button": "^4.2.3" to component 
+"main"
+NOTE: If you want to make additional changes to the manifest file at path 
+/private/tmp/componentslab/r0/button_project/main/idf_component.yml manually, 
+please refer to the documentation: 
+https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/ma
+nifest_file.html
+Done

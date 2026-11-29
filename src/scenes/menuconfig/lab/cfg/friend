@@ -1,0 +1,3 @@
+# lab: your friend's pins (Button project)
+CONFIG_LED_GPIO=4
+CONFIG_BUTTON_GPIO=19

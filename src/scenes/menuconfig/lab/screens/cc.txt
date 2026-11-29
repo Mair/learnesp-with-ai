@@ -1,0 +1,80 @@
+(Top) > Component config
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ <-- Back
+     Bluetooth  --->
+     Console Library  --->
+     Legacy Driver Configurations  --->
+     eFuse Bit Manager  --->
+     ESP-TLS  --->
+     ADC and ADC Calibration  --->
+     Wireless Coexistence  --->
+     Common ESP-related  --->
+     ESP-Driver:DAC Configurations  --->
+     ESP-Driver:GPIO Configurations  --->
+     ESP-Driver:GPTimer Configurations  --->
+     ESP-Driver:I2C Configurations  --->
+     ESP-Driver:I2S Configurations  --->
+     ESP-Driver:I3C Master Configurations  --->
+     ESP-Driver:LEDC Configurations  --->
+     ESP-Driver:MCPWM Configurations  --->
+     ESP-Driver:PCNT Configurations  --->
+     ESP-Driver:RMT Configurations  --->
+     ESP-Driver:Sigma Delta Modulator Configurations  --->
+     ESP-Driver:SD Host SDMMC Controller Configurations  --->
+     ESP-Driver:SPI Configurations  --->
+     ESP-Driver:Touch Sensor Configurations  --->
+     ESP-Driver:TWAI Configurations  --->
+     ESP-Driver:UART Configurations  --->
+     ESP-Driver:UHCI Configurations  --->
+     Ethernet  --->
+     Event Loop Library  --->
+     GDB Stub  --->
+     ESP HID  --->
+     ESP HTTP client  --->
+     HTTP Server  --->
+     ESP HTTPS OTA  --->
+     ESP HTTPS server  --->
+     Hardware Settings  --->
+     ESP-Driver:LCD Controller Configurations  --->
+     LibC  --->
+     ESP-MM: Memory Management Configurations  ----
+     ESP NETIF Adapter  --->
+     Partition API Configuration  ----
+     PHY  --->
+     Power Management  --->
+     ESP PSRAM  --->
+     ESP Ringbuf  --->
+     ESP-ROM  ----
+     ESP Security Specific  ----
+     ESP-STDIO  --->
+     ESP System Settings  --->
+     IPC (Inter-Processor Call)  --->
+     ESP Timer (High Resolution Timer)  --->
+     ESP Trace Configuration  --->
+     Wi-Fi  --->
+     Wi-Fi Remote  --->
+     Core dump  --->
+     FAT Filesystem support  --->
+     FreeRTOS  --->
+     Hardware Abstraction Layer (HAL) and Low Level (LL)  --->
+     Heap memory debugging  --->
+     Log  --->
+     LWIP  --->
+     mbedTLS  --->
+     NVS  --->
+     OpenThread  --->
+     Protocomm  --->
+     PThreads  --->
+     SD Protocol Layer Configuration  --->
+     Main Flash configuration  --->
+     SPI Flash driver  --->
+     SPIFFS Configuration  --->
+     TCP Transport  --->
+     Ultra Low Power (ULP) Co-processor  --->
+     Unity unit testing library  --->
+     Virtual file system  --->
+     Wear Levelling  --->
+     IoT Button  --->
+     CMake Utilities  --->
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+ q Quit  s Save  o Load  d Save min  / Search  ? Info  f Help  c Name  a All  r Reset  p Palette

@@ -1,0 +1,23 @@
+Symbol information
+▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  Name: LED_GPIO 
+  Prompt: LED GPIO number 
+  Type: int 
+  Value: '2' 
+  Help: 
+    The GPIO pin your LED is wired to. 
+  Default: 
+    - 2 
+  Kconfig definition, with parent deps. propagated to 'depends on' 
+  ================================================================ 
+  At /private/tmp/menuconfiglab/src-k0/main/Kconfig.projbuild:3 
+  Included via /Users/mair/.espressif/v6.1/esp-idf/Kconfig:403 -> kconfigs_projbuild.in:7 
+      Menu path: (Top) -> Button project 
+    config LED_GPIO 
+      int "LED GPIO number" 
+      range 0 33 
+      default 2 
+      help 
+        The GPIO pin your LED is wired to. 
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+ ← Return  / Search  c Copy

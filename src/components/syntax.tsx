@@ -71,16 +71,22 @@ export function highlightC(line: string, opts: { strong?: string[]; color?: stri
   if (opts.color) return <span style={{ color: opts.color }}>{line}</span>;
   const strong = (opts.strong ?? []).filter((s) => s && line.includes(s));
   if (strong.length) {
-    // cut the line at the first strong token and colour each side
-    const s = strong.sort((a, b) => line.indexOf(a) - line.indexOf(b))[0];
-    const i = line.indexOf(s);
-    return (
-      <>
-        {highlightC(line.slice(0, i))}
-        <Strong>{s}</Strong>
-        {highlightC(line.slice(i + s.length), opts)}
-      </>
-    );
+    // Colour the whole line first, then lay the strong tokens over it, so a strong token inside a
+    // string (`%d`) doesn't make the rest of the line read as a string.
+    const col: string[] = [];
+    const ital: boolean[] = [];
+    for (const t of tokenizeC(line)) for (let k = 0; k < t.s.length; k++) { col.push(t.color); ital.push(!!t.italic); }
+    const on = new Array<boolean>(line.length).fill(false);
+    for (const s of strong) for (let i = line.indexOf(s); i >= 0; i = line.indexOf(s, i + s.length)) on.fill(true, i, i + s.length);
+    const out: React.ReactNode[] = [];
+    let a = 0;
+    for (let i = 1; i <= line.length; i++) {
+      if (i < line.length && on[i] === on[a] && (on[a] || (col[i] === col[a] && ital[i] === ital[a]))) continue;
+      const text = line.slice(a, i);
+      out.push(on[a] ? <Strong key={a}>{text}</Strong> : <span key={a} style={{ color: col[a], fontStyle: ital[a] ? 'italic' : undefined }}>{text}</span>);
+      a = i;
+    }
+    return <>{out}</>;
   }
   return (
     <>

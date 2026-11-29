@@ -1,0 +1,6 @@
+NOTE: Dependencies lock doesn't exist, solving dependencies.
+/private/tmp/componentslab/r0/button_project/dependencies.lock
+NOTE: Processing 3 dependencies:
+NOTE: [1/3] espressif/button (4.2.3)
+NOTE: [2/3] espressif/cmake_utilities (1.4.1)
+NOTE: [3/3] idf (6.1.0)

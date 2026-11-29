@@ -1,0 +1,31 @@
+== e1: sdkconfig edited by hand (CONFIG_BUTTON_LONG_PRESS_TIME_MS 1500 → 3000, '# default:' kept), then idf.py build
+3495-# default:
+3496:CONFIG_BUTTON_LONG_PRESS_TIME_MS=3000
+-- build output:
+16:Default value for BUTTON_LONG_PRESS_TIME_MS in sdkconfig is 3000 but it is 1500 according to Kconfig.
+17:Using default value from sdkconfig (3000).
+20:NOTE: Status: Finished with notifications
+21:NOTE: …/button_project/managed_components/espressif__button/Kconfig:22: BUTTON_LONG_PRESS_TIME_MS: Kconfig default value: 1500, sdkconfig default value: 3000
+410:NOTE: Status: Finished successfully
+1201:Default value for BUTTON_LONG_PRESS_TIME_MS in sdkconfig is 3000 but it is
+1203:Using default value from sdkconfig (3000).
+-- sdkconfig.h after:
+820:#define CONFIG_BUTTON_LONG_PRESS_TIME_MS 3000
+
+== e2: sdkconfig edited by hand (CONFIG_LOG_DEFAULT_LEVEL 3 → 2, the choice left alone), then idf.py build
+2420:CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+2426:CONFIG_LOG_DEFAULT_LEVEL=2
+-- build output:
+18:NOTE: Status: Finished successfully
+132:NOTE: Status: Finished successfully
+-- sdkconfig after the build:
+2420:CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+2426:CONFIG_LOG_DEFAULT_LEVEL=3
+-- sdkconfig.h after:
+578:#define CONFIG_LOG_DEFAULT_LEVEL 3
+
+== e3: CONFIG_BUTTON_LONG_PRESS_TIME_MS → 3000 with its '# default:' line deleted
+3494-CONFIG_BUTTON_SHORT_PRESS_TIME_MS=180
+3495:CONFIG_BUTTON_LONG_PRESS_TIME_MS=3000
+18:NOTE: Status: Finished successfully
+407:NOTE: Status: Finished successfully

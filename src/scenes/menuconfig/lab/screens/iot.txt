@@ -1,0 +1,13 @@
+(Top) > Component config > IoT Button
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+ <-- Back
+ (5) BUTTON PERIOD TIME (MS) (default value)
+ (2) BUTTON DEBOUNCE TICKS (default value)
+ (180) BUTTON SHORT PRESS TIME (MS) (default value)
+ (1500) BUTTON LONG PRESS TIME (MS) (default value)
+ (20) BUTTON LONG_PRESS_HOLD SERIAL TIME (MS) (default value)
+ (3) ADC BUTTON MAX CHANNEL (default value)
+ (8) ADC BUTTON MAX BUTTON PER CHANNEL (default value)
+ (1) ADC BUTTON SAMPLE TIMES (default value)
+▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+ q Quit  s Save  o Load  d Save min  / Search  ? Info  f Help  c Name  a All  r Reset  p Palette

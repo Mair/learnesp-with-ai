@@ -1,0 +1,6 @@
+87:/private/tmp/componentslab/src-h0/main/main.c: In function 'app_main':
+88:/private/tmp/componentslab/src-h0/main/main.c:38:5: error: implicit declaration of function 'watch_button' [-Wimplicit-function-declaration]
+89-   38 |     watch_button(BUTTON, toggle, blink, &led);
+90-      |     ^~~~~~~~~~~~
+91-NOTE: Kconfig parser version: 1
+92-NOTE: Kconfig defaults policy: use sdkconfig

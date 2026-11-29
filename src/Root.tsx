@@ -17,6 +17,11 @@ import { GPIOInterrupts, IRQ_FRAMES } from './scenes/GPIOInterrupts';
 import { PWM, PWM_FRAMES } from './scenes/PWM';
 import { BasicGPIOIntro, BASIC_INTRO_FRAMES } from './scenes/BasicGPIOIntro';
 import { CoreSkillsIntro, CORE_SKILLS_INTRO_FRAMES } from './scenes/CoreSkillsIntro';
+import { Logging, LOGGING_FRAMES } from './scenes/Logging';
+import { CPointersStructs, CPS_FRAMES } from './scenes/CPointersStructs';
+import { CCallbacks, CCB_FRAMES } from './scenes/CCallbacks';
+import { Components, COMPONENTS_FRAMES } from './scenes/Components';
+import { Menuconfig, MENUCONFIG_FRAMES } from './scenes/Menuconfig';
 import { SetupIntro, SETUP_INTRO_FRAMES } from './scenes/SetupIntro';
 import { CourseTrailer, COURSE_TRAILER_FRAMES } from './scenes/CourseTrailer';
 import { CourseTrailerShort, COURSE_TRAILER_SHORT_FRAMES } from './scenes/CourseTrailerShort';
@@ -118,6 +123,72 @@ export const RemotionRoot: React.FC = () => (
         </Stage>
       )}
       durationInFrames={CORE_SKILLS_INTRO_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+
+    {/* Core skills 1 (pure ESP-IDF): printf → ESP_LOGx → levels → esp_log_level_set → esp_err_t → ESP_ERROR_CHECK → mistakes */}
+    <Composition
+      id="Logging"
+      component={() => (
+        <Stage floor={false}>
+          <Logging />
+        </Stage>
+      )}
+      durationInFrames={LOGGING_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Module 2, video 2: C primer: pointers and structs */}
+    <Composition
+      id="CPointersStructs"
+      component={() => (
+        <Stage floor={false}>
+          <CPointersStructs />
+        </Stage>
+      )}
+      durationInFrames={CPS_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Module 2, video 3: C primer: callbacks */}
+    <Composition
+      id="CCallbacks"
+      component={() => (
+        <Stage floor={false}>
+          <CCallbacks />
+        </Stage>
+      )}
+      durationInFrames={CCB_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Module 2, video 4: Components and the registry */}
+    <Composition
+      id="Components"
+      component={() => (
+        <Stage floor={false}>
+          <Components />
+        </Stage>
+      )}
+      durationInFrames={COMPONENTS_FRAMES}
+      fps={FPS}
+      width={W}
+      height={H}
+    />
+    {/* Module 2, video 5: menuconfig */}
+    <Composition
+      id="Menuconfig"
+      component={() => (
+        <Stage floor={false}>
+          <Menuconfig />
+        </Stage>
+      )}
+      durationInFrames={MENUCONFIG_FRAMES}
       fps={FPS}
       width={W}
       height={H}

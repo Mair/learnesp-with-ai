@@ -1,0 +1,34 @@
+Symbol information
+█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█
+█                                                                                                            █
+█  Name: BUTTON_GPIO                                                                                         █
+█  Prompt: Button GPIO number                                                                                █
+█  Type: int                                                                                                 █
+█  Value: '19'                                                                                               █
+█                                                                                                            █
+█  Help:                                                                                                     █
+█                                                                                                            █
+█    The GPIO pin your button is wired to.                                                                   █
+█                                                                                                            █
+█  Default:                                                                                                  █
+█    - 18                                                                                                    █
+█                                                                                                            █
+█  Kconfig definition, with parent deps. propagated to 'depends on'                                          █
+█  ================================================================                                          █
+█                                                                                                            █
+█  At /private/tmp/menuconfiglab/src-k0/main/Kconfig.projbuild:10                                            █
+█  Included via /Users/mair/.espressif/v6.1/esp-idf/Kconfig:403 -> kconfigs_projbuild.in:7                   █
+█      Menu path: (Top) -> Button project                                                                    █
+█                                                                                                            █
+█    config BUTTON_GPIO                                                                                      █
+█      int "Button GPIO number"                                                                              █
+█      range 0 39                                                                                            █
+█      default 18                                                                                            █
+█      help                                                                                                  █
+█        The GPIO pin your button is wired to.                                                               █
+█                                                                                                            █
+█                                                                                                            █
+█                                                                                                            █
+█                                                                                                            █
+█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█
+ ← Return  / Search  c Copy
