@@ -1,0 +1,20 @@
+In file included from IDF/components/esp_driver_gpio/include/driver/gpio.h:12,
+                 from main/main.c:22:
+main/main.c: In function 'app_main':
+main/main.c:99:51: error: invalid use of void expression
+   99 |     ESP_ERROR_CHECK(esp_register_shutdown_handler(say_goodbye()));
+      |                                                   ^~~~~~~~~~~~~
+IDF/components/esp_common/include/esp_err.h:116:30: note: in definition of macro 'ESP_ERROR_CHECK'
+  116 |         esp_err_t err_rc_ = (x);                                        \
+      |                              ^
+main/main.c: At top level:
+main/main.c:38:12: warning: 'sim_level' defined but not used [-Wunused-function]
+   38 | static int sim_level(gpio_num_t pin)
+      |            ^~~~~~~~~
+[2/9] Performing build step for 'bootloader'
+[1/1] cd /private/tmp/ccblab/b/bootloader && /Users/mair/.espressif/tools/python/v6.1/venv/bin/python IDF/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /private/tmp/ccblab/b/bootloader/bootloader.bin
+Bootloader binary size 0x6640 bytes. 0x9c0 bytes (9%) free.
+ninja: build stopped: subcommand failed.
+ninja failed with exit code 1, output of the command is in the /private/tmp/ccblab/b/log/idf_py_stderr_output_64841 and /private/tmp/ccblab/b/log/idf_py_stdout_output_64841
+Executing action: all (aliases: build)
+Running cmake in directory /private/tmp/ccblab/b
