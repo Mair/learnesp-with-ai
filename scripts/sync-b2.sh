@@ -57,6 +57,7 @@ cmd_sync() {
 
   local quiet=()
   [ -t 1 ] || quiet=(--quiet)   # progress bars only when run in a terminal
+  # (expanded below as ${quiet[@]+…}: an empty array is "unbound" in macOS bash 3.2 with set -u)
 
   log "START $SRC -> b2:/$B2_BUCKET/ ($(du -sh "$SRC" | cut -f1))"
   local t0=$SECONDS rc=0
@@ -66,7 +67,7 @@ cmd_sync() {
     --existing upload \
     --username "$B2_KEY_ID" --password "$B2_APP_KEY" \
     --nokeychain --assumeyes --retry 3 --parallel 4 \
-    "${quiet[@]}" 2>&1 \
+    ${quiet[@]+"${quiet[@]}"} 2>&1 \
     | tee >(sed -u 's/\x1b\[[0-9;]*[A-Za-z]//g; s/\x1b[78]//g; s/.*\r//' >>"$LOG") \
     || rc=$?   # pipefail: rc is duck's exit code. Log copy: no cursor codes or progress redraws
   local dt=$((SECONDS - t0))
