@@ -215,6 +215,10 @@ pin(s), and no two tasks touch the same pin.
   (intro = 0, as in the course order above). The timeline exports `NUMBER`; the audio
   script and the `package.json` render path use it. Slugs, `src/scenes/<slug>/` and
   `public/<slug>/` stay unnumbered. Done so far: `0-setup`, `1-basic-gpio`, `2-core-skills`.
+- **`out/` is backed up to Backblaze B2** by `scripts/sync-b2.sh` (upload only, nightly).
+  Before pulling anything *down* from B2, read the "PULLING FROM B2" note at the top of
+  that script: download only the files missing locally, never the whole bucket (doing so on
+  1 Dec 2026 hit the B2 daily download cap).
 - **Never edit the old spike** at
   `~/projects/learnesp32.com/spike-course/esp32-remotion`. It's the
   pre-migration prototype ("first-light" there = "pwm" here), kept frozen as

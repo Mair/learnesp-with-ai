@@ -19,6 +19,20 @@
 # downloaded and nothing in the bucket is deleted (a file removed from out/
 # stays in B2).
 #
+# PULLING FROM B2 (no pull command yet): download only the files that are missing
+# locally, never the whole bucket.
+#   - List the bucket first, compare it with out/, then download just the missing
+#     files, each to its own path in out/.
+#   - Do NOT run `duck --download b2:/<bucket>/ out/`: duck saves into a nested
+#     out/<bucket>/ folder, so it doesn't see the local copies and `--existing skip`
+#     skips nothing. On 1 Dec 2026 this re-downloaded ~3.4 GB of files we already
+#     had, used up the B2 daily download cap ("download bandwidth or transaction
+#     (Class B) cap exceeded") and cut off the two files we actually needed.
+#     The cap resets daily at 00:00 GMT.
+#   - Check each downloaded video is complete (ffprobe / `ffmpeg -v error -i f
+#     -c copy -f null -`) before keeping it; a run that hits the cap leaves
+#     partial files.
+#
 # Credentials: ~/.config/learnesp32/b2.env (chmod 600, never in the repo):
 #   B2_KEY_ID=...        application key ID
 #   B2_APP_KEY=...       application key
